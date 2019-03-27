@@ -12,12 +12,12 @@ setwd("/the/path/to/your/folder/")
 
 **Note:** In Windows, when specifying a directory path in R you will get an error if the directory path contains a backslash. If you saved your data to `c:\myprojects\project1` then you have two options:
 
-Use two backslashes instead of a single one:
+* Use two backslashes instead of a single one:
 ``` r
 setwd("c:\\myprojects\\project1")
 ```
 
-Use a forward slash:
+* Use a forward slash:
 ``` r
 setwd("c:/myprojects/project1")
 ```
