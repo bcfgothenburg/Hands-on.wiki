@@ -1,9 +1,6 @@
 Hands on Exercises
 ================
 
-Dataset
--------
-
 Start by downloading our toy dataset from xxx and save it in a folder of your choice. Now set your working directory to the one containing your data by typing the following in R console
 
 ``` r
@@ -22,4 +19,20 @@ setwd("c:\\myprojects\\project1")
 setwd("c:/myprojects/project1")
 ```
 
+Now read in the data
+```
+exprdata <- read.table("expression_data.txt", skip = 1,
+                       sep="\t", header=TRUE, quote="")
+```
 
+and convert it to a matrix
+
+```
+exprmat <- as.matrix(exprdata[, -(1:4)])
+```
+
+and then add rownames to the matrix
+
+```
+rownames(exprmat) <- exprdata$Accession
+```
