@@ -42,3 +42,9 @@ Now we can plot a heatmap of the values
 ```
 heatmap(exprmat)
 ```
+
+This looks promising but let's add group names:
+
+```
+colnames(exprmat) <- rep(c("Healthy", "Sick"), each=6)
+```
