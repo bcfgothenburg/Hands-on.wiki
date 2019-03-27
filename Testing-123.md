@@ -1,1 +1,25 @@
-test123
+Hands on Exercises
+================
+
+Dataset
+-------
+
+Start by downloading our toy dataset from xxx and save it in a folder of your choice. Now set your working directory to the one containing your data by typing the following in R console
+
+``` r
+setwd("/the/path/to/your/folder/")
+```
+
+**Note:** In Windows, when specifying a directory path in R you will get an error if the directory path contains a backslash. If you saved your data to `c:\myprojects\project1` then you have two options:
+
+Use two backslashes instead of a single one:
+``` r
+setwd("c:\\myprojects\\project1")
+```
+
+Use a forward slash:
+``` r
+setwd("c:/myprojects/project1")
+```
+
+
