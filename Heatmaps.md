@@ -85,3 +85,8 @@ To see colorblind friendly palettes
 ```
 display.brewer.all(colorblindFriendly = TRUE)
 ```
+
+We choose a Yellow-Orange-Red palette
+```
+heatmap(exprmatsign, col=brewer.pal(9, "YlOrRd"))
+```
