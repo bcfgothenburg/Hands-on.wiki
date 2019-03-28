@@ -120,7 +120,7 @@ png("heatmap.png")
 dev.off()
 ```
 
-where the dots are replaced with the actual code:
+where the dots are replaced with the actual code
 
 ```
 png("heatmap.png")
