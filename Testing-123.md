@@ -49,7 +49,7 @@ This looks promising but let's add group names and plot it again:
 colnames(exprmat) <- rep(c("Healthy", "Sick"), each=6)
 heatmap(exprmat)
 ```
-We are looking at all the proteins so the heatmap looks random. What if we try to plot only the significant proteins?
+We are looking at all the proteins so the heatmap looks random. What if we plot only the the proteins where there is a significant difference between the two conditions?
 
 ```
 exprmatsign <- exprmat[exprdata$Padj < 0.05, ]
