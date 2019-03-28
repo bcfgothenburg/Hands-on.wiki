@@ -24,7 +24,7 @@ setwd("c:/myprojects/project1")
 
 Now read in the data
 ```
-exprdata <- read.table("expression_data.txt", skip = 1,
+exprdata <- read.table("expression_data.txt", skip=1,
                        sep="\t", header=TRUE, quote="")
 ```
 
