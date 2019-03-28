@@ -75,3 +75,13 @@ Load the package `RColorBrewer` for color customization. If you don't have it yo
 ```
 library(RColorBrewer)
 ```
+
+Let's look at some pre-defined color palettes
+```
+display.brewer.all()
+```
+
+To see colorblind friendly palettes
+```
+display.brewer.all(colorblindFriendly = TRUE)
+```
