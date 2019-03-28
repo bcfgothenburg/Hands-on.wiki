@@ -68,3 +68,10 @@ exprmatsign <- exprmat[exprdata$Padj < 0.05, ]
 heatmap(exprmatsign)
 ```
 
+Customization
+-------------
+Load the package `RColorBrewer` for color customization. If you don't have it you can install it with the command `install.packages("RColorBrewer")`. Now let's load the package
+
+```
+library(RColorBrewer)
+```
