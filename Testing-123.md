@@ -31,7 +31,7 @@ To create a heatmap we need to create a matrix that contains only the expression
 exprmat <- as.matrix(exprdata[, -(1:4)])
 ```
 
-and then add rownames to the matrix
+and we add rownames to the matrix so that we can display the names of the proteins in the heatmap
 
 ```
 rownames(exprmat) <- exprdata$Accession
