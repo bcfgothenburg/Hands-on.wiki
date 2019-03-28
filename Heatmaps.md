@@ -64,7 +64,7 @@ heatmap(exprmat)
 We are looking at all the proteins so we see no obvious patterns in the heatmap. What if we plot only the the proteins where there is a significant difference between the two conditions?
 
 ```
-exprmatsign <- exprmat[exprdata$Padj < 0.05, ]
+exprmatsign <- exprmat[exprdata$Padj < 0.01, ]
 heatmap(exprmatsign)
 ```
 
