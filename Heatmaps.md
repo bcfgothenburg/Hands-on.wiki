@@ -127,8 +127,6 @@ png("heatmap.png")
 heatmap(exprmatsign, col=mycol(25),
         ColSideColors = rep(c("lightblue", "orange"), each=6),
         margins = c(5,10))
-legend("topright", fill = c("lightblue", "orange"),
-       legend = c("Healthy", "Sick"))
 dev.off()
 ```
 
