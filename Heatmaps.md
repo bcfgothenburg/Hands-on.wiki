@@ -131,3 +131,5 @@ legend("topright", fill = c("lightblue", "orange"),
        legend = c("Healthy", "Sick"))
 dev.off()
 ```
+
+The code above has now saved the heatmap to a file named heatmap.png in your working directory.
