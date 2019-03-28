@@ -54,13 +54,14 @@ Now we can plot a heatmap of the expression matrix
 heatmap(exprmat)
 ```
 
-This looks promising but let's add group names and plot it again:
+This looks promising but let's add group names and plot it again
 
 ```
 colnames(exprmat) <- rep(c("Healthy", "Sick"), each=6)
 heatmap(exprmat)
 ```
-We are looking at all the proteins so the heatmap looks random. What if we plot only the the proteins where there is a significant difference between the two conditions?
+
+We are looking at all the proteins so we see no obvious patterns in the heatmap. What if we plot only the the proteins where there is a significant difference between the two conditions?
 
 ```
 exprmatsign <- exprmat[exprdata$Padj < 0.05, ]
