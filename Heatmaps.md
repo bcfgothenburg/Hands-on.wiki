@@ -96,3 +96,20 @@ We can pick our own colors using the `colorRampPalette` function
 mycol <- colorRampPalette(c("black", "red"))
 heatmap(exprmatsign, col=mycol(25))
 ```
+
+We can annotate groups with colors
+```
+heatmap(exprmatsign, col=mycol(25),
+        ColSideColors = c("lightblue", "lightblue", "lightblue", "lightblue", "lightblue", "lightblue", "orange", "orange", "orange", "orange", "orange", "orange"))
+```
+
+a shorter variant is
+```
+heatmap(exprmatsign, col=mycol(25),
+        ColSideColors = rep(c("lightblue", "orange"), each=6),
+        margins = c(5,10))
+legend("topright", fill = c("lightblue", "orange"),
+       legend = c("Healthy", "Sick"))
+```
+
+Now if we want to save the results in a png file we enclose the code that creates the heatmap
