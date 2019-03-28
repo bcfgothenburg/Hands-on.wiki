@@ -25,6 +25,12 @@ exprdata <- read.table("expression_data.txt", skip = 1,
                        sep="\t", header=TRUE, quote="")
 ```
 
+The head command will let you see the first 6 rows of your data. This is quite handy when you want to check if the data was imported properly
+```
+head(exprdata)
+```
+
+
 To create a heatmap we need to create a matrix that contains only the expression values
 
 ```
