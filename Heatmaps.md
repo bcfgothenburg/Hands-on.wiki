@@ -112,4 +112,22 @@ legend("topright", fill = c("lightblue", "orange"),
        legend = c("Healthy", "Sick"))
 ```
 
-Now if we want to save the results in a png file we enclose the code that creates the heatmap
+Now if we want to save the heatmap in a png file we enclose the code that creates the heatmap with
+
+```
+png("heatmap.png")
+...
+dev.off()
+```
+
+where the dots are replaced with the actual code:
+
+```
+png("heatmap.png")
+heatmap(exprmatsign, col=mycol(25),
+        ColSideColors = rep(c("lightblue", "orange"), each=6),
+        margins = c(5,10))
+legend("topright", fill = c("lightblue", "orange"),
+       legend = c("Healthy", "Sick"))
+dev.off()
+```
