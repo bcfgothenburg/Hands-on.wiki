@@ -1,6 +1,9 @@
 Hands on Exercises
 ================
 
+Data preprocessing
+------------------
+
 Start by downloading our toy dataset from xxx and save it in a folder of your choice. Now set your working directory to the one containing your data by typing the following in R console
 
 ``` r
@@ -30,6 +33,8 @@ The head command will let you see the first 6 rows of your data. This is quite h
 head(exprdata)
 ```
 
+Heatmap
+-------------------
 
 To create a heatmap we need to create a matrix that contains only the expression values
 
