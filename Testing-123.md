@@ -25,7 +25,7 @@ exprdata <- read.table("expression_data.txt", skip = 1,
                        sep="\t", header=TRUE, quote="")
 ```
 
-and convert it to a matrix
+To create a heatmap we need to create a matrix that contains only the expression values
 
 ```
 exprmat <- as.matrix(exprdata[, -(1:4)])
