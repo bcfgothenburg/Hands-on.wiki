@@ -4,7 +4,7 @@ Hands on Exercises
 Data preprocessing
 ------------------
 
-Start by downloading our toy dataset from [here](https://github.com/bcfgothenburg/Hands-on/blob/master/expression_data.txt) and save it in a folder of your choice. Now set your working directory to the one containing your data by typing the following in R console
+Start by downloading our toy dataset from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/expression_data.txt) and save it in a folder of your choice. Now set your working directory to the one containing your data by typing the following in R console
 
 ``` r
 setwd("/the/path/to/your/folder/")
