@@ -37,7 +37,7 @@ and then add rownames to the matrix
 rownames(exprmat) <- exprdata$Accession
 ```
 
-Now we can plot a heatmap of the values
+Now we can plot a heatmap of the expression matrix
 
 ```
 heatmap(exprmat)
