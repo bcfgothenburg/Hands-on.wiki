@@ -133,3 +133,5 @@ dev.off()
 ```
 
 The code above has now saved the heatmap to a file named heatmap.png in your working directory.
+
+Developed by Jari Martikainen, 2019
