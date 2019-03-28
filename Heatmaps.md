@@ -94,4 +94,5 @@ heatmap(exprmatsign, col=brewer.pal(9, "YlOrRd"))
 We can pick our own colors using the `colorRampPalette` function
 ```
 mycol <- colorRampPalette(c("black", "red"))
+heatmap(exprmatsign, col=mycol(25))
 ```
