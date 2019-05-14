@@ -198,7 +198,7 @@ limma.res2<-limma.res %>% mutate(sig=adj.P.Val<0.01) %>%
 Now the `data.frame` `limma.res2` will have a column named `color` with values
 
 * -1 for downregulated (p-value below 0.01 and logFC > 0) 
-* 0 for non-significant (p-value $\geq 0.01$) 
+* 0 for non-significant (p-value above 0.01) 
 * 1 for upregulated (p-value below 0.01 and logFC < 0) 
 
 Now make a new plot with different colors for up and down-regulated, we want the up-regulated genes to be colored red, the down-regulated as blue and the non-significant as grey
@@ -225,3 +225,5 @@ ggplot(limma.res3, aes(x=logFC, y=-log2(P.Value), color=color)) +
   geom_point()+
   scale_color_manual(values = c("blue", "grey","red"))
 ```
+
+_Developed by Malin Östensson, 2019_
