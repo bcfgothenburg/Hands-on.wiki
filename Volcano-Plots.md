@@ -250,4 +250,6 @@ ggplot(limma.res3, aes(x=logFC, y=-log2(P.Value), color=color)) +
   scale_color_manual(values = c("blue", "grey","red"))
 ```
 
+You now have files in your working directory containing 3 different Volcano plots created using 3 different functions from the same analysis results.
+
 _Developed by Malin Östensson, 2019_
