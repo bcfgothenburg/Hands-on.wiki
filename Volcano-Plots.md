@@ -169,6 +169,12 @@ install.packages("ggplot2")
 library(ggplot2)
 ```
 
+You will also need the R package `dplyr`, install it with
+
+```r
+install.packages("dplyr")
+```
+
 The first step of making a Volcano plot in `ggplot2` is to make a scatterplot with log Fold Change on the x-axis and log p-value on y-axis
 
 
