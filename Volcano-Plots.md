@@ -97,6 +97,17 @@ volcanoplot(fit,coef=1,
             names=fit$genes$SYMBOL)
 ```
 
+If you want to save your plot you type 
+
+
+```r
+jpeg("VolcanoLimma.jpeg")
+volcanoplot(fit,coef=1,
+            highlight=100,
+            names=fit$genes$SYMBOL)
+dev.off()
+```
+
 Here the top 100 significant genes are highlighted in blue. If we want to highlight all genes with an adjusted p-value below 0.05 we first calculate how many they are:
 
 
@@ -159,6 +170,12 @@ EnhancedVolcano(limma.res,
     )
 ```
 
+Now if you want to save this plot you can type
+
+```r
+ggsave("volcanoEnhanced.pdf")
+```
+
 ## ggplot2
 
 `ggplot2` is not a package specific for Volcano plots, but a general plotting package. It was probably already installed and loaded with `EnhancedVolcano`. If not you can install it with 
@@ -208,6 +225,13 @@ Now make a new plot with different colors for up and down-regulated, we want the
 ggplot(limma.res2, aes(x=logFC, y=-log2(P.Value), color=color)) + 
   geom_point()+
   scale_color_manual(values = c("blue", "grey","red"))
+```
+
+If you want to save this plot you can use the same function as for the `EnhancedVolcano`. Now try to save it in a different file format.
+
+
+```r
+ggsave("volcanoGGplot.tiff")
 ```
 
 If you want to also add a more stringent cutoff on the fold change you can
