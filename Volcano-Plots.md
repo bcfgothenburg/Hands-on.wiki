@@ -178,7 +178,7 @@ Now if you want to save this plot you can type
 ggsave("volcanoEnhanced.pdf")
 ```
 
-## ggplot2
+## If you have time: ggplot2
 
 `ggplot2` is not a package specific for Volcano plots, but a general plotting package. It was probably already installed and loaded with `EnhancedVolcano`. If not you can install it with 
 
