@@ -1,6 +1,8 @@
 In this exercise we will use a dataset available from https://combine-australia.github.io/RNAseq-R/06-rnaseq-day1.html
 
-The main analysis has already been performed and you can download the `MArrayLM` object as an `rds` file from [here](https://github.com/bcfgothenburg/Hands-on/blob/master/fit2.rds)
+The main analysis has already been performed and you can download the `MArrayLM` object as an `rds` file from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/fit2.rds)
+
+
 
 ## Data Preprocessing
 
