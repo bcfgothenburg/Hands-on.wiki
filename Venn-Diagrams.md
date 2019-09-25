@@ -49,3 +49,5 @@ We are going to use the `venn.diagram` function so let's take a look at the docu
 ```
 ?venn.diagram
 ```
+
+The first argument is > A list of vectors (e.g., integers, chars), with each component corresponding to a separate circle in the Venn diagram> 
