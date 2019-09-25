@@ -132,7 +132,7 @@ Say that we're happy with the results and want to save the plot in a png-file:
 venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png", fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
 ```
 
-After saving the file we notice that we need to add some margins which is done by using the margin argument
+After having opened the saved file we notice that parts of the text are outside the image. We can add some whitespace by using the margin argument
 
 ```
 venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png", fill=c("red", "green", "blue"), alpha=0.2, lwd=0, margin=0.05)
