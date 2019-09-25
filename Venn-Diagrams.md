@@ -122,7 +122,7 @@ How can we customize the venn diagram by adding colors etc? Let's take a look at
 Let's add some colors, alpha transparency and remove the borders:
 
 ```
-vd <- venn.diagram(acclist, NULL, filename=NULL, fill=c("red", "green", "blue"))#, alpha=0.2, lwd=0)
+vd <- venn.diagram(acclist, NULL, filename=NULL, fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
 grid.newpage()
 grid.draw(vd)
 ```
