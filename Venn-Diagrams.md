@@ -50,4 +50,4 @@ We are going to use the `venn.diagram` function so let's take a look at the docu
 ?venn.diagram
 ```
 
-The first argument is > A list of vectors (e.g., integers, chars), with each component corresponding to a separate circle in the Venn diagram> 
+The first argument _x_ is _A list of vectors (e.g., integers, chars), with each component corresponding to a separate circle in the Venn diagram_. The second argument _filename_ is the _Filename for image output, or if NULL returns the grid object itself_
