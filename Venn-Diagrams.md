@@ -24,8 +24,7 @@ setwd("c:/myprojects/project1")
 
 Now read in the data
 ```
-exprdata <- read.table("expression_data.txt", skip=1,
-                       sep="\t", header=TRUE, quote="")
+exprdata <- read.table("toydata.txt", header = TRUE, sep="\t")
 ```
 
 The head command will let you see the first 6 rows of your data. This is quite handy when you want to check if the data was imported properly
@@ -85,3 +84,5 @@ and we try the second example as well
 ```
 venn.diagram(list(A = 1:150, B = 121:170, C = 101:200), "Venn_3set_simple.tiff")
 ```
+
+Now we know how the function works and we're set for using it on our data.
