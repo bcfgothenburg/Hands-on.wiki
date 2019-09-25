@@ -85,4 +85,10 @@ and we try the second example as well
 venn.diagram(list(A = 1:150, B = 121:170, C = 101:200), "Venn_3set_simple.tiff")
 ```
 
-Now we know how the function works and we're set for using it on our data.
+Now we know how the function works and we're set for using it on our data which is stored in the object `exprdata`. We start by creating a list of vectors where every vector contains the accession names of peptides that were significant in a comparison between the groups
+
+```
+acclist <- list("LOW vs CTRL" = exprdata$Accession[exprdata$P_LOW_CTRL<0.05],
+               "HIGH vs CTRL" = exprdata$Accession[exprdata$P_HIGH_CTRL<0.05],
+               "LOW vs HIGH" = exprdata$Accession[exprdata$P_LOW_HIGH<0.05])
+```
