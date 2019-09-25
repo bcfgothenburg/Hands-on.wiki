@@ -75,3 +75,13 @@ We are going to use the `venn.diagram` function so let's take a look at the docu
 # 
 # filename    Filename for image output, or if NULL returns the grid object itself
 ```
+
+The first two arguments, _x_ and _filename_, have no pre-specified values so we have to specify them. But first, let's scroll down _Examples_ in the documentation. We try the first example
+```
+venn.diagram(list(A = 1:150, B = 121:170), "Venn_2set_simple.tiff")
+```
+
+and we try the second example as well
+```
+venn.diagram(list(A = 1:150, B = 121:170, C = 101:200), "Venn_3set_simple.tiff")
+```
