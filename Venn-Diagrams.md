@@ -38,7 +38,14 @@ Venn Diagram
 
 Start by loading the VennDiagram package:
 ```
+#install.packages("VennDiagram")
 install.packages("VennDiagram")
 ```
 
-If you don't have it installed you can install the `VennDiagram` by typing `install.packages("VennDiagram")` in the R console.
+If you don't have it installed you can install it by uncommenting the first line which is done by removing the hashtag (#).
+
+We are going to use the `venn.diagram` function so let's see what the documentation
+
+```
+?venn.diagram
+```
