@@ -127,7 +127,7 @@ grid.newpage()
 grid.draw(vd)
 ```
 
-Say that we're happy with the results and want to save the plot in a png-file
+Say that we're happy with the results and want to save the plot in a png-file. We achieve this by setting a filename and setting `imagetype="png"`
 ```
 venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png", fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
 ```
