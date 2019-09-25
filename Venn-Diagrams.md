@@ -119,10 +119,16 @@ How can we customize the venn diagram by adding colors etc? Let's take a look at
 # fontfamily  1,2,3,4,5   character   Vector giving the fontfamily for each area label (length = 1/3/7/15 based on set-number)
 ```
 
-There are way more options than the ones listed above but go with adding some colors, alpha transparency and removal of the borders around the circles:
+There are way more options than the ones listed above but let's go with adding some colors, alpha transparency and removal of the borders around the circles:
 
 ```
-vd <- venn.diagram(acclist, NULL, filename=NULL, fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
+vd <- venn.diagram(acclist, NULL, fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
 grid.newpage()
 grid.draw(vd)
 ```
+
+Say that we're happy with the results and want to save the plot in a png-file:
+```
+venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png, fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
+```
+
