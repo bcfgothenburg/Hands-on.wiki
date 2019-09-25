@@ -99,3 +99,22 @@ vd <- venn.diagram(acclist, NULL)
 grid.newpage()
 grid.draw(vd)
 ```
+
+Customization
+-------------
+How can we customize the venn diagram by adding colors etc? Let's take a look at the documentation again!
+
+```
+# Details
+# 
+# Argument    Venn Sizes  Class   Description
+# lwd 1,2,3,4,5   numeric Vector giving the width of each circle's circumference
+# lty 1,2,3,4,5   numeric Vector giving the dash pattern of each circle's circumference
+# col 1,2,3,4,5   character   Vector giving the colour of each circle's circumference
+# fill    1,2,3,4,5   character   Vector giving the colour of each circle's area
+# alpha   1,2,3,4,5   numeric Vector giving the alpha transparency of each circle's area
+# label.col   1,2,3,4,5   character   Vector giving the colour for each area label (length = 1/3/7/15 based on set-number)
+# cex 1,2,3,4,5   numeric Vector giving the size for each area label (length = 1/3/7/15 based on set-number)
+# fontface    1,2,3,4,5   character   Vector giving the fontface for each area label (length = 1/3/7/15 based on set-number)
+# fontfamily  1,2,3,4,5   character   Vector giving the fontfamily for each area label (length = 1/3/7/15 based on set-number)
+```
