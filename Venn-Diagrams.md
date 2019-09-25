@@ -137,3 +137,5 @@ After having opened the saved file we notice that parts of the text are outside 
 ```
 venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png", fill=c("red", "green", "blue"), alpha=0.2, lwd=0, margin=0.05)
 ```
+
+_Developed by Jari Martikainen, 2019_
