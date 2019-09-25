@@ -50,4 +50,30 @@ We are going to use the `venn.diagram` function so let's take a look at the docu
 ?venn.diagram
 ```
 
-The first argument _**x**_ is _**A list of vectors (e.g., integers, chars), with each component corresponding to a separate circle in the Venn diagram**_. The second argument _**filename**_ is the _**Filename for image output, or if NULL returns the grid object itself**_
+
+```
+Make A Venn Diagram
+This function takes a list and creates a publication-quality TIFF Venn Diagram
+
+Keywords
+hplot
+Usage
+venn.diagram(x, filename, height = 3000, width = 3000, resolution =
+    500, imagetype = "tiff", units = "px", compression =
+    "lzw", na = "stop", main = NULL, sub = NULL, main.pos
+    = c(0.5, 1.05), main.fontface = "plain",
+    main.fontfamily = "serif", main.col = "black",
+    main.cex = 1, main.just = c(0.5, 1), sub.pos = c(0.5,
+    1.05), sub.fontface = "plain", sub.fontfamily =
+    "serif", sub.col = "black", sub.cex = 1, sub.just =
+    c(0.5, 1), category.names = names(x), force.unique =
+    TRUE, print.mode = "raw", sigdigs = 3, direct.area =
+    FALSE, area.vector = 0, hyper.test = FALSE, total.population = NULL, 
+    lower.tail = TRUE, ...)
+Arguments
+x
+A list of vectors (e.g., integers, chars), with each component corresponding to a separate circle in the Venn diagram
+
+filename
+Filename for image output, or if NULL returns the grid object itself
+```
