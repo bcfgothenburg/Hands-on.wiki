@@ -129,6 +129,6 @@ grid.draw(vd)
 
 Say that we're happy with the results and want to save the plot in a png-file:
 ```
-venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png, fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
+venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png", fill=c("red", "green", "blue"), alpha=0.2, lwd=0)
 ```
 
