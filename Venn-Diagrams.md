@@ -144,7 +144,7 @@ After having opened the saved file we notice that parts of the text are outside 
 venn.diagram(acclist, "FinalVennDiagram.png", imagetype="png", fill=c("red", "green", "blue"), main="Significant proteins, p<0.05", alpha=0.2, lwd=0, margin=0.05)
 ```
 
-What if we want to have identifiers in specific subsets? Use `intersect` or `union`
+What if we want to have identifiers in specific subsets? Use `intersect` or `union`. See the examples below
 
 ```
 intersect(acclist$`LOW vs CTRL`, 
