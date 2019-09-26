@@ -51,6 +51,7 @@ We are going to use the `venn.diagram` function so let's take a look at the docu
 ?venn.diagram
 ```
 
+Below is a small part of the documentation
 
 ```
 # Make A Venn Diagram
