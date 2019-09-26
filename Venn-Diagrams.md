@@ -32,6 +32,8 @@ The head command will let you see the first 6 rows of your data. This is quite h
 head(exprdata)
 ```
 
+You should see that the expression data consists of three groups (CTRL, LOW and HIGH) with 3 samples in each group. It also contains p-values for groupwise comparisons. The task is to create a venn diagram using only the significant proteins from each comparison.
+
 Venn Diagram
 -------------------
 
@@ -85,7 +87,7 @@ and we try the second example as well
 venn.diagram(list(A = 1:150, B = 121:170, C = 101:200), "Venn_3set_simple.tiff")
 ```
 
-The two lines above saved the plots in your working directory. Now we know how the function works and we're set for using it on our data which is stored in the object `exprdata`. We start by creating a list of vectors where every vector contains the accession names of peptides that were significant in each comparison between the groups
+The two lines above saved the plots in your working directory. Now we know how the function works and we're set for using it on our data which is stored in the object `exprdata`. We start by creating a list of vectors where every vector contains the accession names of proteins that were significant in each comparison between the groups
 
 ```
 acclist <- list("LOW vs CTRL" = exprdata$Accession[exprdata$P_LOW_CTRL<0.05],
