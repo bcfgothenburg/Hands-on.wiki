@@ -147,5 +147,4 @@ grid.draw(venn.plot)
 ```
 
 
-
 _Developed by Jari Martikainen, 2019_
