@@ -1,0 +1,175 @@
+Hands on Exercises scatter plots 
+================
+  
+  Data preprocessing
+------------------
+  
+  Start by downloading our toy dataset from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/scatterdata.txt) (right click and save as) and save it in a folder of your choice. Now set your working directory to the one containing your data by typing the following in R console
+
+**Note:** In Windows, when specifying a directory path in R you will get an error if the directory path contains a backslash. If you saved your data to `c:\myprojects\project1` then you have two options:
+  
+  * Use two backslashes instead of a single one:
+```r
+setwd("c:\\myprojects\\project1")
+```
+
+* Use a forward slash:
+```r
+setwd("c:/myprojects/project1")
+```
+
+Now read in the data
+```r
+indata <- read.table("scatterdata.txt", header = TRUE, sep="\t", stringsAsFactors=TRUE)
+# str(indata) # info about the variables
+
+```
+
+The head command will let you see the first 6 rows of your data. This is quite handy when you want to check if the data was imported properly
+```r
+head(indata)
+```
+
+You should see that the data consists of id, gender, treatment, height and weight. The task is to create scatter plots for height and weight.
+
+Scatter plots with ggplot2
+-------------------
+  
+  Start by loading the ggplot2 package
+```r
+# install.packages("ggplot2")
+library("ggplot2")
+```
+
+If you don't have it installed you can install it by uncommenting the first line which is done by removing the hashtag (#).
+
+We are going to use the `ggplot` function so let's take a look at the documentation
+
+```r
+?ggplot2
+?ggplot
+```
+Below is some useful links from the documentation
+
+```
+# Useful links:   
+# http://ggplot2.tidyverse.org 
+# https://github.com/tidyverse/ggplot2
+```
+
+Let's start with the basics!
+Note that there are two alternatives writing your code. Both have it's advantages. 
+There are som basic option for a scatter plot that is controlled via geom_point(size, color, shape)
+```r
+ggplot(data = indata, aes(x = height, y = weight)) + 
+  geom_point()
+  
+ggplot(data = indata) + 
+  geom_point(aes(x = height, y = weight))
+  
+```
+
+Let's start customising the plot using the geom_point() options.
+
+```r
+ggplot(data = indata, aes(x = height, y = weight)) + 
+  geom_point(size=2, shape=23, color="blue")
+```
+
+Let's customise the plot some more, now using aes in combination with factors. Rember you can change size, color and shape.
+
+```r
+ggplot(data = indata, aes(x = height, y = weight)) + 
+  geom_point(size=2, aes(shape=factor(gender), color=factor(treatment)))
+  
+```
+
+Let's add an abline using geom_smooth(). Type ?geom_smooth for more info.
+1st for the total group and after that for a sub group.
+```r
+ggplot(data = indata, aes(x = height, y = weight)) + 
+  geom_point(size=2, aes(shape=factor(gender), color=factor(treatment)))+
+  geom_smooth(method=lm,  linetype="dashed", color="darkred", fill="blue")
+
+ggplot(data = indata, aes(x = height, y = weight, color=factor(treatment))) + 
+  geom_point(size=2)+
+  geom_smooth(method=lm,  linetype="dashed", se=FALSE, , fullrange=TRUE)   
+   
+```
+
+Now it's time to make the plot look "better"!
+-------------
+  We can customize the plot with a theme, title, legend etc (if needed a look at the documentation or a cheat sheet).
+  
+```r
+ggplot(data = indata, aes(x = height, y = weight, color=factor(treatment))) + 
+  geom_point(aes(shape=factor(gender), size=factor(treatment+1)))+
+  # add  abline, many options see ?geom_smooth
+  geom_smooth(method=lm,  linetype="dashed", se=FALSE, fullrange=TRUE) +
+ 
+  # Change the point sizes, shapes and colors manually
+  scale_shape_manual(values=c(3, 16))+ # need to add shape to aes
+  scale_color_manual(values=c('#999999','#E69F00'))+ # look at http://colorbrewer2.org/ for colors
+  scale_size_manual(values=c(2,3))+ # need to size add to aes
+  
+  # abline horizontal
+  geom_hline(yintercept=10, color="blue", size=3) + 
+  # abline vertical
+  geom_vline(xintercept=80, color="lightblue", size=1)+
+  
+  # # set the x and y limits
+  expand_limits(x=c(0,135), y=c(0, 40))+
+  
+  # Modify legend title + titles
+  labs(color = "Treatment")+ # change legend for aes color
+  guides(size=FALSE, shape=FALSE)+ # only legend for color
+  #labs(title="Plot of height vs weight", x ="Height (cm)", y = "Weight (kg)") # alternative to ggtitle, xlab and ylab
+  ggtitle("Plot of height vs weight") +
+  xlab("Height (cm)") + 
+  ylab("Weight (kg)")+
+  
+  # add a theme, many to choose from
+  theme_classic()+ # removes borders and grid
+  # cusomise theme many options ?theme
+  theme(legend.position="right", legend.title = element_text(color = "blue", size = 10),
+        legend.text = element_text(color = "red"))+ # to move legend postion and change color
+  theme(plot.title = element_text(hjust = 0.5, color = "pink", size = 20),
+        axis.title.x = element_text(color = "yellow", size = 15),
+        axis.title.y = element_text(color = "purple", size = 15),
+        axis.text.x = element_text(color = "green", size = 8),
+        axis.text.y = element_text(color = "orange", size = 8))+
+  
+  ## and labels for the point in the plot with cut-off 
+  geom_text(aes(label=ifelse(height>125,as.character(id),'')),hjust=0,vjust=0, color="lightgreen")+
+  annotate("text", x = c(90), y = c(35), label = c("Colors are funny right?") , color="brown",
+           size=7 , angle=25, fontface="bold")
+  # annotate("text", x = c(80), y = c(35), label = paste0("r-squared=",r2, ", pval=",pval) , color="brown",
+  #        size=4 , angle=0, fontface="bold")
+  
+  
+r2<- round(summary(lm(weight ~ height, indata))$r.squared,2)
+pval<- summary(lm(weight ~ height, indata))$coef[2,4]
+pval<-format.pval(pv = pval, 
+            # digits : number of digits, but after the 0.0
+            digits = 2, 
+            
+            # eps = the threshold value above wich the 
+            # function will replace the pvalue by "<0.0xxx"
+            # eps = 0.0001, 
+            
+            # nsmall = how much tails 0 to keep if digits of 
+            # original value < to digits defined
+            nsmall = 3)
+
+```
+Change the colors and settings as you prefer them!
+Save the figure when you are happy with the layout and colors! 
+```r
+## save figure
+tiff(filename="scatter.tif", width = 6.66*1.314, height = 6.66, res = 600,units = "in",compression = c("lzw"))
+# put here your code for the plot
+## end scatter.fig
+dev.off()
+```
+
+_Developed by Björn Andersson, 2019_
