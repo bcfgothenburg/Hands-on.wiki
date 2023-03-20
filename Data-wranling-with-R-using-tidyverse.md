@@ -77,32 +77,36 @@ E5. Use the `select` function to select the first five columns and the last colu
 names(mtcars)
 mtcars %>% select(mpg:drat, carb)
 ```
-E6. Use the `mutate` function to create a new variable called mpg_hp_ratio which is the ratio of mpg and hp in the dataset mtcars. HINT: use `?mutate` to see an example.
+E6. Use the `mutate` function to create a new variable called liter_per_10km which is the ratio of 23.52 and mpg in the dataset mtcars. HINT: use `?mutate` to see an example.
 ```
-mtcars %>% mutate(mpg_hp_ratio = mpg/hp)
+mtcars %>% mutate(liter_per_10km = 23.52/mpg)
 ```
-E7. Use the `mutate` function to convert variable am (automatic or manual gearbox) to a factor in the dataset mtcars and sort the dataset on horsepower (variable hp) with highest values first. HINT: use `?arrange` to see an example.
+E7. Use the following code to recode the numeric column am to a factor column called am_recoded where  0 = Automatic, 1 = Manual.
+
+`mtcars %>% mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual"))`
+
+Now extract the newly created column am_recoded using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
+
 ```
-mtcars %>% mutate(am = factor(am)) %>% arrange(desc(hp))
+mtcars %>% mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual")) %>% select(am_recoded) %>% table
 ```
-E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (variable hp) grouped by number of cylinders (variable cyl) in the dataset mtcars. HINT: use `?group_by` and `?summarise` to see examples.
+
+E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (variable hp) grouped by number of cylinders (variable cyl) in the dataset mtcars. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
 ```
 mtcars %>% 
   group_by(cyl) %>% 
-  summarise(mean_hp = mean(hp, na.rm = TRUE) )
+  summarise(mean_hp = mean(hp, na.rm = TRUE) ) %>%
+  arrange(desc(mean_hp))
 ```
-E9. Combine what you have learned in the last exercise: Use the `mutate` function to create a new variable called mpg_hp_ratio which is the ratio of mpg and hp in the dataset mtcars
-Use the `group_by` and `summarise` functions to calculate the mean ratio of mpg and hp (variable mpg_hp_ratio) grouped by number of cylinders (variable cyl) and also create a new variable n for the number of cases in each group. Hint use `?n()`.
-Lastly use the `filter` function to select the cases with mean mpg_hp_ratio above 0.15 and n `>` 10.
-What do you have left?
+
+E9. Combine what you have learned so far: Use the `mutate` function to create a new variable called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars
+Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (variable cyl). What do you have left?
 ```
 mtcars %>%
-  mutate(mpg_hp_ratio = mpg/hp) %>% 
+  mutate(liter_per_10km = 23.52/mpg) %>% 
   group_by(cyl) %>%
-  summarise(n = n(),
-    mean_mpg_hp_ratio = mean(mpg_hp_ratio, na.rm = TRUE)) %>%
-  filter(n > 10,
-         mean_mpg_hp_ratio > 0.15)
+  summarise(mean_liter_per_10km = mean(liter_per_10km, na.rm = TRUE),
+            max_liter_per_10km = max(liter_per_10km, na.rm = TRUE))
 ```
 Good Luck\!
 ***
