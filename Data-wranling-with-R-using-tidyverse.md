@@ -110,7 +110,7 @@ mtcars %>%
 ```
 Good Luck\!
 ***
-####### part 2 ######
+
 ## Tidyverse: more data wrangling
 First install and load the tidyverse package if you haven't yet. 
 ```{r}
