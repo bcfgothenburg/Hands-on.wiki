@@ -1,4 +1,4 @@
-Hands on Exercises Data wranling with R using tidyverse
+Hands on Exercises Data wrangling with R using tidyverse
 ================
 ## Background - Tidyverse
 Tidyverse is a powerful set of tools used for data manipulation and visualization, including tools like `dplyr` and `ggplot2`. 
