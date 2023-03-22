@@ -118,7 +118,7 @@ summary(mtcars)
 
 `mtcars %>% mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual"))`
 
-Now extract the newly created column am_recoded using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
+Now extract the newly created column `am_recoded` using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
 <details>
   <summary>Solution E7</summary>
   
