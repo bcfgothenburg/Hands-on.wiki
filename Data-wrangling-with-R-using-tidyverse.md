@@ -62,7 +62,7 @@ summary(mtcars)
 ```
 E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E2</summary>
   
   ### Solution
   ```R
@@ -73,7 +73,7 @@ E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
 
 E3. Use the `filter` function to select all cars with 6 cylinders (column `cyl`) that can drive more than 20 miles per gallon (column `mpg`) in the dataset `mtcars`.
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E3</summary>
   
   ### Solution
   ```R
@@ -84,7 +84,7 @@ E3. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
 E4. Use the `select` function to select column `cyl` and `gear` in the dataset `mtcars`. HINT: use `?select` to see an example.
 
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E4</summary>
   
   ### Solution
   ```R
@@ -94,7 +94,7 @@ E4. Use the `select` function to select column `cyl` and `gear` in the dataset `
 
 E5. Use the `select` function to select the first five columns and the last column in the dataset `mtcars`. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E5</summary>
   
   ### Solution
   ```R
@@ -105,7 +105,7 @@ E5. Use the `select` function to select the first five columns and the last colu
 
 E6. One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to transform `mpg` to a new column called `liter_per_10km` by dividing 23.52 with `mpg` in the dataset `mtcars`. HINT: use `?mutate` to see an example.
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E6</summary>
   
   ### Solution
   ```R
@@ -120,7 +120,7 @@ E7. Use the following code to recode the numeric column am to a factor column ca
 
 Now extract the newly created column am_recoded using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E7</summary>
   
   ### Solution
   ```R
@@ -133,7 +133,7 @@ Now extract the newly created column am_recoded using `select` or `pull` and pip
 
 E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (column `hp`) grouped by number of cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
 <details>
-  <summary>Solution</summary>
+  <summary>Solution E8</summary>
   
   ### Solution
   ```R
