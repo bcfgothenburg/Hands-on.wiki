@@ -64,7 +64,7 @@ E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
 <details>
   <summary>Solution E2</summary>
   
-  Solution E2
+  
   ```R
   mtcars %>% filter(cyl == 6)
   ```
@@ -75,7 +75,7 @@ E3. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
 <details>
   <summary>Solution E3</summary>
   
-  ### Solution E3
+  
   ```R
   mtcars %>% filter(cyl == 6, mpg > 20)
   ```
@@ -86,7 +86,7 @@ E4. Use the `select` function to select column `cyl` and `gear` in the dataset `
 <details>
   <summary>Solution E4</summary>
   
-  ### Solution E4
+  
   ```R
   mtcars %>% select(cyl, gear)
   ```
@@ -96,7 +96,7 @@ E5. Use the `select` function to select the first five columns and the last colu
 <details>
   <summary>Solution E5</summary>
   
-  ### Solution E5
+  
   ```R
   names(mtcars)
   mtcars %>% select(mpg:drat, carb)
@@ -107,7 +107,7 @@ E6. One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to 
 <details>
   <summary>Solution E6</summary>
   
-  ### Solution E6
+  
   ```R
   mtcars %>% 
     mutate(liter_per_10km = 23.52/mpg)
@@ -122,7 +122,7 @@ Now extract the newly created column am_recoded using `select` or `pull` and pip
 <details>
   <summary>Solution E7</summary>
   
-  ### Solution E7
+  
   ```R
   mtcars %>% 
     mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual")) %>% 
@@ -135,7 +135,7 @@ E8. Use the `group_by` and `summarise` functions to calculate the mean horsepowe
 <details>
   <summary>Solution E8</summary>
   
-  ### Solution E8
+  
   ```R
   mtcars %>% 
     group_by(cyl) %>% 
@@ -150,7 +150,7 @@ Use the `group_by` and `summarise` functions to calculate the mean and max fuel 
 <details>
   <summary>Solution E9</summary>
   
-  ### Solution E9
+  
   ```R
   mtcars %>%
     mutate(liter_per_10km = 23.52/mpg) %>% 
@@ -169,7 +169,7 @@ Check number if rows in the data frame by using the command `nrow` and remove th
 <details>
   <summary>Solution E10</summary>
   
-  ### Solution E10
+  
   ```R
   test_data <- bind_rows(mtcars, mtcars)
   nrow(test_data)
@@ -197,7 +197,7 @@ df %>% mutate(across(..., ~replace(., is.na(.), median(., na.rm=TRUE))))
 <details>
   <summary>Solution E11</summary>
   
-  ### Solution E11
+  
   ```R
   df %>% mutate(A = replace(A, is.na(A), median(A, na.rm = TRUE)))
   df %>% mutate(across(A:C, ~replace(., is.na(.), median(., na.rm=TRUE))))
