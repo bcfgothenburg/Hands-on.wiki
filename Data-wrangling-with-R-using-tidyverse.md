@@ -9,7 +9,7 @@ Data preparation and preprocessing is done to prepare data for further analytics
 Majority of the time is spent on this rather than analytics (about 50-80% of the time).
 ## Tidy data
 Tidy data makes data manipulation, modelling and visualization easier.
-Tidying your data means storing it in a consistent form. When your data is tidy, each column is a column, and each row is an observation. 
+Tidying your data means storing it in a consistent form. When your data is tidy, each variable is a column, and each row is an observation. 
 Once you have tidy data, a common first step is to transform it. 
 Transformation includes narrowing in on observations of interest (data from a certain year, all cars with a certain color), 
 creating new columns that are functions of existing columns (like computing BMI from height and weight), and calculating summary statistics (like counts or means). Together, tidying and transforming are called wrangling.
