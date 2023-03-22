@@ -108,50 +108,35 @@ mtcars %>%
   summarise(mean_liter_per_10km = mean(liter_per_10km, na.rm = TRUE),
             max_liter_per_10km = max(liter_per_10km, na.rm = TRUE))
 ```
-Good Luck\!
-***
 
-## Tidyverse: more data wrangling
-First install and load the tidyverse package if you haven't yet. 
-```{r}
-# install.packages("tidyverse")
-library(tidyverse)
-# install.packages("broom")
-library(broom)
-```
-E1. Remove duplicated rows in your dataset using the `distinct` function
-First create duplicated sample data by running `test_data <- rbind(mtcars, mtcars)` which binds two identical datasets together.
+E10. Remove duplicated rows in your dataset using the `distinct` function
+First create duplicated sample data by running `test_data <- bind_rows(mtcars, mtcars)` which binds two identical datasets together.
 Check number if rows in the data frame by using the command `nrow` and remove the duplicated rows by using the `distinct` function and use `nrow` again to check it worked. HINT: use `?distinct` to see an example. 
 ```
-test_data <- rbind(mtcars, mtcars)
+test_data <- bind_rows(mtcars, mtcars)
 nrow(test_data)
 test_data <- test_data %>% distinct
 nrow(test_data)
 ```
-E2. Missing values: first create some sample data.
+E11. Basic imputation: first create some sample data with some missing values.
 ```{r}
 df <- data.frame(A = c(2,NA,9,NA),                 
-                 B = c(4,NA, 55,66),                 
-                 C = c(3,44,1,22))
+                 B = c(4,NA,55,66),                 
+                 C = c(3,44,1,NA))
 ```
-and run the `tidy` function from the broom package to get an overview of the dataset. Now replace all NAs with the median for variable A using `mutate` and `replace` function in R. HINT: use `?replace` to see an example. 
-If you have time try do it for all variable using `mutate_all` function. Hint use `.`, which refers to all the columns to which the functions in `funs` are applied. 
+We are going to replace all NAs in column A with the median for column A using `mutate` and `replace` functions. This can be done using the following code, where you should replace the three dots with the correct column name.
 ```
-tidy(df)
+df %>% mutate(... = replace(..., is.na(...), median(..., na.rm = TRUE)))
+```
+
+To do this for all columns use `mutate` and the `across` function. This can be done using the following code, where you should replace the three dots with the correct column names.
+```
+df %>% mutate(across(..., ~replace(., is.na(.), median(., na.rm=TRUE))))
+```
+
+```{r, foldcode=TRUE}
 df %>% mutate(A = replace(A, is.na(A), median(A, na.rm = TRUE)))
-df %>% mutate_all(funs(replace(., is.na(.), median(., na.rm = TRUE))))
-```
-E3. Count observation in a dataset: first count the observation in the dataset `mtcars` by using the `tally` function and thereafter the `count` function on the cyl variable and note the difference. HINT: use `?count`and `?tally` to see examples. 
-Thereafter and count/tally to the dataset in the dataset mtcars by using the `add_tally` function and therafter the `add_count` function on the cyl variable and note the difference. HINT: use `?add_tally`and `?add_count` to see examples. 
-```
-mtcars %>% tally()
-mtcars %>% count(cyl)
-mtcars %>% add_tally()
-mtcars %>% add_count(cyl)
-```
-E4. Counting unique values of a variable: use the `n_distinct` function to count the number of unique values for the cyl variable in the `mtcars` dataset. HINT: use `?n_distinct` to see an example. 
-```
-mtcars %>% summarise(n = n_distinct(cyl))
+df %>% mutate(across(A:C, ~replace(., is.na(.), median(., na.rm=TRUE))))
 ```
 
 _Developed by Björn Andersson and Jari Martikainen 2023_
