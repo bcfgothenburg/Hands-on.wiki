@@ -9,10 +9,10 @@ Data preparation and preprocessing is done to prepare data for further analytics
 Majority of the time is spent on this rather than analytics (about 50-80% of the time).
 ## Tidy data
 Tidy data makes data manipulation, modelling and visualization easier.
-Tidying your data means storing it in a consistent form. When your data is tidy, each column is a variable, and each row is an observation. 
+Tidying your data means storing it in a consistent form. When your data is tidy, each column is a column, and each row is an observation. 
 Once you have tidy data, a common first step is to transform it. 
 Transformation includes narrowing in on observations of interest (data from a certain year, all cars with a certain color), 
-creating new variables that are functions of existing variables (like computing BMI from height and weight), and calculating summary statistics (like counts or means). Together, tidying and transforming are called wrangling.
+creating new columns that are functions of existing columns (like computing BMI from height and weight), and calculating summary statistics (like counts or means). Together, tidying and transforming are called wrangling.
 ## dplyr basics
 Pipe operator `%>%`, passes object on left hand side right hand side `%>%` 
 
@@ -23,7 +23,7 @@ iris %>%
   summarise(avg = mean(Sepal.Width)) %>%
   arrange(avg)
 ```
-This can be interpreted as use dataset iris, group it on Species, use the summarise function to calculate the mean Sepal Width (variable avg) and arrange/sort it on the new variable avg. 
+This can be interpreted as use dataset iris, group it on Species, use the summarise function to calculate the mean Sepal Width (column avg) and arrange/sort it on the new column avg. 
 
 ## dplyr verbs
 
@@ -60,7 +60,7 @@ E1. Get to know the data in the built in dataset `mtcars` by using the following
 head(mtcars)
 summary(mtcars)
 ```
-E2. Use the `filter` function to select all cars with 6 cylinders (variable cyl) in the dataset mtcars. HINT: use `?filter` to see an example.
+E2. Use the `filter` function to select all cars with 6 cylinders (column cyl) in the dataset mtcars. HINT: use `?filter` to see an example.
 <details>
   <summary>Solution</summary>
   
@@ -71,7 +71,7 @@ E2. Use the `filter` function to select all cars with 6 cylinders (variable cyl)
 </details>
 
 
-E3. Use the `filter` function to select all cars with 6 cylinders (variable cyl) that can drive more than 20 miles per gallon (variable mpg) in the dataset mtcars.
+E3. Use the `filter` function to select all cars with 6 cylinders (column cyl) that can drive more than 20 miles per gallon (column mpg) in the dataset mtcars.
 <details>
   <summary>Solution</summary>
   
@@ -81,7 +81,7 @@ E3. Use the `filter` function to select all cars with 6 cylinders (variable cyl)
   ```
 </details>
 
-E4. Use the `select` function to select variable cyl and gear in the dataset mtcars. HINT: use `?select` to see an example.
+E4. Use the `select` function to select column cyl and gear in the dataset mtcars. HINT: use `?select` to see an example.
 
 <details>
   <summary>Solution</summary>
@@ -103,7 +103,7 @@ E5. Use the `select` function to select the first five columns and the last colu
   ```
 </details>
 
-E6. Use the `mutate` function to create a new variable called liter_per_10km which is the ratio of 23.52 and mpg in the dataset mtcars. HINT: use `?mutate` to see an example.
+E6. Use the `mutate` function to create a new column called liter_per_10km which is the ratio of 23.52 and mpg in the dataset mtcars. HINT: use `?mutate` to see an example.
 <details>
   <summary>Solution</summary>
   
@@ -131,7 +131,7 @@ Now extract the newly created column am_recoded using `select` or `pull` and pip
   ```
 </details>
 
-E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (variable hp) grouped by number of cylinders (variable cyl) in the dataset mtcars. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
+E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (column hp) grouped by number of cylinders (column cyl) in the dataset mtcars. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
 <details>
   <summary>Solution</summary>
   
@@ -145,8 +145,8 @@ E8. Use the `group_by` and `summarise` functions to calculate the mean horsepowe
 </details>
 
 
-E9. Combine what you have learned so far: Use the `mutate` function to create a new variable called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars.
-Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (variable cyl). What do you have left?
+E9. Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars.
+Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (column cyl). What do you have left?
 <details>
   <summary>Solution</summary>
   
