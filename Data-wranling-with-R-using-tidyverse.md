@@ -78,46 +78,80 @@ names(mtcars)
 mtcars %>% select(mpg:drat, carb)
 ```
 E6. Use the `mutate` function to create a new variable called liter_per_10km which is the ratio of 23.52 and mpg in the dataset mtcars. HINT: use `?mutate` to see an example.
-```
-mtcars %>% mutate(liter_per_10km = 23.52/mpg)
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>% 
+    mutate(liter_per_10km = 23.52/mpg)
+  ```
+</details>
+
 E7. Use the following code to recode the numeric column am to a factor column called am_recoded where  0 = Automatic, 1 = Manual.
 
 `mtcars %>% mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual"))`
 
 Now extract the newly created column am_recoded using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
-
-```
-mtcars %>% mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual")) %>% select(am_recoded) %>% table
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>% 
+    mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual")) %>% 
+    select(am_recoded) %>% 
+    table
+  ```
+</details>
 
 E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (variable hp) grouped by number of cylinders (variable cyl) in the dataset mtcars. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
-```
-mtcars %>% 
-  group_by(cyl) %>% 
-  summarise(mean_hp = mean(hp, na.rm = TRUE) ) %>%
-  arrange(desc(mean_hp))
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>% 
+    group_by(cyl) %>% 
+    summarise(mean_hp = mean(hp, na.rm = TRUE) ) %>%
+    arrange(desc(mean_hp))
+  ```
+</details>
+
 
 E9. Combine what you have learned so far: Use the `mutate` function to create a new variable called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars
 Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (variable cyl). What do you have left?
-```
-mtcars %>%
-  mutate(liter_per_10km = 23.52/mpg) %>% 
-  group_by(cyl) %>%
-  summarise(mean_liter_per_10km = mean(liter_per_10km, na.rm = TRUE),
-            max_liter_per_10km = max(liter_per_10km, na.rm = TRUE))
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>%
+    mutate(liter_per_10km = 23.52/mpg) %>% 
+    group_by(cyl) %>%
+    summarise(mean_liter_per_10km = mean(liter_per_10km, na.rm = TRUE),
+              max_liter_per_10km = max(liter_per_10km, na.rm = TRUE))
+
+  ```
+</details>
+
 
 E10. Remove duplicated rows in your dataset using the `distinct` function
 First create duplicated sample data by running `test_data <- bind_rows(mtcars, mtcars)` which binds two identical datasets together.
 Check number if rows in the data frame by using the command `nrow` and remove the duplicated rows by using the `distinct` function and use `nrow` again to check it worked. HINT: use `?distinct` to see an example. 
-```
-test_data <- bind_rows(mtcars, mtcars)
-nrow(test_data)
-test_data <- test_data %>% distinct
-nrow(test_data)
-```
+
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  test_data <- bind_rows(mtcars, mtcars)
+  nrow(test_data)
+  test_data <- test_data %>% distinct
+  nrow(test_data)
+  ```
+</details>
+
 E11. Basic imputation: first create some sample data with some missing values.
 ```{r}
 df <- data.frame(A = c(2,NA,9,NA),                 
@@ -134,9 +168,16 @@ To do this for all columns use `mutate` and the `across` function. This can be d
 df %>% mutate(across(..., ~replace(., is.na(.), median(., na.rm=TRUE))))
 ```
 
-```{r, foldcode=TRUE}
-df %>% mutate(A = replace(A, is.na(A), median(A, na.rm = TRUE)))
-df %>% mutate(across(A:C, ~replace(., is.na(.), median(., na.rm=TRUE))))
-```
+
+
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  df %>% mutate(A = replace(A, is.na(A), median(A, na.rm = TRUE)))
+  df %>% mutate(across(A:C, ~replace(., is.na(.), median(., na.rm=TRUE))))
+  ```
+</details>
 
 _Developed by Björn Andersson and Jari Martikainen 2023_
