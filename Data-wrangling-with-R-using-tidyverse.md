@@ -27,7 +27,7 @@ This can be interpreted as use dataset `iris`, group it on `Species`, use the `s
 
 ## dplyr verbs
 
-`mutate()` adds new columns that are functions of existing columns
+`mutate()` adds new columns that are functions of existing columns.
 
 `select()` keep columns based on their names.
 
