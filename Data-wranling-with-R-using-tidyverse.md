@@ -61,22 +61,48 @@ head(mtcars)
 summary(mtcars)
 ```
 E2. Use the `filter` function to select all cars with 6 cylinders (variable cyl) in the dataset mtcars. HINT: use `?filter` to see an example.
-```
-mtcars %>% filter(cyl == 6)
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>% filter(cyl == 6)
+  ```
+</details>
+
+
 E3. Use the `filter` function to select all cars with 6 cylinders (variable cyl) that can drive more than 20 miles per gallon (variable mpg) in the dataset mtcars.
-```
-mtcars %>% filter(cyl == 6, mpg > 20)
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>% filter(cyl == 6, mpg > 20)
+  ```
+</details>
+
 E4. Use the `select` function to select variable cyl and gear in the dataset mtcars. HINT: use `?select` to see an example.
-```
-mtcars %>% select(cyl, gear)
-```
+
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  mtcars %>% select(cyl, gear)
+  ```
+</details>
+
 E5. Use the `select` function to select the first five columns and the last column in the dataset mtcars. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
-```
-names(mtcars)
-mtcars %>% select(mpg:drat, carb)
-```
+<details>
+  <summary>Solution</summary>
+  
+  ### Solution
+  ```R
+  names(mtcars)
+  mtcars %>% select(mpg:drat, carb)
+  ```
+</details>
+
 E6. Use the `mutate` function to create a new variable called liter_per_10km which is the ratio of 23.52 and mpg in the dataset mtcars. HINT: use `?mutate` to see an example.
 <details>
   <summary>Solution</summary>
@@ -113,13 +139,13 @@ E8. Use the `group_by` and `summarise` functions to calculate the mean horsepowe
   ```R
   mtcars %>% 
     group_by(cyl) %>% 
-    summarise(mean_hp = mean(hp, na.rm = TRUE) ) %>%
+    summarise(mean_hp = mean(hp)) %>%
     arrange(desc(mean_hp))
   ```
 </details>
 
 
-E9. Combine what you have learned so far: Use the `mutate` function to create a new variable called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars
+E9. Combine what you have learned so far: Use the `mutate` function to create a new variable called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars.
 Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (variable cyl). What do you have left?
 <details>
   <summary>Solution</summary>
@@ -129,8 +155,8 @@ Use the `group_by` and `summarise` functions to calculate the mean and max fuel 
   mtcars %>%
     mutate(liter_per_10km = 23.52/mpg) %>% 
     group_by(cyl) %>%
-    summarise(mean_liter_per_10km = mean(liter_per_10km, na.rm = TRUE),
-              max_liter_per_10km = max(liter_per_10km, na.rm = TRUE))
+    summarise(mean_liter_per_10km = mean(liter_per_10km),
+              max_liter_per_10km = max(liter_per_10km))
 
   ```
 </details>
