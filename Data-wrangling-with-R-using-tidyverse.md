@@ -20,10 +20,10 @@ Pipe operator `%>%`, passes object on left hand side right hand side `%>%`
 ```
 iris %>%
   group_by(Species) %>%
-  summarise(avg = mean(Sepal.Width)) %>%
-  arrange(avg)
+  summarise(mean_sw = mean(Sepal.Width)) %>%
+  arrange(mean_sw)
 ```
-This can be interpreted as use dataset iris, group it on Species, use the summarise function to calculate the mean Sepal Width (column avg) and arrange/sort it on the new column avg. 
+This can be interpreted as use dataset `iris`, group it on `Species`, use the `summarise` function to calculate the mean `Sepal.Width` (column `mean_sw`) and arrange/sort it on the new column `mean_sw`. 
 
 ## dplyr verbs
 
@@ -60,7 +60,7 @@ E1. Get to know the data in the built in dataset `mtcars` by using the following
 head(mtcars)
 summary(mtcars)
 ```
-E2. Use the `filter` function to select all cars with 6 cylinders (column cyl) in the dataset mtcars. HINT: use `?filter` to see an example.
+E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
 <details>
   <summary>Solution</summary>
   
@@ -71,7 +71,7 @@ E2. Use the `filter` function to select all cars with 6 cylinders (column cyl) i
 </details>
 
 
-E3. Use the `filter` function to select all cars with 6 cylinders (column cyl) that can drive more than 20 miles per gallon (column mpg) in the dataset mtcars.
+E3. Use the `filter` function to select all cars with 6 cylinders (column `cyl`) that can drive more than 20 miles per gallon (column `mpg`) in the dataset `mtcars`.
 <details>
   <summary>Solution</summary>
   
@@ -81,7 +81,7 @@ E3. Use the `filter` function to select all cars with 6 cylinders (column cyl) t
   ```
 </details>
 
-E4. Use the `select` function to select column cyl and gear in the dataset mtcars. HINT: use `?select` to see an example.
+E4. Use the `select` function to select column `cyl` and `gear` in the dataset `mtcars`. HINT: use `?select` to see an example.
 
 <details>
   <summary>Solution</summary>
@@ -92,7 +92,7 @@ E4. Use the `select` function to select column cyl and gear in the dataset mtcar
   ```
 </details>
 
-E5. Use the `select` function to select the first five columns and the last column in the dataset mtcars. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
+E5. Use the `select` function to select the first five columns and the last column in the dataset `mtcars`. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
 <details>
   <summary>Solution</summary>
   
@@ -103,7 +103,7 @@ E5. Use the `select` function to select the first five columns and the last colu
   ```
 </details>
 
-E6. Use the `mutate` function to create a new column called liter_per_10km which is the ratio of 23.52 and mpg in the dataset mtcars. HINT: use `?mutate` to see an example.
+E6. One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to transform `mpg` to a new column called `liter_per_10km` by dividing 23.52 with `mpg` in the dataset `mtcars`. HINT: use `?mutate` to see an example.
 <details>
   <summary>Solution</summary>
   
@@ -131,7 +131,7 @@ Now extract the newly created column am_recoded using `select` or `pull` and pip
   ```
 </details>
 
-E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (column hp) grouped by number of cylinders (column cyl) in the dataset mtcars. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
+E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (column `hp`) grouped by number of cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
 <details>
   <summary>Solution</summary>
   
@@ -145,8 +145,8 @@ E8. Use the `group_by` and `summarise` functions to calculate the mean horsepowe
 </details>
 
 
-E9. Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and mpg in the dataset mtcars.
-Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (column cyl). What do you have left?
+E9. Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and `mpg` in the dataset `mtcars`.
+Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (column `cyl`). What do you have left?
 <details>
   <summary>Solution</summary>
   
