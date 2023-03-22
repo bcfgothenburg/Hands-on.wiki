@@ -64,7 +64,7 @@ E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
 <details>
   <summary>Solution E2</summary>
   
-  ### Solution E2
+  Solution E2
   ```R
   mtcars %>% filter(cyl == 6)
   ```
