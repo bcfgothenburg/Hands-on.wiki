@@ -54,13 +54,13 @@ library(tidyverse)
 ```
 
 ### Exercises
-E1. Get to know the data in the built in dataset `mtcars` by using the following code
+**E1.** Get to know the data in the built in dataset `mtcars` by using the following code
 ```{r}
 ?mtcars
 head(mtcars)
 summary(mtcars)
 ```
-E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
+**E2.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
 <details>
   <summary>Solution E2</summary>
   
@@ -71,7 +71,7 @@ E2. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
 </details>
 
 
-E3. Use the `filter` function to select all cars with 6 cylinders (column `cyl`) that can drive more than 20 miles per gallon (column `mpg`) in the dataset `mtcars`.
+**E3.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) that can drive more than 20 miles per gallon (column `mpg`) in the dataset `mtcars`.
 <details>
   <summary>Solution E3</summary>
   
@@ -81,7 +81,7 @@ E3. Use the `filter` function to select all cars with 6 cylinders (column `cyl`)
   ```
 </details>
 
-E4. Use the `select` function to select column `cyl` and `gear` in the dataset `mtcars`. HINT: use `?select` to see an example.
+**E4.** Use the `select` function to select column `cyl` and `gear` in the dataset `mtcars`. HINT: use `?select` to see an example.
 
 <details>
   <summary>Solution E4</summary>
@@ -92,7 +92,7 @@ E4. Use the `select` function to select column `cyl` and `gear` in the dataset `
   ```
 </details>
 
-E5. Use the `select` function to select the first five columns and the last column in the dataset `mtcars`. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
+**E5.** Use the `select` function to select the first five columns and the last column in the dataset `mtcars`. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
 <details>
   <summary>Solution E5</summary>
   
@@ -103,7 +103,7 @@ E5. Use the `select` function to select the first five columns and the last colu
   ```
 </details>
 
-E6. One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to transform `mpg` to a new column called `liter_per_10km` by dividing 23.52 with `mpg` in the dataset `mtcars`. HINT: use `?mutate` to see an example.
+**E6.** One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to transform `mpg` to a new column called `liter_per_10km` by dividing 23.52 with `mpg` in the dataset `mtcars`. HINT: use `?mutate` to see an example.
 <details>
   <summary>Solution E6</summary>
   
@@ -114,7 +114,7 @@ E6. One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to 
   ```
 </details>
 
-E7. Use the following code to recode the numeric column am to a factor column called am_recoded where  0 = Automatic, 1 = Manual.
+**E7.** Use the following code to recode the numeric column am to a factor column called am_recoded where  0 = Automatic, 1 = Manual.
 
 `mtcars %>% mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual"))`
 
@@ -131,7 +131,7 @@ Now extract the newly created column am_recoded using `select` or `pull` and pip
   ```
 </details>
 
-E8. Use the `group_by` and `summarise` functions to calculate the mean horsepower (column `hp`) grouped by number of cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
+**E8.** Use the `group_by` and `summarise` functions to calculate the mean horsepower (column `hp`) grouped by number of cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
 <details>
   <summary>Solution E8</summary>
   
@@ -145,7 +145,7 @@ E8. Use the `group_by` and `summarise` functions to calculate the mean horsepowe
 </details>
 
 
-E9. Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and `mpg` in the dataset `mtcars`.
+**E9.** Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and `mpg` in the dataset `mtcars`.
 Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (column `cyl`). What do you have left?
 <details>
   <summary>Solution E9</summary>
@@ -162,7 +162,7 @@ Use the `group_by` and `summarise` functions to calculate the mean and max fuel 
 </details>
 
 
-E10. Remove duplicated rows in your dataset using the `distinct` function
+**E10.** Remove duplicated rows in your dataset using the `distinct` function
 First create duplicated sample data by running `test_data <- bind_rows(mtcars, mtcars)` which binds two identical datasets together.
 Check number if rows in the data frame by using the command `nrow` and remove the duplicated rows by using the `distinct` function and use `nrow` again to check it worked. HINT: use `?distinct` to see an example. 
 
@@ -178,7 +178,7 @@ Check number if rows in the data frame by using the command `nrow` and remove th
   ```
 </details>
 
-E11. Basic imputation: first create some sample data with some missing values.
+**E11.** Basic imputation: first create some sample data with some missing values.
 ```{r}
 df <- data.frame(A = c(2,NA,9,NA),                 
                  B = c(4,NA,55,66),                 
