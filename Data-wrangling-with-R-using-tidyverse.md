@@ -17,7 +17,7 @@ creating new columns that are functions of existing columns (like computing BMI 
 Pipe operator `%>%`, passes object on left hand side right hand side `%>%` 
 
 "Piping" with `%>%` makes code more readable, e.g.
-```
+```R
 iris %>%
   group_by(Species) %>%
   summarise(mean_sw = mean(Sepal.Width)) %>%
@@ -48,7 +48,7 @@ Good Luck\!
 
 ## Tidyverse: get started
 First install and load the `tidyverse` package if you haven't yet.
-```{r}
+```{R}
 # install.packages("tidyverse")
 library(tidyverse)
 ```
@@ -116,7 +116,9 @@ summary(mtcars)
 
 **E7.** Use the following code to recode the numeric column am to a factor column called am_recoded where  0 = Automatic, 1 = Manual.
 
-`mtcars %>% mutate(am_recoded = recode(am, "0" = "Automatic", "1" = "Manual"))`
+```R
+mtcars %>% mutate(am_recoded = recode(am, "0" = "Automatic", "1" = "Manual"))
+```
 
 Now extract the newly created column `am_recoded` using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
 <details>
@@ -179,18 +181,18 @@ Check number if rows in the data frame by using the command `nrow` and remove th
 </details>
 
 **E11.** Basic imputation: first create some sample data with some missing values.
-```{r}
+```R
 df <- data.frame(A = c(2,NA,9,NA),                 
                  B = c(4,NA,55,66),                 
                  C = c(3,44,1,NA))
 ```
 We are going to replace all NAs in column A with the median for column A using `mutate` and `replace` functions. This can be done using the following code, where you should replace the three dots with the correct column name.
-```
+```R
 df %>% mutate(... = replace(..., is.na(...), median(..., na.rm = TRUE)))
 ```
 
 To do this for all columns use `mutate` and the `across` function. This can be done using the following code, where you should replace the three dots with the correct column names.
-```
+```R
 df %>% mutate(across(..., ~replace(., is.na(.), median(., na.rm=TRUE))))
 ```
 
