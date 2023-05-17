@@ -9,7 +9,7 @@ Linear regression uses the ordinary least squares method (OLS) to determine the 
 
 Y = a + bX
 
-where Y is the dependent variable, a is intercept, b is the slope and X is the independent variable.
+where $Y$ is the dependent variable, $a$ is intercept, $b$ is the slope and $X$ is the independent variable.
 
 ### Model performance
 [Pearson coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), or Pearson's $r$, measures the strength and direction of a linear relationship between two variables. The [R-squared value](https://en.wikipedia.org/wiki/Coefficient_of_determination), denoted by $R^2$, is the square of the correlation. It measures the proportion of variation in the dependent variable that can be attributed to the independent variable.
@@ -19,58 +19,56 @@ where Y is the dependent variable, a is intercept, b is the slope and X is the i
     <img src="https://github.com/bcfgothenburg/Hands-on/blob/master/scatter_plot.png">
 </p>
 
-The regression coefficient $b$ can now have different signs, which can be interpreted as follows:
+The regression coefficient $b$ can have different signs, which can be interpreted as follows:
 
 * $b > 0$:  positive correlation between x and y (as x increases, y increases)
 * $b < 0$:  negative correlation between x and y (as x increases, y decreases)
 * $b = 0$:  no correlation between x and y
 
-## Tidy data
-Tidy data makes data manipulation, modelling and visualization easier.
-Tidying your data means storing it in a consistent form. When your data is tidy, each variable is a column, and each row is an observation. 
-Once you have tidy data, a common first step is to transform it. 
-Transformation includes narrowing in on observations of interest (data from a certain year, all cars with a certain color), 
-creating new columns that are functions of existing columns (like computing BMI from height and weight), and calculating summary statistics (like counts or means). Together, tidying and transforming are called wrangling.
+
+## Background - Logistic regression
+[Logistic regression](https://en.wikipedia.org/wiki/Logistic_regression) estimates the effects of independent variables on an binary dependent variable (i.e. yes/no, case/control, male/female).
+logOR = ax + b
 
 
-## dplyr basics
-Pipe operator `%>%`, passes object on left hand side right hand side `%>%` 
+In logistic regression, the odds ratio (OR) is used to interpret the association between the dependent and independent variables.
 
-"Piping" with `%>%` makes code more readable, e.g.
+To interpret the odds ratio, the value of one indicates both conditions have equal odds. As the OR deviates from one in either direction, the association between the dependent and independent variable increases.
+
+* OR = 1: There is no association
+* OR > 1: There is an increased risk
+* OR < 1: There is an decreased risk
+
+
+
+## R regression basics
+### Linear regression can be performed in R with the function `lm`:
+
+The `lm` command takes the variables in the format:
 ```R
-iris %>%
-  group_by(Species) %>%
-  summarise(mean_sw = mean(Sepal.Width)) %>%
-  arrange(mean_sw)
+lm_model <- lm(dependent_variable ~ independent_variables, data = data_input)
 ```
-This can be interpreted as use dataset `iris`, group it on `Species`, use the `summarise` function to calculate the mean `Sepal.Width` (column `mean_sw`) and arrange/sort it on the new column `mean_sw`. 
-
-## dplyr verbs
-
-`mutate()` adds new columns that are functions of existing columns.
-
-`select()` keep columns based on their names.
-
-`filter()` keep rows matching a condition.
-
-`summarise()` reduces multiple values down to a single summary.
-
-`arrange()` changes the ordering of the rows.
-
-Other frequently used: `rename()`, `distinct()`, `drop_na()`, `left_join()` etc.
+With the command `summary(lm_model)` you can see detailed information on the model's performance and coefficients.
 
 
-These all combine naturally with `group_by()` which allows you to perform any operation "by group".
-If you need help just use the help function or simply `?`, for example `?mutate`. By scrolling down to the examples for the functions you have a good way to learn how to use the functions.
+### Logistic regression can be performed in R with the function `glm` with the argument `family="binomial"`:
 
-So lets start the first data wrangling with tidyverse excersise!
-Good Luck\!
+The `glm` command takes the variables in the format:
+```R
+glm_model <- glm(dependent_variable ~ independent_variables, data = data_input, family="binomial")
+```
+Note that we have to use `family="binomial"` when we have a binary dependent variable.
 
-## Tidyverse: get started
-First install and load the `tidyverse` package if you haven't yet.
+With the command `summary(glm_model)` you can see detailed information on the model's performance and coefficients.
+
+
+## Before you start
+First install and load the `tidyverse` and `broom` packages if you haven't yet.
 ```{R}
 # install.packages("tidyverse")
+# install.packages("broom")
 library(tidyverse)
+library(broom)
 ```
 
 ### Exercises
