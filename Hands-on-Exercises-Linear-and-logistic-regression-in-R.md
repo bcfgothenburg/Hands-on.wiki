@@ -94,7 +94,7 @@ theme_classic()
 </details>
 
 
-**E3.** In the scatter plot in E2 you could see that the more horse power a car has, the less miles per gallon the can travel. Now it is time to run a linear regression model using the `lm` function. Use `mpg` as dependent variable, `hp` as independent variable and use the dataset mtcars.
+**E3.** In the scatter plot in E2 you could see that the more horse power a car has, the less miles per gallon it can travel. Now it is time to run a linear regression model using the `lm` function. Use `mpg` as dependent variable, `hp` as independent variable and use the dataset mtcars.
 <details>
   <summary>Solution E3</summary>
   
