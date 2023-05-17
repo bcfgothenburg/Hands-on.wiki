@@ -15,6 +15,16 @@ where Y is the dependent variable, a is intercept, b is the slope and X is the i
 [Pearson coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), or Pearson's $r$, measures the strength and direction of a linear relationship between two variables. The [R-squared value](https://en.wikipedia.org/wiki/Coefficient_of_determination), denoted by $R^2$, is the square of the correlation. It measures the proportion of variation in the dependent variable that can be attributed to the independent variable.
 
 
+<p align="center">
+    <img src="https://github.com/bcfgothenburg/Hands-on/blob/master/scatter_plot.png">
+</p>
+
+The regression coefficient $b$ can now have different signs, which can be interpreted as follows:
+
+* $b > 0$:  positive correlation between x and y (as x increases, y increases)
+* $b < 0$:  negative correlation between x and y (as x increases, y decreases)
+* $b = 0$:  no correlation between x and y
+
 ## Tidy data
 Tidy data makes data manipulation, modelling and visualization easier.
 Tidying your data means storing it in a consistent form. When your data is tidy, each variable is a column, and each row is an observation. 
