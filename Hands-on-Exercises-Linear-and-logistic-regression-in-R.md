@@ -78,57 +78,72 @@ library(broom)
 head(mtcars)
 summary(mtcars)
 ```
-**E2.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
+**E2.** Before you start with your linear regression analysis it is always a good idea to start with a simple plot(s) of the variables of interest. This part is called exploratory data analysis (EDA). Create a scatter plot for the variables `mpg` and `hp` in the dataset `mtcars`
+
+
 <details>
   <summary>Solution E2</summary>
   
   
   ```R
-  mtcars %>% filter(cyl == 6)
+  mtcars %>% 
+ggplot(aes(hp, mpg)) + 
+geom_point() +
+theme_classic()
   ```
 </details>
 
 
-**E3.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) that can drive more than 20 miles per gallon (column `mpg`) in the dataset `mtcars`.
+**E3.** In the scatter plot in E2 you could see that the more horse power a car has, the less miles per gallon the can travel. Now it is time to run a linear regression model using the `lm` function. Use `mpg` as dependent variable, `hp` as independent variable and use the dataset mtcars.
 <details>
   <summary>Solution E3</summary>
   
   
   ```R
-  mtcars %>% filter(cyl == 6, mpg > 20)
+  lm(mpg ~ hp, data=mtcars)
   ```
 </details>
 
-**E4.** Use the `select` function to select column `cyl` and `gear` in the dataset `mtcars`. HINT: use `?select` to see an example.
+**E4.** Store linear regression model from E3 to an object called `lm_fit` and use the `summary()` function on the `lm_fit` object 
 
 <details>
   <summary>Solution E4</summary>
   
   
   ```R
-  mtcars %>% select(cyl, gear)
+  lm_fit <- lm(mpg ~ hp, data=mtcars)
+  summary(lm_fit)
   ```
 </details>
 
-**E5.** Use the `select` function to select the first five columns and the last column in the dataset `mtcars`. HINT: use the `names` function to display the column names and thereafter use `:` within the select function to select the five first columns. Example: `select(first_column_name:fifth_column_name, last_column_name)`
+**E5.** The summary function outputs the summary of the analysis directly into the console which makes it difficult to further process the output. The `broom` package makes a modelers life easier as it contains functions to extract information from the summary of a model and returns it in standardised format (tibble) that you further can process or save. Load the package `broom` if you haven't and use three broom functions below on the `lm_fit` object:
+
+* tidy(): constructs a tibble that summarizes the model’s statistical findings. This includes coefficients and p-values for each term in a regression, per-cluster information in clustering applications, or per-test information for multtest functions.
+* augment(): add columns to the original data that was modeled. This includes predictions, residuals, and cluster assignments.
+* glance(): construct a concise one-row summary of the model. This typically contains values such as R^2, adjusted R^2, and residual standard error that are computed once for the entire model.
+
 <details>
   <summary>Solution E5</summary>
   
   
   ```R
-  names(mtcars)
-  mtcars %>% select(mpg:drat, carb)
+  tidy(lm_fit)
+  augment(lm_fit)
+  glance(lm_fit)
   ```
 </details>
 
-**E6.** One mpg corresponds to 23.52 liters per 10 km. Use the `mutate` function to transform `mpg` to a new column called `liter_per_10km` by dividing 23.52 with `mpg` in the dataset `mtcars`. HINT: use `?mutate` to see an example.
+**E6.** Let's add a regression line to the scatter plot in E1 using the ggplot layer `geom_smooth()` with `method="lm"`. By default this prints out the confidence interval and this can be disabled using the argument `se=FALSE`
 <details>
   <summary>Solution E6</summary>
   
   
   ```R
-  mtcars %>% 
-    mutate(liter_per_10km = 23.52/mpg)
+    mtcars %>% 
+ggplot(aes(hp, mpg)) + 
+geom_point() +
+geom_smooth(method="lm", se=FALSE) +
+theme_classic()
   ```
 </details>
 
