@@ -1,18 +1,28 @@
 Hands on Exercises Linear and logistic regression in R
 ================
-## Background - Tidyverse
-Tidyverse is a powerful set of tools used for data manipulation and visualization, including tools like `dplyr` and `ggplot2`. 
-`dplyr` is used to manipulate data by filtering, sorting, and summarizing a dataset. More info at https://dplyr.tidyverse.org/
+## Background
+Linear and logistic regression are used to describe data and to explain the relationship between the indpendent and dependent variables.
+In linear regression, the dependent variable is continuous (i.e. height and weight) while in logistic regression the dependent variable is binary (i.e. yes/no, case/control, male/female).
 
-## Background - Data preparation and preprocessing
-Data preparation and preprocessing is done to prepare data for further analytics/visualization.
-Majority of the time is spent on this rather than analytics (about 50-80% of the time).
+## Background - Linear regression
+Linear regression uses the ordinary least squares method (OLS) to determine the "best" straight line that describes the linear relationship between the dependent and independent variable
+
+Y = a + bX
+
+where Y is the dependent variable, a is intercept, b is the slope and X is the independent variable.
+
+### Model performance
+[Pearson coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), or Pearson's $r$, measures the strength and direction of a linear relationship between two variables. The [R-squared value](https://en.wikipedia.org/wiki/Coefficient_of_determination), denoted by $R^2$, is the square of the correlation. It measures the proportion of variation in the dependent variable that can be attributed to the independent variable.
+
+
 ## Tidy data
 Tidy data makes data manipulation, modelling and visualization easier.
 Tidying your data means storing it in a consistent form. When your data is tidy, each variable is a column, and each row is an observation. 
 Once you have tidy data, a common first step is to transform it. 
 Transformation includes narrowing in on observations of interest (data from a certain year, all cars with a certain color), 
 creating new columns that are functions of existing columns (like computing BMI from height and weight), and calculating summary statistics (like counts or means). Together, tidying and transforming are called wrangling.
+
+
 ## dplyr basics
 Pipe operator `%>%`, passes object on left hand side right hand side `%>%` 
 
