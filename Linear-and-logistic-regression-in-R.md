@@ -139,7 +139,7 @@ theme_classic()
   
   
   ```R
-    mtcars %>% 
+mtcars %>% 
 ggplot(aes(hp, mpg)) + 
 geom_point() +
 geom_smooth(method="lm", se=FALSE) +
