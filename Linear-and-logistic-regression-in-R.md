@@ -94,7 +94,7 @@ theme_classic()
 </details>
 
 
-**E3.** In the scatter plot in E2 you could see that the more horse power a car has, the less miles per gallon it can travel. Now it is time to run a linear regression model using the `lm` function. Use `mpg` as dependent variable, `hp` as independent variable and use the dataset mtcars.
+**E3.** In the scatter plot in E2 you could see that the more horse power a car has, the less miles per gallon it can travel. Now it is time to run a linear regression model using the `lm` function. Use fuel efficiency `mpg` as dependent variable, horsepower `hp` as independent variable and use the dataset mtcars.
 <details>
   <summary>Solution E3</summary>
   
@@ -104,7 +104,7 @@ theme_classic()
   ```
 </details>
 
-**E4.** Store linear regression model from E3 to an object called `lm_fit` and use the `summary()` function on the `lm_fit` object 
+**E4.** Store linear regression model from E3 to an object called `lm_fit` and use the `summary()` function on the `lm_fit` object. What is the coefficient of hp? What does it mean?
 
 <details>
   <summary>Solution E4</summary>
@@ -113,6 +113,7 @@ theme_classic()
   ```R
   lm_fit <- lm(mpg ~ hp, data=mtcars)
   summary(lm_fit)
+  # The coefficient is -0.06823. Every one unit increase in hp decreases the fuel efficiency with 0.06832 mpg.
   ```
 </details>
 
