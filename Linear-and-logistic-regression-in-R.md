@@ -210,6 +210,70 @@ tidy(glm_model, exponentiate=TRUE, conf.int=TRUE)
   ```
 </details>
 
-**E12.** 
+**E12.** Model probabilities
+<details>
+  <summary>Solution E12</summary>
+
+  ```R
+prob <- predict(glm_model, type = "response")
+pred.class <- if_else(prob > 0.5, "pos", "neg")
+  ```
+</details>
+
+**E13** Confusion matrix
+
+<details>
+  <summary>Solution E13</summary>
+
+  ```R
+table(predicted=pred.class, actual=PimaIndiansDiabetes$diabetes)
+  ```
+
+</details>
+
+**E14** Proportion of correctly classified observations:
+
+<details>
+  <summary>Solution E14</summary>
+
+  ```R
+mean(pred.class == PimaIndiansDiabetes2$diabetes)
+  ```
+</details>
+
+**E15** ROC CURVE
+
+<details>
+  <summary>Solution E15</summary>
+
+  ```R
+install.packages("pROC")
+library(pROC)
+roc(response = PimaIndiansDiabetes2$diabetes,
+    predictor = probabilities, 
+    plot = TRUE, 
+    legacy.axes = TRUE, 
+    percent = TRUE,
+    main = 'ROC curve',
+    xlab = 'False Positive Percentage (1 - Specificity)',
+    ylab = 'True Positive Percentage (Sensitivity)',print.auc = T,
+    print.auc.x = 100, 
+    print.auc.y = 100, 
+    col = 'firebrick', 
+    lwd = 3)
+  ```
+</details>
+
+**E16** CARET
+
+<details>
+  <summary>Solution E16</summary>
+
+  ```R
+install.packages("caret")
+library(caret)
+confusionMatrix(predicted.classes %>% factor, PimaIndiansDiabetes2$diabetes)
+  ```
+</details>
 
 _Developed by Björn Andersson and Jari Martikainen 2023_
