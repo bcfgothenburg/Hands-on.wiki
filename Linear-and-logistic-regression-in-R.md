@@ -147,96 +147,69 @@ theme_classic()
   ```
 </details>
 
-**E7.** Use the following code to recode the numeric column am to a factor column called am_recoded where  0 = Automatic, 1 = Manual.
+**E7.** We will now perform a logistic regression. Start by installing the package `mlbench` and load the dataset `PimaIndiansDiabetes` using the following commands.
 
 ```R
-mtcars %>% mutate(am_recoded = recode(am, "0" = "Automatic", "1" = "Manual"))
+install.packages("mlbench")
+data("PimaIndiansDiabetes", package = "mlbench")
 ```
 
-Now extract the newly created column `am_recoded` using `select` or `pull` and pipe it to `table` function to get a table displaying the number of cars that are automatic and manual
+
+Start by having a look at the data using the `head` function. As previously shown in the Regression basics above, we use the `glm` command with the argument `family=binomial` to perform a logistic regression. Use diabetes as the dependent variable and glucose as the independent variable from the dataset PimaIndiansDiabetes. Save the logistic regression model to an object named `glm_model`
 <details>
   <summary>Solution E7</summary>
   
   
   ```R
-  mtcars %>% 
-    mutate(am_recoded = recode(mtcars$am, "0" = "Automatic", "1" = "Manual")) %>% 
-    select(am_recoded) %>% 
-    table
+glm_model <- glm(diabetes ~ glucose, data=PimaIndiansDiabetes, family="binomial")
   ```
 </details>
 
-**E8.** Use the `group_by` and `summarise` functions to calculate the mean horsepower (column `hp`) grouped by number of cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?group_by` and `?summarise` to see examples. And finally sort the data using `arrange(desc(mean_hp))`
+**E8.** Is glucose significantly associated with diabetes? Use the `summary` function to display the glm_model output
 <details>
   <summary>Solution E8</summary>
   
   
   ```R
-  mtcars %>% 
-    group_by(cyl) %>% 
-    summarise(mean_hp = mean(hp)) %>%
-    arrange(desc(mean_hp))
+  summary(glm_model)
   ```
 </details>
 
 
-**E9.** Combine what you have learned so far: Use the `mutate` function to create a new column called liter_per_10km (as above) which is the ratio of 23.52 and `mpg` in the dataset `mtcars`.
-Use the `group_by` and `summarise` functions to calculate the mean and max fuel consumption liter_per_10km grouped by number of cylinders (column `cyl`). What do you have left?
+**E9.** The output from the summary function is not that useful (the coeffiecients are log odds ratios which are hard to interpret) as you normally want to look at the odds ratio from the logistic regression. Use the `tidy` function on the glm_model together with the argument `exponentiate=TRUE` to make it display odds ratios instead of log odds ratios. Note: this can also be done using base R with `exp(coef(glm_model))` but this gives the output to the console and not in a data frame format
 <details>
   <summary>Solution E9</summary>
   
   
   ```R
-  mtcars %>%
-    mutate(liter_per_10km = 23.52/mpg) %>% 
-    group_by(cyl) %>%
-    summarise(mean_liter_per_10km = mean(liter_per_10km),
-              max_liter_per_10km = max(liter_per_10km))
+tidy(glm_model, exponentiate=TRUE)
 
   ```
 </details>
 
 
-**E10.** Remove duplicated rows in your dataset using the `distinct` function
-First create duplicated sample data by running `test_data <- bind_rows(mtcars, mtcars)` which binds two identical datasets together.
-Check number if rows in the data frame by using the command `nrow` and remove the duplicated rows by using the `distinct` function and use `nrow` again to check it worked. HINT: use `?distinct` to see an example. 
+**E10.** What is the odds ratio of glucose in the model? What does it mean?
 
 <details>
   <summary>Solution E10</summary>
   
   
   ```R
-  test_data <- bind_rows(mtcars, mtcars)
-  nrow(test_data)
-  test_data <- test_data %>% distinct
-  nrow(test_data)
+  The odds ratio is 1.04 which means that for every one unit increase in glucose the risk of diabetes increases with 4%.
   ```
 </details>
 
-**E11.** Basic imputation: first create some sample data with some missing values.
-```R
-df <- data.frame(A = c(2,NA,9,NA),                 
-                 B = c(4,NA,55,66),                 
-                 C = c(3,44,1,NA))
-```
-We are going to replace all NAs in column A with the median for column A using `mutate` and `replace` functions. This can be done using the following code, where you should replace the three dots with the correct column name.
-```R
-df %>% mutate(... = replace(..., is.na(...), median(..., na.rm = TRUE)))
-```
-
-To do this for all columns use `mutate` and the `across` function. This can be done using the following code, where you should replace the three dots with the correct column names.
-```R
-df %>% mutate(across(..., ~replace(., is.na(.), median(., na.rm=TRUE))))
-```
+**E11.** Finally, compute the confidence intervals for the glm model. The tidy function is very useful as it can return confidence intervals by adding the argument `conf.int=TRUE`. If you combine it with the argument `exponentiate=TRUE` you get confidence intervals for the odds ratios.
 
 <details>
   <summary>Solution E11</summary>
   
   
   ```R
-  df %>% mutate(A = replace(A, is.na(A), median(A, na.rm = TRUE)))
-  df %>% mutate(across(A:C, ~replace(., is.na(.), median(., na.rm=TRUE))))
+tidy(glm_model, exponentiate=TRUE, conf.int=TRUE)
   ```
 </details>
+
+**E12.** 
 
 _Developed by Björn Andersson and Jari Martikainen 2023_
