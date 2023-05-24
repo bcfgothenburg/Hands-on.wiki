@@ -199,7 +199,7 @@ tidy(glm_model, exponentiate=TRUE)
   ```
 </details>
 
-**E11.** Finally, compute the confidence intervals for the glm model. The tidy function is very useful as it can return confidence intervals by adding the argument `conf.int=TRUE`. If you combine it with the argument `exponentiate=TRUE` you get confidence intervals for the odds ratios.
+**E11.** Finally, compute the confidence intervals for the glm model. The tidy function is very useful as it can return confidence intervals by adding the argument `conf.int=TRUE`. Combine it with the argument `exponentiate=TRUE` to get confidence intervals for the odds ratios.
 
 <details>
   <summary>Solution E11</summary>
