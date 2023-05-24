@@ -210,69 +210,69 @@ tidy(glm_model, exponentiate=TRUE, conf.int=TRUE)
   ```
 </details>
 
-**E12.** Model probabilities
+**E12.** Use the following code to predict the probability of being either diabetes-positive and diabetes-negative. 
+
+```R
+prob <- predict(glm_model, type = "response")
+```
+
+Use the following code to categorize individuals into the two groups "pos" and "neg" based on their predicted probabilities.
+
+```R
+pred.class <- if_else(prob > 0.5, "pos", "neg")
+```
+
+A confusion matrix is a cross tabulation of predicted classes versus observed classes from which accuracy, sensitivty, specificity etc can be computed. Use the `table` function with `predicted=pred.class` and `observed=PimaIndiansDiabetes$diabetes` to create the confusion matrix. How many has been correctly classified as having diabetes?
+
 <details>
   <summary>Solution E12</summary>
 
   ```R
-prob <- predict(glm_model, type = "response")
-pred.class <- if_else(prob > 0.5, "pos", "neg")
+table(predicted=pred.class, observed=PimaIndiansDiabetes$diabetes)
+# 130 is correctly classified as having diabetes
   ```
 </details>
 
-**E13** Confusion matrix
+**E13** You can get a lot of useful information about the performance of the model using the function `confusionMatrix` from the R package `caret`. Install the package using `install.packages("caret")` and load it. Now use the function `confusionMatrix` with the first argument  factor(pred.class) and second argument the observed classes (PimaIndiansDiabetes$diabetes).
 
 <details>
   <summary>Solution E13</summary>
 
   ```R
-table(predicted=pred.class, actual=PimaIndiansDiabetes$diabetes)
-  ```
-
-</details>
-
-**E14** Proportion of correctly classified observations:
-
-<details>
-  <summary>Solution E14</summary>
-
-  ```R
-mean(pred.class == PimaIndiansDiabetes2$diabetes)
+install.packages("caret")
+library(caret)
+confusionMatrix(factor(pred.class), PimaIndiansDiabetes$diabetes)
   ```
 </details>
 
-**E15** ROC CURVE
 
-<details>
-  <summary>Solution E15</summary>
+**E14** A common way to visualize the performance of a binary classifier is the Receiver Operating Characteristic curve (ROC curve). There is a lot of ways to do it in R. One easy way is to use the `roc` function from the `pROC` package. The `roc` functions takes as input the observed classes (PimaIndiansDiabetes$diabetes) and the predicted probabilities (prob). Install the package `pROC` and load it. Run the following code:
 
   ```R
 install.packages("pROC")
 library(pROC)
-roc(response = PimaIndiansDiabetes2$diabetes,
-    predictor = probabilities, 
+roc(response = PimaIndiansDiabetes$diabetes,
+    predictor = prob, 
     plot = TRUE, 
     legacy.axes = TRUE, 
     percent = TRUE,
     main = 'ROC curve',
     xlab = 'False Positive Percentage (1 - Specificity)',
-    ylab = 'True Positive Percentage (Sensitivity)',print.auc = T,
+    ylab = 'True Positive Percentage (Sensitivity)',
+    print.auc = TRUE,
     print.auc.x = 100, 
     print.auc.y = 100, 
     col = 'firebrick', 
     lwd = 3)
   ```
-</details>
 
-**E16** CARET
+What is the AUC?
 
 <details>
-  <summary>Solution E16</summary>
+  <summary>Solution E14</summary>
 
   ```R
-install.packages("caret")
-library(caret)
-confusionMatrix(predicted.classes %>% factor, PimaIndiansDiabetes2$diabetes)
+# The AUC is 78.8%
   ```
 </details>
 
