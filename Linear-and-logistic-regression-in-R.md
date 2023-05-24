@@ -276,4 +276,6 @@ What is the AUC?
   ```
 </details>
 
+As a final note: by now you should be familiarised with simple linear and logistic regression models in R. The same workflow is applied when you add more independent variables to your models and run multivariable regression.
+
 _Developed by Björn Andersson and Jari Martikainen 2023_
