@@ -234,7 +234,7 @@ table(predicted=pred.class, observed=PimaIndiansDiabetes$diabetes)
   ```
 </details>
 
-**E13** You can get a lot of useful information about the performance of the model using the function `confusionMatrix` from the R package `caret`. Install the package using `install.packages("caret")` and load it. Now use the function `confusionMatrix` with the first argument  factor(pred.class) and second argument the observed classes (PimaIndiansDiabetes$diabetes).
+**E13** You can get a lot of useful information about the performance of the model using the function `confusionMatrix` from the R package `caret`. Install the package using `install.packages("caret")` and load it. Now use the function `confusionMatrix` with the first argument  `factor(pred.class)` and second argument the observed classes `PimaIndiansDiabetes$diabetes`.
 
 <details>
   <summary>Solution E13</summary>
