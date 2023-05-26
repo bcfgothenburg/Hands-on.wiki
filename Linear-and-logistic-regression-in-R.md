@@ -156,7 +156,7 @@ data("PimaIndiansDiabetes", package = "mlbench")
 ```
 
 
-Start by having a look at the data using the `head` function. As previously shown in the Regression basics above, we use the `glm` command with the argument `family="binomial"` to perform a logistic regression. Use diabetes as the dependent variable and glucose as the independent variable from the dataset PimaIndiansDiabetes. Save the logistic regression model to an object named `glm_model`
+Start by having a look at the data using the `head` function. As previously shown in the Regression basics above, we use the `glm` command with the argument `family="binomial"` to perform a logistic regression. Use diabetes as the dependent variable and glucose as the independent variable from the dataset `PimaIndiansDiabetes`. Save the logistic regression model to an object named `glm_model`
 <details>
   <summary>Solution E7</summary>
   
