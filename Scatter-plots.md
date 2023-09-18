@@ -281,8 +281,13 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-This is a general recipe for generating publishable plots. Play around with the settings and when you are satisfied save the final plot to an object named `final_plot`. Save the final plot to a tiff file using either `ggsave()` or the `tiff()` function.
-```r
+**E13.** This is a general recipe for generating publishable plots. Play around with the settings and when you are satisfied save the final plot to an object named `final_plot`. Save the final plot to a tiff file using either `ggsave()` or the `tiff()` function.
+
+<details>
+  <summary>Solution E13</summary>
+  
+  
+  ```R
 final_plot <- ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
     geom_point(size=2) +
     theme_classic() +
@@ -306,6 +311,9 @@ ggsave("scatter_ggsave.tiff", final_plot)
 tiff(filename="scatter.tiff", width = 6.66*1.314, height = 6.66, res = 600,units = "in",compression = c("lzw"))
 final_plot
 dev.off()
-```
+  ```
+</details>
+
+
 
 _Developed by Björn Andersson and Jari Martikainen, 2023_
