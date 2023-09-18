@@ -49,7 +49,7 @@ Below is some useful links from the documentation
 ```
 
 
-E1. Get to know the data by using the following code
+**E1.** Get to know the data by using the following code
 ```r
 head(indata)
 summary(indata)
@@ -71,7 +71,7 @@ ggplot(data = indata) +
 
 There are som basic option for a scatter plot that is controlled via geom_point (size, shape, color)
 
-E2. Let's start customising the plot above by using the geom_point() options `size=2`, `shape=23` and `color="blue"`
+**E2.** Let's start customising the plot above by using the geom_point() options `size=2`, `shape=23` and `color="blue"`
 
 <details>
   <summary>Solution E2</summary>
@@ -84,7 +84,7 @@ ggplot(data = indata, aes(x = height, y = weight)) +
 </details>
 
 
-E3. Let's customise the plot some more, now using `aes()` in combination with the factor variable `gender` from the indata. Set `color=gender` within the aes() in the ggplot function
+**E3.** Let's customise the plot some more, now using `aes()` in combination with the factor variable `gender` from the indata. Set `color=gender` within the aes() in the ggplot function
 
 <details>
   <summary>Solution E3</summary>
@@ -96,7 +96,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender)) +
   ```
 </details>
 
-E4. There exists a lot of built-in themes of which two of the most popular are `theme_classic()` and `theme_bw()`. Reuse the code above and add `theme_classic()` as a layer
+**E4.** There exists a lot of built-in themes of which two of the most popular are `theme_classic()` and `theme_bw()`. Reuse the code above and add `theme_classic()` as a layer
 
 <details>
   <summary>Solution E4</summary>
@@ -109,7 +109,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender)) +
   ```
 </details>
 
-E5. Next step is to add custom colors using the function `scale_color_manual(values=c("black", "#E69F00")`.
+**E5.** Next step is to add custom colors using the function `scale_color_manual(values=c("black", "#E69F00")`.
 Tip: You can easily explore colors by using the tool [ColorBrewer](https://colorbrewer2.org/)
 
 <details>
@@ -124,7 +124,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender)) +
   ```
 </details>
 
-E6. Next step is to add custom shape using the function `scale_shape_manual(values=c(18, 19))`.
+**E6.** Next step is to add custom shape using the function `scale_shape_manual(values=c(18, 19))`.
 Tip: You can see all the available shapes using the command: `plot(1:25, pch=1:25)`
 
 <details>
@@ -140,7 +140,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-E7. Add x- and y-labels by adding the layers `xlab("Height (cm)")` and `ylab("Weight (kg)")`
+**E7.** Add x- and y-labels by adding the layers `xlab("Height (cm)")` and `ylab("Weight (kg)")`
 
 <details>
   <summary>Solution E7</summary>
@@ -158,7 +158,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E8. You can specify both x- and y-limits. Here we change the y-limits using the command `xlim(c(70, NA))` to get a tick-mark at height 70 cm and `ylim(c(NA, 40))` to get a tick-mark at weight 40 kg
+**E8.** You can specify both x- and y-limits. Here we change the y-limits by adding the layer `xlim(c(70, NA))` to get a tick-mark at height 70 cm and the layer `ylim(c(NA, 40))` to get a tick-mark at weight 40 kg
 
 <details>
   <summary>Solution E8</summary>
@@ -178,7 +178,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E9. Try moving the legend to the top by adding the layer `theme(legend.position="top")` (five possible position options: top, right, bottom. left and none). Keep it if you like it.
+**E9.** Try moving the legend to the top by adding the layer `theme(legend.position="top")` (five possible position options: top, right, bottom. left and none). Keep it if you like it.
 
 <details>
   <summary>Solution E9</summary>
@@ -199,7 +199,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E10. To fine tune the figure you can customize both the axis title and axis text size by specifying the arguments 
+**E10.** To fine tune the figure you can customize both the axis title and axis text size by specifying the arguments 
 ```R
 axis.title.x = element_text(size = 13), 
 axis.title.y = element_text(size = 13), 
@@ -229,7 +229,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-E11. To visualize the linear trend add the layer `geom_smooth(method="lm")` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
+**E11.** To visualize the linear trend add the layer `geom_smooth(method="lm")` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
 
 <details>
   <summary>Solution E11</summary>
@@ -254,7 +254,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E12. Sometimes it is better to create individual plots for each group level. This can be done adding the layer `facet_wrap(vars(gender))` which creates a panel of plots divided by gender.
+**E12.** Sometimes it is better to create individual plots for each group level. This can be done adding the layer `facet_wrap(vars(gender))` which creates a panel of plots divided by gender.
 
 
 <details>
