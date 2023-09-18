@@ -140,7 +140,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-E7. Add x- and y-labels using `xlab("Height (cm)")` and `ylab("Weight (kg)")`
+E7. Add x- and y-labels by adding the layers `xlab("Height (cm)")` and `ylab("Weight (kg)")`
 
 <details>
   <summary>Solution E7</summary>
