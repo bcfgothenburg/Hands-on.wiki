@@ -84,7 +84,7 @@ ggplot(data = indata, aes(x = height, y = weight)) +
 </details>
 
 
-E3. Let's customise the plot some more, now using `aes()` in combination with the factor variable `gender` from the indata. Set `color=gender`
+E3. Let's customise the plot some more, now using `aes()` in combination with the factor variable `gender` from the indata. Set `color=gender` within the aes() in the ggplot function
 
 <details>
   <summary>Solution E3</summary>
