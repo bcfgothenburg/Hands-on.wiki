@@ -70,6 +70,7 @@ ggplot(data = indata) +
 ```
 
 There are som basic option for a scatter plot that is controlled via geom_point (size, shape, color)
+
 E2. Let's start customising the plot above by using the geom_point() options `size=2`, `shape=23` and `color="blue"`
 
 <details>
