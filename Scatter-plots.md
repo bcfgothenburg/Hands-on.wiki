@@ -55,7 +55,7 @@ head(indata)
 summary(indata)
 ```
 
-You should see that the data consists of id, gender, treatment, height and weight. The task is to create scatter plots for height and weight.
+You should see that the data consists of id, gender, height and weight. The task is to create scatter plots for height and weight.
 
 Let's start with the basics!
 Note that there are two alternatives writing your code. Both have it's advantages. 
@@ -83,17 +83,151 @@ ggplot(data = indata, aes(x = height, y = weight)) +
 </details>
 
 
-E3. Let's customise the plot some more, now using `aes()` in combination with the factor variables `gender` and `treatment` from the indata. Set `shape=gender` and `color=treatment`
+E3. Let's customise the plot some more, now using `aes()` in combination with the factor variable `gender` from the indata. Set `color=gender`
 
 <details>
   <summary>Solution E3</summary>
   
   
   ```R
-ggplot(data = indata, aes(x = height, y = weight, shape=gender, color=treatment)) + 
-  geom_point(size=2))
+ggplot(data = indata, aes(x = height, y = weight, color=gender)) + 
+  geom_point(size=2)
   ```
 </details>
+
+E4. There exists a lot of built-in themes of which two of the most popular are `theme_classic()` and `theme_bw()`. Reuse the code above and add `theme_classic()` as a layer
+
+<details>
+  <summary>Solution E4</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender)) + 
+  geom_point(size=2) +
+  theme_classic()
+  ```
+</details>
+
+E5. Next step is to add custom colors using the function `scale_color_manual(values=c("black", "#E69F00")`.
+Tip: You can easily explore colors by using the tool [ColorBrewer](https://colorbrewer2.org/)
+
+<details>
+  <summary>Solution E5</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender)) + 
+  geom_point(size=2) +
+  theme_classic() +
+  scale_color_manual(values=c("black", "#E69F00"))
+  ```
+</details>
+
+E6. Next step is to add custom shape using the function `scale_shape_manual(values=c(18, 19))`.
+Tip: You can see all the available shapes using the command: `plot(1:25, pch=1:25)`
+
+<details>
+  <summary>Solution E6</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
+    geom_point(size=2) +
+    theme_classic() +
+    scale_color_manual(values=c("black", "#E69F00")) + 
+    scale_shape_manual(values=c(16, 17))
+  ```
+</details>
+
+E6. Add x- and y-labels using `xlab("Height (cm)")` and `ylab("Weight (kg)")`
+
+<details>
+  <summary>Solution E6</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
+    geom_point(size=2) +
+    theme_classic() +
+    scale_color_manual(values=c("black", "#E69F00")) + 
+    scale_shape_manual(values=c(16, 17)) + 
+    xlab("Height (cm)") +
+    ylab("Weight (kg)")
+  ```
+</details>
+
+
+E7. You can specify both x- and y-limits. Here we change the y-limits using the command `xlim(c(70, NA))` to get a tick-mark at height 70 cm and `ylim(c(NA, 40))` to get a tick-mark at weight 40 kg
+
+<details>
+  <summary>Solution E7</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
+    geom_point(size=2) +
+    theme_classic() +
+    scale_color_manual(values=c("black", "#E69F00")) + 
+    scale_shape_manual(values=c(16, 17)) + 
+    xlab("Height (cm)") +
+    ylab("Weight (kg)") +
+    xlim(c(70, NA)) +
+    ylim(c(NA, 40))
+  ```
+</details>
+
+
+E7. Try moving the legend to the top by adding the layer `theme(legend.position="top")` (five possible position options: top, right, bottom. left and none). Keep it if you like it.
+
+<details>
+  <summary>Solution E7</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
+    geom_point(size=2) +
+    theme_classic() +
+    scale_color_manual(values=c("black", "#E69F00")) + 
+    scale_shape_manual(values=c(16, 17)) + 
+    xlab("Height (cm)") +
+    ylab("Weight (kg)") +
+    xlim(c(70, NA)) +
+    ylim(c(NA, 40)) + 
+    theme(legend.position="top")
+  ```
+</details>
+
+
+E8. To fine tune the figure you can customize both the axis title and axis text size by specifying the arguments 
+```R
+axis.title.x = element_text(size = 13), 
+axis.title.y = element_text(size = 13), 
+axis.text.x = element_text(size = 12), 
+axis.text.y = element_text(size = 12)
+```
+to the `theme()` layer. Experiment with the size setting.
+
+<details>
+  <summary>Solution E8</summary>
+  
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
+    geom_point(size=2) +
+    theme_classic() +
+    scale_color_manual(values=c("black", "#E69F00")) + 
+    scale_shape_manual(values=c(16, 17)) + 
+    xlab("Height (cm)") +
+    ylab("Weight (kg)") +
+    xlim(c(70, NA)) +
+    ylim(c(NA, 40)) + 
+    theme(axis.title.x = element_text(size = 13),
+         axis.title.y = element_text(size = 13),
+         axis.text.x = element_text(size = 12),
+         axis.text.y = element_text(size = 12))
+  ```
+</details>
+
 
 
 Let's add an abline using geom_smooth(). Type ?geom_smooth for more info.
