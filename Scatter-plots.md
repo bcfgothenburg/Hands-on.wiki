@@ -229,7 +229,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-**E11.** To visualize the linear trend add the layer `geom_smooth(method="lm")` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
+**E11.** To visualize the linear trend add the layer `geom_smooth(method="lm", col="blue", show.legend=FALSE)` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", col="blue", show.legend=FALSE, aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
 
 <details>
   <summary>Solution E11</summary>
@@ -249,7 +249,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
          axis.title.y = element_text(size = 13),
          axis.text.x = element_text(size = 12),
          axis.text.y = element_text(size = 12)) +
-   geom_smooth(method="lm")
+   geom_smooth(method="lm", col="blue", show.legend=FALSE)
   ```
 </details>
 
@@ -275,7 +275,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
          axis.title.y = element_text(size = 13),
          axis.text.x = element_text(size = 12),
          axis.text.y = element_text(size = 12)) +
-   geom_smooth(method="lm") +
+   geom_smooth(method="lm", col="blue", show.legend=FALSE) +
    facet_wrap(vars(gender))
   ```
 </details>
@@ -296,7 +296,7 @@ final_plot <- ggplot(data = indata, aes(x = height, y = weight, color=gender, sh
          axis.title.y = element_text(size = 13),
          axis.text.x = element_text(size = 12),
          axis.text.y = element_text(size = 12)) +
-   geom_smooth(method="lm") +
+   geom_smooth(method="lm", col="blue", show.legend=FALSE) +
    facet_wrap(vars(gender))
 
 # ggsave
