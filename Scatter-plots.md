@@ -21,16 +21,7 @@ setwd("c:/myprojects/project1")
 Now read in the data
 ```r
 indata <- read.table("scatterdata.txt", header = TRUE, sep="\t", stringsAsFactors=TRUE)
-# str(indata) # info about the variables
-
 ```
-
-The head command will let you see the first 6 rows of your data. This is quite handy when you want to check if the data was imported properly
-```r
-head(indata)
-```
-
-You should see that the data consists of id, gender, treatment, height and weight. The task is to create scatter plots for height and weight.
 
 Scatter plots with ggplot2
 -------------------
@@ -57,9 +48,18 @@ Below is some useful links from the documentation
 # https://github.com/tidyverse/ggplot2
 ```
 
+
+E1. Get to know the data by using the following code
+```r
+head(indata)
+summary(indata)
+```
+
+You should see that the data consists of id, gender, treatment, height and weight. The task is to create scatter plots for height and weight.
+
 Let's start with the basics!
 Note that there are two alternatives writing your code. Both have it's advantages. 
-There are som basic option for a scatter plot that is controlled via geom_point(size, color, shape)
+
 ```r
 ggplot(data = indata, aes(x = height, y = weight)) + 
   geom_point()
@@ -69,20 +69,32 @@ ggplot(data = indata) +
   
 ```
 
-Let's start customising the plot using the geom_point() options.
+There are som basic option for a scatter plot that is controlled via geom_point (size, shape, color)
+E2. Let's start customising the plot above by using the geom_point() options `size=2`, `shape=23` and `color="blue"`
 
-```r
+<details>
+  <summary>Solution E2</summary>
+  
+  
+  ```R
 ggplot(data = indata, aes(x = height, y = weight)) + 
   geom_point(size=2, shape=23, color="blue")
-```
+  ```
+</details>
 
-Let's customise the plot some more, now using aes in combination with factors. Rember you can change size, color and shape.
 
-```r
-ggplot(data = indata, aes(x = height, y = weight)) + 
-  geom_point(size=2, aes(shape=factor(gender), color=factor(treatment)))
+E3. Let's customise the plot some more, now using `aes()` in combination with the factor variables `gender` and `treatment` from the indata. Set `shape=gender` and `color=treatment`
+
+<details>
+  <summary>Solution E3</summary>
   
-```
+  
+  ```R
+ggplot(data = indata, aes(x = height, y = weight, shape=gender, color=treatment)) + 
+  geom_point(size=2))
+  ```
+</details>
+
 
 Let's add an abline using geom_smooth(). Type ?geom_smooth for more info.
 1st for the total group and after that for a sub group.
