@@ -139,10 +139,10 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-E6. Add x- and y-labels using `xlab("Height (cm)")` and `ylab("Weight (kg)")`
+E7. Add x- and y-labels using `xlab("Height (cm)")` and `ylab("Weight (kg)")`
 
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution E7</summary>
   
   
   ```R
@@ -157,10 +157,10 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E7. You can specify both x- and y-limits. Here we change the y-limits using the command `xlim(c(70, NA))` to get a tick-mark at height 70 cm and `ylim(c(NA, 40))` to get a tick-mark at weight 40 kg
+E8. You can specify both x- and y-limits. Here we change the y-limits using the command `xlim(c(70, NA))` to get a tick-mark at height 70 cm and `ylim(c(NA, 40))` to get a tick-mark at weight 40 kg
 
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution E8</summary>
   
   
   ```R
@@ -177,10 +177,10 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E7. Try moving the legend to the top by adding the layer `theme(legend.position="top")` (five possible position options: top, right, bottom. left and none). Keep it if you like it.
+E9. Try moving the legend to the top by adding the layer `theme(legend.position="top")` (five possible position options: top, right, bottom. left and none). Keep it if you like it.
 
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution E9</summary>
   
   
   ```R
@@ -198,7 +198,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E8. To fine tune the figure you can customize both the axis title and axis text size by specifying the arguments 
+E10. To fine tune the figure you can customize both the axis title and axis text size by specifying the arguments 
 ```R
 axis.title.x = element_text(size = 13), 
 axis.title.y = element_text(size = 13), 
@@ -208,7 +208,7 @@ axis.text.y = element_text(size = 12)
 to the `theme()` layer. Experiment with the size setting.
 
 <details>
-  <summary>Solution E8</summary>
+  <summary>Solution E10</summary>
   
   
   ```R
@@ -228,10 +228,10 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-E9. To visualize the linear trend add the layer `geom_smooth(method="lm")` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
+E11. To visualize the linear trend add the layer `geom_smooth(method="lm")` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
 
 <details>
-  <summary>Solution E9</summary>
+  <summary>Solution E11</summary>
   
   
   ```R
@@ -253,11 +253,11 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-E9. Sometimes it is better to create individual plots for each group level. This can be done adding the layer `facet_wrap(vars(gender))` which creates a panel of plots divided by gender.
+E12. Sometimes it is better to create individual plots for each group level. This can be done adding the layer `facet_wrap(vars(gender))` which creates a panel of plots divided by gender.
 
 
 <details>
-  <summary>Solution E9</summary>
+  <summary>Solution E12</summary>
   
   
   ```R
