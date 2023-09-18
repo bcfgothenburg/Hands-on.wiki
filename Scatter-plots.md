@@ -228,38 +228,6 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-
-E8. To fine tune the figure you can customize both the axis title and axis text size by specifying the arguments 
-```R
-axis.title.x = element_text(size = 13), 
-axis.title.y = element_text(size = 13), 
-axis.text.x = element_text(size = 12), 
-axis.text.y = element_text(size = 12)
-```
-to the `theme()` layer. Experiment with the size setting.
-
-<details>
-  <summary>Solution E8</summary>
-  
-  
-  ```R
-ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) + 
-    geom_point(size=2) +
-    theme_classic() +
-    scale_color_manual(values=c("black", "#E69F00")) + 
-    scale_shape_manual(values=c(16, 17)) + 
-    xlab("Height (cm)") +
-    ylab("Weight (kg)") +
-    xlim(c(70, NA)) +
-    ylim(c(NA, 40)) + 
-    theme(axis.title.x = element_text(size = 13),
-         axis.title.y = element_text(size = 13),
-         axis.text.x = element_text(size = 12),
-         axis.text.y = element_text(size = 12))
-  ```
-</details>
-
-
 E9. To visualize the linear trend add the layer `geom_smooth(method="lm")` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
 
 <details>
