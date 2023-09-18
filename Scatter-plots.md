@@ -339,4 +339,4 @@ final_plot
 dev.off()
 ```
 
-_Developed by Björn Andersson, 2019_
+_Developed by Björn Andersson and Jari Martikainen, 2023_
