@@ -281,7 +281,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
 </details>
 
 
-**E13.** This is a general recipe for generating publishable plots. Play around with the settings and when you are satisfied save the final plot to an object named `final_plot`. Save the final plot to a tiff file using either `ggsave()` or the `tiff()` function.
+**E13.** This is a general recipe for generating publication ready plots. Play around with the settings and when you are satisfied save the final plot to an object named `final_plot`. Save the final plot to a tiff file using either `ggsave()` or the `tiff()` function.
 
 <details>
   <summary>Solution E13</summary>
