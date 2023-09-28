@@ -229,7 +229,7 @@ ggplot(data = indata, aes(x = height, y = weight, color=gender, shape=gender)) +
   ```
 </details>
 
-**E11.** To visualize the linear trend add the layer `geom_smooth(method="lm", col="blue", show.legend=FALSE)` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", col="blue", show.legend=FALSE, aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
+**E11.** To visualize the linear trend add the layer `geom_smooth(method="lm", show.legend=FALSE)` to the existing plot. Note that this gives a regression line for each group. If you want to do one for the entire group add the layer `geom_smooth(method="lm", col="blue", show.legend=FALSE, aes(shape=NULL, color=NULL))` instead. This will instruct ggplot to ignore the groups created by shape and color.
 
 <details>
   <summary>Solution E11</summary>
