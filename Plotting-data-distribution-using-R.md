@@ -129,9 +129,23 @@ df_in %>%
 
 </details>
 
-**E8.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
+**E8.** The bar plot above can easily be improved by making `training_week` a factor before plotting. We do this using `mutate(training_week = as.factor(training_week))`
 <details>
   <summary>Solution E8</summary>
+
+```R
+df_in %>%
+  mutate(training_week = as.factor(training_week)) %>%
+  ggplot(aes(training_week, group=Sex, fill=Sex)) +
+  geom_bar(position="dodge2", width=0.4) +
+  theme_classic()
+```
+
+</details>
+
+**E9.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
+<details>
+  <summary>Solution E9</summary>
   
   
   ```R
@@ -144,9 +158,9 @@ df_in %>%
 </details>
 
 
-**E9.** The last type of visualization of distributions will be the violin plot. This is created by using `ggplot(aes(x=Sex, y=Height))` and the layer `geom_violin(fill="darkgrey")`. This creates a basic violin plot.
+**E10.** The last type of visualization of distributions will be the violin plot. This is created by using `ggplot(aes(x=Sex, y=Height))` and the layer `geom_violin(fill="darkgrey")`. This creates a basic violin plot.
 <details>
-  <summary>Solution E9</summary>
+  <summary>Solution E10</summary>
   
   
   ```R
@@ -158,10 +172,10 @@ df_in %>%
 </details>
 
 
-**E10.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`
+**E11.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`
 
 <details>
-  <summary>Solution E10</summary>
+  <summary>Solution E11</summary>
   
   
   ```R
@@ -173,10 +187,10 @@ df_in %>%
   ```
 </details>
 
-**E11.** Finally, we add a box plot instead of jittered data points
+**E12.** Finally, we add a box plot instead of jittered data points
 
 <details>
-  <summary>Solution E11</summary>
+  <summary>Solution E12</summary>
   
   
   ```R
