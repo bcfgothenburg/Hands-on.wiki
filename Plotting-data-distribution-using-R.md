@@ -15,12 +15,12 @@ A lot of statistical tests assume normality therefore it is of importance to kno
 ## Histogram
 ### Check the distribution using histogram using ggplot2
 
-We will start by simulating normally distributed data with mean 80 and standard deviation 10.
+We will start by simulating normally distributed data with mean 80 and standard deviation 10
 ```R
 norm_data <- rnorm(n=1000, mean=80, sd=10)
 ```
 
-ggplot requires the input as a data frame, therefore we create data frame with a column called `norm_data` before we pipe it to ggplot
+ggplot requires the input as a data frame, therefore we create data frame with a column called `norm_data` before we pipe it to ggplot which generates the classical bell shaped distribution
 
 ```R
 data.frame(norm_data=norm_data) %>%
@@ -34,22 +34,21 @@ data.frame(norm_data=norm_data) %>%
 
 
 ## Before you start
-First install and load the `tidyverse` and `broom` packages if you haven't yet.
+First install and load the `tidyverse` package if you haven't yet.
 ```{R}
 # install.packages("tidyverse")
-# install.packages("broom")
 library(tidyverse)
-library(broom)
 ```
 
 ### Exercises
-**E1.** Get to know the data in the built in dataset `mtcars` by using the following code
+**E1.** Download the demo data using the following line of code
 ```{r}
-?mtcars
-head(mtcars)
-summary(mtcars)
+df_in <- read.table("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/distribution_demo.txt",
+                    header = TRUE, 
+                    stringsAsFactors = TRUE)
+
 ```
-**E2.** Before you start with your linear regression analysis it is always a good idea to start with a simple plot(s) of the variables of interest. This part is called exploratory data analysis (EDA). Create a scatter plot for the variables `mpg` and `hp` in the dataset `mtcars`
+**E2.** Have a look at the data using `head()` and `summary()` on the object `df_in`
 
 
 <details>
@@ -57,73 +56,76 @@ summary(mtcars)
   
   
   ```R
-  mtcars %>% 
-ggplot(aes(hp, mpg)) + 
-geom_point() +
-theme_classic()
+head(df_in)
+summary(df_in)
   ```
 </details>
 
 
-**E3.** In the scatter plot in E2 you could see that the more horse power a car has, the less miles per gallon it can travel. Now it is time to run a linear regression model using the `lm` function. Use fuel efficiency `mpg` as dependent variable, horsepower `hp` as independent variable and use the dataset mtcars.
+**E3.** We start with creating a basic histogram of the height column for the total population from the object `df_in`. To do this, we use `ggplot` function with `aes(Height)` and the layer `geom_histogram()`. Hint: Type `?geom_histogram` in the console for an example.
 <details>
   <summary>Solution E3</summary>
   
   
   ```R
-  lm(mpg ~ hp, data=mtcars)
+  df_in %>%
+   ggplot(aes(Height)) +
+   geom_histogram()
   ```
 </details>
 
-**E4.** Store linear regression model from E3 to an object called `lm_fit` and use the `summary()` function on the `lm_fit` object. What is the coefficient of hp? What does it mean?
+**E4.** To make the histogram look nicer add the layers `ggtitle("Total population")` and `theme_classic()`
 
 <details>
   <summary>Solution E4</summary>
   
   
   ```R
-  lm_fit <- lm(mpg ~ hp, data=mtcars)
-  summary(lm_fit)
-  # The coefficient is -0.06823. Every one unit increase in hp decreases the fuel efficiency with 0.06832 mpg.
+  df_in %>%
+   ggplot(aes(Height)) +
+   geom_histogram() +
+   ggtitle("Total population") +
+   theme_classic()
   ```
 </details>
 
-**E5.** The summary function outputs the summary of the analysis directly into the console which makes it difficult to further process the output. The `broom` package makes a modelers life easier as it contains functions to extract information from the summary of a model and returns it in standardised format (tibble) that you further can process or save. Load the package `broom` if you haven't and use three broom functions below on the `lm_fit` object:
-
-* tidy(): constructs a tibble that summarizes the model’s statistical findings. This includes coefficients and p-values for each term in a regression, per-cluster information in clustering applications, or per-test information for multtest functions.
-* augment(): add columns to the original data that was modeled. This includes predictions, residuals, and cluster assignments.
-* glance(): construct a concise one-row summary of the model. This typically contains values such as R^2, adjusted R^2, and residual standard error that are computed once for the entire model.
+**E5.** Now we will create grouped histograms by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. Note that the total population is still shown but now colored by the column `Sex` but if you specify position="identity" within `geom_histogram()` you will have separate histograms for the column `Sex`. To better visualize the groups add `alpha=0.5` to geom_histogram(), this will make the histograms transparently overlay eachother.
 
 <details>
   <summary>Solution E5</summary>
   
   
   ```R
-  tidy(lm_fit)
-  augment(lm_fit)
-  glance(lm_fit)
+  df_in %>%
+   ggplot(aes(Height, group=Sex, fill=Sex)) +
+   geom_histogram(alpha=0.5, position="identity") +
+   theme_classic()
   ```
 </details>
 
-**E6.** Let's add a regression line to the scatter plot in E1 using the ggplot layer `geom_smooth()` with `method="lm"`. By default this prints out the confidence interval and this can be disabled using the argument `se=FALSE`
+**E6.** Now we will use a bar plot to look at the distribution of the discrete variable `training_week`. We will use `geom_bar()` instead of geom_histogram(). Note that ggplot by default creates a stacked bar plot.
 <details>
   <summary>Solution E6</summary>
   
   
   ```R
-mtcars %>% 
-ggplot(aes(hp, mpg)) + 
-geom_point() +
-geom_smooth(method="lm", se=FALSE) +
-theme_classic()
+df_in %>%
+  ggplot(aes(training_week, group=Sex, fill=Sex)) +
+  geom_bar() +
+  theme_classic()
   ```
 </details>
 
-**E7.** We will now perform a logistic regression. Start by installing the package `mlbench` and load the dataset `PimaIndiansDiabetes` using the following commands.
+**E7.** To easier visualize the differences between the groups we will now create an unstacked bar plot by adding `position="dodge2"` in the 
+ `geom_bar()` layer. We will also add `width=0.4` to make the bars thinner.
 
 ```R
-install.packages("mlbench")
-data("PimaIndiansDiabetes", package = "mlbench")
+ddata %>%
+  mutate(training_week = as.factor(training_week)) %>%
+  ggplot(aes(training_week, group=Sex, fill=Sex)) +
+  geom_bar(position="dodge2", width=0.4) +
+  theme_classic() +
+  scale_y_continuous(expand = expansion(mult = c(0.00, 0.1)))
 ```
 
 
