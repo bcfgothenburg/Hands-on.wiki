@@ -129,7 +129,7 @@ df_in %>%
 
 </details>
 
-**E8.** The bar plot above can easily be improved by making `training_week` a factor before plotting. We do this using `mutate(training_week = as.factor(training_week))`
+**E8.** The bar plot above can easily be improved by making `training_week` a factor before plotting. We do this using `mutate(training_week = as.factor(training_week))`. Now we just have tick marks on the x-axis at the factor levels.
 <details>
   <summary>Solution E8</summary>
 
