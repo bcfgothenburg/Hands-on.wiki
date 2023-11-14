@@ -109,10 +109,10 @@ summary(df_in)
   
   
   ```R
-df_in %>%
-  ggplot(aes(training_week, group=Sex, fill=Sex)) +
-  geom_bar() +
-  theme_classic()
+  df_in %>%
+   ggplot(aes(training_week, group=Sex, fill=Sex)) +
+   geom_bar() +
+   theme_classic()
   ```
 </details>
 
@@ -120,7 +120,6 @@ df_in %>%
 
 ```R
 df_in %>%
-  mutate(training_week = as.factor(training_week)) %>%
   ggplot(aes(training_week, group=Sex, fill=Sex)) +
   geom_bar(position="dodge2", width=0.4) +
   theme_classic()
