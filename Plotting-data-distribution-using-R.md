@@ -28,8 +28,9 @@ data.frame(norm_data=norm_data) %>%
  geom_histogram()
 ```
 
-https://github.com/bcfgothenburg/Hands-on/blob/master/norm_data.png
-
+<p align="center">
+    <img src="https://github.com/bcfgothenburg/Hands-on/blob/master/norm_data.png">
+</p>
 
 ### Logistic regression can be performed in R with the function `glm` with the argument `family="binomial"`:
 
