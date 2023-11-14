@@ -1,54 +1,34 @@
 Hands on Exercises Plotting data distribution using R
 ================
 ## Background
-Linear and logistic regression are used to describe data and to explain the relationship between the indpendent and dependent variables.
-In linear regression, the dependent variable is continuous (i.e. height and weight) while in logistic regression the dependent variable is binary (i.e. yes/no, case/control, male/female).
+An important part of any data analysis is to perform exploratory data analysis (EDA). One of these steps is to check the distribution of data.
+A lot of statistical tests assume normality therefore it is of importance to know how the check if the data fulfills the assumption of normality. We will demonstrate how to produce:
 
-## Background - Linear regression
-Linear regression uses the ordinary least squares method (OLS) to determine the "best" straight line that describes the linear relationship between the dependent and independent variable
-
-Y = a + bX
-
-where $Y$ is the dependent variable, $a$ is intercept, $b$ is the slope and $X$ is the independent variable.
-
-### Model performance
-[Pearson coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient), or Pearson's $r$, measures the strength and direction of a linear relationship between two variables. The [R-squared value](https://en.wikipedia.org/wiki/Coefficient_of_determination), denoted by $R^2$, is the square of the correlation. It measures the proportion of variation in the dependent variable that can be attributed to the independent variable.
+- Histograms
+- Density plots
+- Bar plots
+- Box plots
+- violin plots
+- qqplot and the shapiro test
 
 
-<p align="center">
-    <img src="https://github.com/bcfgothenburg/Hands-on/blob/master/scatter_plot.png">
-</p>
+## Histogram
+### Check the distribution using histogram using ggplot2
 
-The regression coefficient $b$ can have different signs, which can be interpreted as follows:
-
-* $b > 0$:  positive correlation between x and y (as x increases, y increases)
-* $b < 0$:  negative correlation between x and y (as x increases, y decreases)
-* $b = 0$:  no correlation between x and y
-
-
-## Background - Logistic regression
-[Logistic regression](https://en.wikipedia.org/wiki/Logistic_regression) estimates the effects of independent variables on an binary dependent variable (i.e. yes/no, case/control, male/female).
-logOR = ax + b
-
-
-In logistic regression, the odds ratio (OR) is used to interpret the association between the dependent and independent variables.
-
-To interpret the odds ratio, the value of one indicates both conditions have equal odds. As the OR deviates from one in either direction, the association between the dependent and independent variable increases.
-
-* OR = 1: There is no association
-* OR > 1: There is an increased risk
-* OR < 1: There is an decreased risk
-
-
-
-## R regression basics
-### Linear regression can be performed in R with the function `lm`:
-
-The `lm` command takes the variables in the format:
+We will start by simulating normally distributed data with mean 80 and standard deviation 10.
 ```R
-lm_model <- lm(dependent_variable ~ independent_variables, data = data_input)
+norm_data <- rnorm(n=1000, mean=80, sd=10)
 ```
-With the command `summary(lm_model)` you can see detailed information on the model's performance and coefficients.
+
+ggplot requires the input as a data frame, therefore we create data frame with a column called `norm_data` before we pipe it to ggplot
+
+```R
+data.frame(norm_data=norm_data) %>%
+ ggplot(aes(norm_data)) +
+ geom_histogram()
+```
+
+
 
 
 ### Logistic regression can be performed in R with the function `glm` with the argument `family="binomial"`:
