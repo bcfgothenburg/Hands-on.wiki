@@ -117,6 +117,8 @@ summary(df_in)
 </details>
 
 **E7.** To make it easier to distinguish the differences between the groups we will now create an unstacked bar plot by adding `position="dodge2"` in the `geom_bar()` layer. We will also add `width=0.4` to make the bars thinner.
+<details>
+  <summary>Solution E7</summary>
 
 ```R
 df_in %>%
@@ -124,6 +126,8 @@ df_in %>%
   geom_bar(position="dodge2", width=0.4) +
   theme_classic()
 ```
+
+</details>
 
 **E8.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
 <details>
@@ -183,73 +187,5 @@ df_in %>%
    theme_classic()
   ```
 </details>
-
-**E12.** Use the following code to predict the probability of being either diabetes-positive and diabetes-negative. 
-
-```R
-prob <- predict(glm_model, type = "response")
-```
-
-Use the following code to categorize individuals into the two groups "pos" and "neg" based on their predicted probabilities.
-
-```R
-pred.class <- if_else(prob > 0.5, "pos", "neg")
-```
-
-A confusion matrix is a cross tabulation of predicted classes versus observed classes from which accuracy, sensitivty, specificity etc can be computed. Use the `table` function with `predicted=pred.class` and `observed=PimaIndiansDiabetes$diabetes` to create the confusion matrix. How many has been correctly classified as having diabetes?
-
-<details>
-  <summary>Solution E12</summary>
-
-  ```R
-table(predicted=pred.class, observed=PimaIndiansDiabetes$diabetes)
-# 130 is correctly classified as having diabetes
-  ```
-</details>
-
-**E13** You can get a lot of useful information about the performance of the model using the function `confusionMatrix` from the R package `caret`. Install the package using `install.packages("caret")` and load it. Now use the function `confusionMatrix` with the first argument  `factor(pred.class)` and second argument the observed classes `PimaIndiansDiabetes$diabetes`.
-
-<details>
-  <summary>Solution E13</summary>
-
-  ```R
-install.packages("caret")
-library(caret)
-confusionMatrix(factor(pred.class), PimaIndiansDiabetes$diabetes)
-  ```
-</details>
-
-
-**E14** A common way to visualize the performance of a binary classifier is the Receiver Operating Characteristic curve (ROC curve). There is a lot of ways to do it in R. One easy way is to use the `roc` function from the `pROC` package. The `roc` functions takes as input the observed classes (PimaIndiansDiabetes$diabetes) and the predicted probabilities (prob). Install the package `pROC` and load it. Run the following code:
-
-  ```R
-install.packages("pROC")
-library(pROC)
-roc(response = PimaIndiansDiabetes$diabetes,
-    predictor = prob, 
-    plot = TRUE, 
-    legacy.axes = TRUE, 
-    percent = TRUE,
-    main = 'ROC curve',
-    xlab = 'False Positive Percentage (1 - Specificity)',
-    ylab = 'True Positive Percentage (Sensitivity)',
-    print.auc = TRUE,
-    print.auc.x = 100, 
-    print.auc.y = 100, 
-    col = 'firebrick', 
-    lwd = 3)
-  ```
-
-What is the AUC?
-
-<details>
-  <summary>Solution E14</summary>
-
-  ```R
-# The AUC is 78.8%
-  ```
-</details>
-
-As a final note: by now you should be familiarised with simple linear and logistic regression models in R. The same workflow is applied when you add more independent variables to your models and run multivariable regression.
 
 _Developed by Björn Andersson and Jari Martikainen 2023_
