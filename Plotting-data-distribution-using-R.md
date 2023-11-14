@@ -32,16 +32,6 @@ data.frame(norm_data=norm_data) %>%
     <img src="https://github.com/bcfgothenburg/Hands-on/blob/master/norm_data.png">
 </p>
 
-### Logistic regression can be performed in R with the function `glm` with the argument `family="binomial"`:
-
-The `glm` command takes the variables in the format:
-```R
-glm_model <- glm(dependent_variable ~ independent_variables, data = data_input, family="binomial")
-```
-Note that we have to use `family="binomial"` when we have a binary dependent variable.
-
-With the command `summary(glm_model)` you can see detailed information on the model's performance and coefficients.
-
 
 ## Before you start
 First install and load the `tidyverse` and `broom` packages if you haven't yet.
