@@ -74,7 +74,7 @@ summary(df_in)
   ```
 </details>
 
-**E4.** To make the histogram look nicer add the layers `ggtitle("Total population")` and `theme_classic()`
+**E4.** To make the histogram look nicer add the layers `ggtitle("Total population")` and `theme_classic()`. From now on we use `theme_classic()` for all the plots
 
 <details>
   <summary>Solution E4</summary>
@@ -116,71 +116,72 @@ df_in %>%
   ```
 </details>
 
-**E7.** To easier visualize the differences between the groups we will now create an unstacked bar plot by adding `position="dodge2"` in the 
- `geom_bar()` layer. We will also add `width=0.4` to make the bars thinner.
+**E7.** To make it easier to distinguish the differences between the groups we will now create an unstacked bar plot by adding `position="dodge2"` in the `geom_bar()` layer. We will also add `width=0.4` to make the bars thinner.
 
 ```R
-ddata %>%
+df_in %>%
   mutate(training_week = as.factor(training_week)) %>%
   ggplot(aes(training_week, group=Sex, fill=Sex)) +
   geom_bar(position="dodge2", width=0.4) +
-  theme_classic() +
-  scale_y_continuous(expand = expansion(mult = c(0.00, 0.1)))
+  theme_classic()
 ```
 
-
-Start by having a look at the data using the `head` function. As previously shown in the Regression basics above, we use the `glm` command with the argument `family="binomial"` to perform a logistic regression. Use diabetes as the dependent variable and glucose as the independent variable from the dataset `PimaIndiansDiabetes`. Save the logistic regression model to an object named `glm_model`
-<details>
-  <summary>Solution E7</summary>
-  
-  
-  ```R
-glm_model <- glm(diabetes ~ glucose, data=PimaIndiansDiabetes, family="binomial")
-  ```
-</details>
-
-**E8.** Is glucose significantly associated with diabetes? Use the `summary` function to display the glm_model output
+**E8.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
 <details>
   <summary>Solution E8</summary>
   
   
   ```R
-  summary(glm_model)
+  df_in %>%
+   ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex)) +
+   geom_boxplot() +
+   theme_classic() +
+   theme(legend.position="none")
   ```
 </details>
 
 
-**E9.** The output from the summary function is not that useful (the coeffiecients are log odds ratios which are hard to interpret) as you normally want to look at the odds ratio from the logistic regression. Use the `tidy` function on the glm_model together with the argument `exponentiate=TRUE` to make it display odds ratios instead of log odds ratios. Note: this can also be done using base R with `exp(coef(glm_model))` but this gives the output to the console and not in a data frame format
+**E9.** The last type of visualization of distributions will be the violin plot. This is created by using `ggplot(aes(x=Sex, y=Height))` and the layer `geom_violin(fill="darkgrey")`. This creates a basic violin plot.
 <details>
   <summary>Solution E9</summary>
   
   
   ```R
-tidy(glm_model, exponentiate=TRUE)
-
+  df_in %>%
+    ggplot(aes(x=Sex, y=Height)) +
+    geom_violin(fill="darkgrey") +
+    theme_classic()
   ```
 </details>
 
 
-**E10.** What is the odds ratio of glucose in the model? What does it mean?
+**E10.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`
 
 <details>
   <summary>Solution E10</summary>
   
   
   ```R
-  The odds ratio is 1.04 which means that for every one unit increase in glucose the risk of diabetes increases with 4%.
+  df_in %>%
+   ggplot(aes(x=Sex, y=Height)) +
+   geom_violin(fill="darkgrey") +
+   geom_jitter(width=0.1) + 
+   theme_classic()
   ```
 </details>
 
-**E11.** Finally, compute the confidence intervals for the glm model. The tidy function is very useful as it can return confidence intervals by adding the argument `conf.int=TRUE`. Combine it with the argument `exponentiate=TRUE` to get confidence intervals for the odds ratios.
+**E11.** Finally, we add a box plot instead of jittered data points
 
 <details>
   <summary>Solution E11</summary>
   
   
   ```R
-tidy(glm_model, exponentiate=TRUE, conf.int=TRUE)
+  df_in %>%
+   ggplot(aes(x=Sex, y=Height)) +
+   geom_violin(fill="darkgrey") +
+   geom_boxplot(width=0.04, fill="white") + 
+   theme_classic()
   ```
 </details>
 
