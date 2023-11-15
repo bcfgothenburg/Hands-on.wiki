@@ -13,6 +13,12 @@ A lot of statistical tests assume normality therefore it is of importance to kno
 - violin plots
 - qqplot and the shapiro test
 
+## Before you start
+First install and load the `tidyverse` package if you haven't yet.
+```{R}
+# install.packages("tidyverse")
+library(tidyverse)
+```
 
 ## Histogram
 ### Check the distribution using histogram using ggplot2
@@ -32,12 +38,6 @@ norm_data %>%
 </p>
 
 
-## Before you start
-First install and load the `tidyverse` package if you haven't yet.
-```{R}
-# install.packages("tidyverse")
-library(tidyverse)
-```
 
 ### Exercises
 **E1.** Download the demo data using the following line of code.
