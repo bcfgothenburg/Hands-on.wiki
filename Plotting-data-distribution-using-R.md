@@ -1,3 +1,5 @@
+
+
 Hands on Exercises Plotting data distribution using R
 ================
 ## Background
@@ -15,16 +17,13 @@ A lot of statistical tests assume normality therefore it is of importance to kno
 ## Histogram
 ### Check the distribution using histogram using ggplot2
 
-We will start by simulating normally distributed data with mean 80 and standard deviation 10
-```R
-norm_data <- rnorm(n=1000, mean=80, sd=10)
-```
-
-ggplot requires the input as a data frame, therefore we create data frame with a column called `norm_data` before we pipe it to ggplot which generates the classical bell shaped distribution
+We will start by simulating normally distributed data with mean 80 and standard deviation 10. ggplot requires the input as a data frame, therefore we create data frame with a column called `x_norm` before we pipe it to ggplot to produce a histogram with the classical bell shaped distribution
 
 ```R
-data.frame(norm_data=norm_data) %>%
- ggplot(aes(norm_data)) +
+norm_data <- data.frame(x_norm = rnorm(n=1000, mean=80, sd=10))
+
+norm_data %>%
+ ggplot(aes(x_norm)) +
  geom_histogram()
 ```
 
@@ -52,7 +51,7 @@ df_in <- read.table("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/ma
 
 
 <details>
-  <summary>Solution E2</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -64,7 +63,7 @@ summary(df_in)
 
 **E3.** We start with creating a basic histogram of the height column for the total population from the object `df_in`. To do this, we use `ggplot` function with `aes(Height)` and the layer `geom_histogram()`. Hint: Type `?geom_histogram` in the console for an example.
 <details>
-  <summary>Solution E3</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -77,7 +76,7 @@ summary(df_in)
 **E4.** To make the histogram look nicer add the layers `ggtitle("Total population")` and `theme_classic()`. From now on we use `theme_classic()` for all the plots
 
 <details>
-  <summary>Solution E4</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -92,7 +91,7 @@ summary(df_in)
 **E5.** Now we will create grouped histograms by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. Note that the total population is still shown but now colored by the column `Sex` but if you specify position="identity" within `geom_histogram()` you will have separate histograms for the column `Sex`. To better visualize the groups add `alpha=0.5` to geom_histogram(), this will make the histograms transparently overlay eachother.
 
 <details>
-  <summary>Solution E5</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -105,7 +104,7 @@ summary(df_in)
 
 **E6.** We start with creating a basic density of the height column for the total population from the object `df_in`. To do this, we use `ggplot` function with `aes(Height)` and the layer `geom_density()`. Hint: Type `?geom_density` in the console for an example.
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -116,9 +115,9 @@ summary(df_in)
   ```
 </details>
 
-**E7.** As we did for the histograms, we will create grouped density plots by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. To better visualize the groups add `alpha=0.5` to geom_histogram(), this will make the histograms transparently overlay eachother
+**E7.** As we did for the histograms, we will create grouped density plots by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. To better visualize the groups add `alpha=0.5` to geom_density(), this will make the densities transparently overlay eachother
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -129,9 +128,9 @@ summary(df_in)
   ```
 </details>
 
-**E6.** Now we will use a bar plot to look at the distribution of the discrete variable `training_week`. We will use `geom_bar()` instead of geom_histogram(). Note that ggplot by default creates a stacked bar plot.
+**E8.** Now we will use a bar plot to look at the distribution of the discrete variable `training_week`. We will use `geom_bar()` instead of geom_histogram(). Note that ggplot by default creates a stacked bar plot.
 <details>
-  <summary>Solution E6</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -142,9 +141,9 @@ summary(df_in)
   ```
 </details>
 
-**E7.** To make it easier to distinguish the differences between the groups we will now create an unstacked bar plot by adding `position="dodge2"` in the `geom_bar()` layer. We will also add `width=0.4` to make the bars thinner.
+**E9.** To make it easier to distinguish the differences between the groups we will now create an unstacked bar plot by adding `position="dodge2"` in the `geom_bar()` layer. We will also add `width=0.4` to make the bars thinner.
 <details>
-  <summary>Solution E7</summary>
+  <summary>Solution</summary>
 
 ```R
 df_in %>%
@@ -155,9 +154,9 @@ df_in %>%
 
 </details>
 
-**E8.** The bar plot above can easily be improved by making `training_week` a factor before plotting. We do this using `mutate(training_week = as.factor(training_week))`. Now we just have tick marks on the x-axis at the factor levels.
+**E10.** The bar plot above can easily be improved by making `training_week` a factor before plotting. We do this using `mutate(training_week = as.factor(training_week))`. Now we just have tick marks on the x-axis at the factor levels.
 <details>
-  <summary>Solution E8</summary>
+  <summary>Solution</summary>
 
 ```R
 df_in %>%
@@ -169,9 +168,9 @@ df_in %>%
 
 </details>
 
-**E9.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
+**E11.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
 <details>
-  <summary>Solution E9</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -184,9 +183,9 @@ df_in %>%
 </details>
 
 
-**E10.** The last type of visualization of distributions will be the violin plot. This is created by using `ggplot(aes(x=Sex, y=Height))` and the layer `geom_violin(fill="darkgrey")`. This creates a basic violin plot.
+**E12.** The last type of visualization of distributions will be the violin plot. This is created by using `ggplot(aes(x=Sex, y=Height))` and the layer `geom_violin(fill="darkgrey")`. This creates a basic violin plot.
 <details>
-  <summary>Solution E10</summary>
+  <summary>Solution0</summary>
   
   
   ```R
@@ -198,10 +197,10 @@ df_in %>%
 </details>
 
 
-**E11.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`
+**E13.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`
 
 <details>
-  <summary>Solution E11</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -213,10 +212,10 @@ df_in %>%
   ```
 </details>
 
-**E12.** Finally, we add a box plot instead of jittered data points
+**E14.** Next, we add a box plot instead of jittered data points
 
 <details>
-  <summary>Solution E12</summary>
+  <summary>Solution</summary>
   
   
   ```R
@@ -225,6 +224,78 @@ df_in %>%
    geom_violin(fill="darkgrey") +
    geom_boxplot(width=0.04, fill="white") + 
    theme_classic()
+  ```
+</details>
+
+**E15.** Next, we add a box plot instead of jittered data points
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  df_in %>%
+   ggplot(aes(x=Sex, y=Height)) +
+   geom_violin(fill="darkgrey") +
+   geom_boxplot(width=0.04, fill="white") + 
+   theme_classic()
+  ```
+</details>
+
+**E16.** Now we will make a QQ-plot. We will reuse the normally distributed data in the data frame (`norm_data`). To create a QQ-plot we will pipe `norm_data` to `ggplot(aes(sample = x_norm))` and use the layers `stat_qq()` and `stat_qq_line()`. Ideally, normally distributed data follows the straight line `y=x` but in practice this rarely occurs for real data. The deviations are often seen at the ends of the QQ-plot. Note that this is a subjective visual assessment. Hint: type `?stat_qq` for an example
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  norm_data %>% 
+   ggplot(aes(sample = x_norm)) + 
+   stat_qq() + 
+   stat_qq_line()
+  ```
+</details>
+
+**E17.** To do a formal test of the assumption of normal distribution we can use the `shapiro.test`. Hint: type `?shapiro.test` to see an example.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  shapiro.test(norm_data$x_norm)
+  ```
+</details>
+
+**E18.** Do a QQ-plot of the variable `dist` in the built-in dataset `attenu` and do a shapiro test to check normality. Hint: Use the code from E17 and E18.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  attenu %>% 
+    ggplot(aes(sample = dist)) + 
+    stat_qq() + 
+    stat_qq_line()
+
+   shapiro.test(attenu$dist)
+  ```
+</details>
+
+**E19.** Log-transformation is a common way to make skewed data normally distributed. Log-transform the variable dist and repeat the QQ-plot and shapiro test from E18 to check if the log-transformed variable is normally distributed
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  attenu %>% 
+   ggplot(aes(sample = log(dist))) + 
+   stat_qq() + 
+   stat_qq_line()
+
+   shapiro.test(log(attenu$dist))
   ```
 </details>
 
