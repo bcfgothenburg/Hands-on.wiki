@@ -17,7 +17,7 @@ A lot of statistical tests assume normality therefore it is of importance to kno
 ## Histogram
 ### Check the distribution using histogram using ggplot2
 
-We will start by simulating normally distributed data with mean 80 and standard deviation 10. ggplot requires the input as a data frame, therefore we create data frame with a column called `x_norm` before we pipe it to ggplot to produce a histogram with the classical bell shaped distribution
+We will start by simulating normally distributed data with mean 80 and standard deviation 10. ggplot requires the input as a data frame, therefore we create data frame with a column called `x_norm` before we pipe it to ggplot to produce a histogram with the classical bell shaped distribution.
 
 ```R
 norm_data <- data.frame(x_norm = rnorm(n=1000, mean=80, sd=10))
@@ -40,14 +40,14 @@ library(tidyverse)
 ```
 
 ### Exercises
-**E1.** Download the demo data using the following line of code
+**E1.** Download the demo data using the following line of code.
 ```{r}
 df_in <- read.table("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/distribution_demo.txt",
                     header = TRUE, 
                     stringsAsFactors = TRUE)
 
 ```
-**E2.** Have a look at the data using `head()` and `summary()` on the object `df_in`
+**E2.** Have a look at the data using `head()` and `summary()` on the object `df_in`.
 
 
 <details>
@@ -73,7 +73,7 @@ summary(df_in)
   ```
 </details>
 
-**E4.** To make the histogram look nicer add the layers `ggtitle("Total population")` and `theme_classic()`. From now on we use `theme_classic()` for all the plots
+**E4.** To make the histogram look nicer add the layers `ggtitle("Total population")` and `theme_classic()`. From now on we use `theme_classic()` for all the plots.
 
 <details>
   <summary>Solution</summary>
@@ -115,7 +115,7 @@ summary(df_in)
   ```
 </details>
 
-**E7.** As we did for the histograms, we will create grouped density plots by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. To better visualize the groups add `alpha=0.5` to geom_density(), this will make the densities transparently overlay eachother
+**E7.** As we did for the histograms, we will create grouped density plots by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. To better visualize the groups add `alpha=0.5` to geom_density(), this will make the densities transparently overlay eachother.
 <details>
   <summary>Solution</summary>
   
@@ -168,7 +168,7 @@ df_in %>%
 
 </details>
 
-**E11.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`
+**E11.** We can also use a classic box plot to visualize the distribution of heights between the groups by using the layer `geom_boxplot()` and specifying `ggplot(aes(x=Sex, y=Height, group=Sex, fill=Sex))`. By default the layer `geom_boxplot()` adds a legend to the right. In this case the legend is not needed and therefore we remove it by adding the layer `theme(legend.position="none")`.
 <details>
   <summary>Solution</summary>
   
@@ -197,7 +197,7 @@ df_in %>%
 </details>
 
 
-**E13.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`
+**E13.** We overlay the violin plot with jittered data points by adding `geom_jitter(width=0.1)`.
 
 <details>
   <summary>Solution</summary>
@@ -212,7 +212,7 @@ df_in %>%
   ```
 </details>
 
-**E14.** Next, we add a box plot instead of jittered data points
+**E14.** Next, we add a box plot instead of jittered data points.
 
 <details>
   <summary>Solution</summary>
@@ -227,7 +227,7 @@ df_in %>%
   ```
 </details>
 
-**E15.** Next, we add a box plot instead of jittered data points
+**E15.** Next, we add a box plot instead of jittered data points.
 
 <details>
   <summary>Solution</summary>
@@ -242,7 +242,7 @@ df_in %>%
   ```
 </details>
 
-**E16.** Now we will make a QQ-plot. We will reuse the normally distributed data in the data frame (`norm_data`). To create a QQ-plot we will pipe `norm_data` to `ggplot(aes(sample = x_norm))` and use the layers `stat_qq()` and `stat_qq_line()`. Ideally, normally distributed data follows the straight line `y=x` but in practice this rarely occurs for real data. The deviations are often seen at the ends of the QQ-plot. Note that this is a subjective visual assessment. Hint: type `?stat_qq` for an example
+**E16.** Now we will make a QQ-plot. We will reuse the normally distributed data in the data frame (`norm_data`). To create a QQ-plot we will pipe `norm_data` to `ggplot(aes(sample = x_norm))` and use the layers `stat_qq()` and `stat_qq_line()`. Hint: type `?stat_qq` for an example. Ideally, normally distributed data follows the straight line `y=x` but in practice this rarely occurs for real data. The deviations are often seen at the ends of the QQ-plot. Note that this is a subjective visual assessment.
 
 <details>
   <summary>Solution</summary>
@@ -283,7 +283,7 @@ df_in %>%
   ```
 </details>
 
-**E19.** Log-transformation is a common way to make skewed data normally distributed. Log-transform the variable dist and repeat the QQ-plot and shapiro test from E18 to check if the log-transformed variable is normally distributed
+**E19.** Log-transformation is a common way to make skewed data normally distributed. Log-transform the variable dist and repeat the QQ-plot and shapiro test from E18 to check if the log-transformed variable is normally distributed.
 
 <details>
   <summary>Solution</summary>
