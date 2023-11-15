@@ -103,6 +103,32 @@ summary(df_in)
   ```
 </details>
 
+**E6.** We start with creating a basic density of the height column for the total population from the object `df_in`. To do this, we use `ggplot` function with `aes(Height)` and the layer `geom_density()`. Hint: Type `?geom_density` in the console for an example.
+<details>
+  <summary>Solution E6</summary>
+  
+  
+  ```R
+  df_in %>%
+    ggplot(aes(Height)) +
+    geom_density() +
+    theme_classic()
+  ```
+</details>
+
+**E7.** As we did for the histograms, we will create grouped density plots by the column Sex. To achieve this add `group=Sex, fill=Sex` within the `aes()` to the code above. To better visualize the groups add `alpha=0.5` to geom_histogram(), this will make the histograms transparently overlay eachother
+<details>
+  <summary>Solution E7</summary>
+  
+  
+  ```R
+  df_in %>%
+    ggplot(aes(Height, group=Sex, fill=Sex)) +
+    geom_density(alpha=0.5) +
+    theme_classic()
+  ```
+</details>
+
 **E6.** Now we will use a bar plot to look at the distribution of the discrete variable `training_week`. We will use `geom_bar()` instead of geom_histogram(). Note that ggplot by default creates a stacked bar plot.
 <details>
   <summary>Solution E6</summary>
