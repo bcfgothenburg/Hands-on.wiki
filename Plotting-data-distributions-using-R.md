@@ -1,6 +1,6 @@
 
 
-Hands on Exercises Plotting data distribution using R
+Hands on Exercises Plotting data distributions using R
 ================
 ## Background
 An important part of any data analysis is to perform exploratory data analysis (EDA). One of these steps is to check the distribution of data.
