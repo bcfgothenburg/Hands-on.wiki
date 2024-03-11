@@ -64,7 +64,7 @@ head(df2)
 summary(df1)
 summary(df2)
 ```
-**E2.** Mutating joins add columns from y to x, matching observations based on the keys. There are four mutating joins: the inner join, and the three outer joins (left_join, right_join, full_join). We are going to perform a `left_join` that keeps all observations in the first data frame. Joins corresponds to the `merge` function in base R. We will join df1 with df2 by both id and sex to create a dataset called df_joined. Note that the sex variable is called gender in df2. Therefore, we have to specify within the by argument that `"sex"="gender"`. HINT: Type `?left_join` in console to learn more.
+**E2.** Mutating joins add columns from y to x, matching observations based on the keys. There are four mutating joins: the inner join, and the three outer joins (left_join, right_join, full_join). We are going to perform a `left_join` that keeps all observations in the first data frame. Joins corresponds to the `merge` function in base R. We will join df1 with df2 by both id and sex to create a dataset called df_joined. Note that the sex variable is called gender in df2. Sometimes you get data with non-unique id:s but in this case the combination of id and sex is unique. Therefore, we have to specify within the by argument that `"sex"="gender"`. HINT: Type `?left_join` in console to learn more.
 <details>
   <summary>Solution E2</summary>
   
