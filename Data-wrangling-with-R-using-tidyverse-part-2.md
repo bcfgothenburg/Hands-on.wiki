@@ -186,7 +186,6 @@ summary(df2)
 </details>
 
 **E11.** Now we have data in suitable format for visualization. Pipe the line of code from E10 to ggplot() and specify the aes argument to `aes(timepoint, kg, col=factor(ID), group=factor(ID)) and add the layers `geom_point()` and `geom_line()`
-```
 
 <details>
   <summary>Solution E11</summary>
