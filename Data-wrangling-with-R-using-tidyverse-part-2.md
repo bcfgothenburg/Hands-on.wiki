@@ -56,9 +56,8 @@ library(tidyverse)
 ### Exercises
 **E1.** Get to know the data in the built in dataset `mtcars` by using the following code
 ```{r}
-?mtcars
-head(mtcars)
-summary(mtcars)
+df1 <- read.table("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/Patient_data.txt", header = TRUE)
+df2 <- read.table("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/master/Meta_data.txt", header = TRUE)
 ```
 **E2.** Use the `filter` function to select all cars with 6 cylinders (column `cyl`) in the dataset `mtcars`. HINT: use `?filter` to see an example.
 <details>
