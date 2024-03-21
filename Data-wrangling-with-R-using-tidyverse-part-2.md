@@ -202,4 +202,22 @@ summary(df2)
   ```
 </details>
 
+**E12.** If we want to plot each individual separately, we can use faceting which creates small multiples each showing a different subset of the data. This is achieved by piping the previous code to `facet_wrap(vars(ID))`
+
+<details>
+  <summary>Solution E11</summary>
+  
+  
+  ```R
+    dfw %>%
+    pivot_longer(cols = Weight_1yr:Weight_3yr, names_to="Weight", values_to="kg") %>%
+    mutate(timepoint = parse_number(Weight)) %>%
+    ggplot(aes(timepoint, kg, col=factor(ID), group=factor(ID))) +
+    geom_point() + 
+    geom_line() +
+    theme_classic() +
+    facet_wrap(vars(ID))
+  ```
+</details>
+
 _Developed by Björn Andersson and Jari Martikainen 2024_
