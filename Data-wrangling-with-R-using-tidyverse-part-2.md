@@ -220,4 +220,6 @@ summary(df2)
   ```
 </details>
 
+Mastering the tidyverse toolbox will help you to do advanced data manipulations and conduct rigorous exploratory data analysis of future data!
+
 _Developed by Björn Andersson and Jari Martikainen 2024_
