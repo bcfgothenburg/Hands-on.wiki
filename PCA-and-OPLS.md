@@ -152,9 +152,9 @@ We will use the built in dataset `iris` that contains the measurements in centim
   
   ```R
   fviz_pca_ind(pca_iris,
-             col.ind = iris$Species,
-             repel = TRUE,    # Avoid text overlapping
-             geom = "point"
+               col.ind = iris$Species,
+               repel = TRUE,    # Avoid text overlapping
+               geom = "point"
   )
   ```
 </details>
@@ -167,10 +167,10 @@ We will use the built in dataset `iris` that contains the measurements in centim
   
   ```R
   fviz_pca_ind(pca_iris,
-             col.ind = iris$Species,
-             repel = TRUE,    # Avoid text overlapping
-             addEllipses = TRUE,
-             geom = "point"
+               col.ind = iris$Species,
+               repel = TRUE,    # Avoid text overlapping
+               addEllipses = TRUE,
+               geom = "point"
   )
   ```
 </details>
