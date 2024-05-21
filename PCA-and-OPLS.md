@@ -175,6 +175,61 @@ We will use the built in dataset `iris` that contains the measurements in centim
   ```
 </details>
 
+**Exercise:**
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plsda_iris <-
+    iris %>%
+    select(-Species) %>%
+    as.matrix %>%
+    opls(group_var)
+  ```
+</details>
+
+**Exercise:**
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plot(plsda_iris)
+  ```
+</details>
+
+**Exercise:**
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plot(plsda_iris, "group_var", typeVc = "x-score")
+  ```
+</details>
+
+**Exercise:** CUSTOMIZE
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  group_var_symbol <- group_var %>%   gsub("setosa", "x", .) %>%  gsub("versicolor" ,"o", .) %>% gsub("virginica", "*", .)
+
+  plot(plsda_iris, 
+       "group_var", 
+       typeVc = "x-score",
+       parPaletteVc = c("royalblue", "red2", "green4"),
+       parLabVc = group_var_symbol,
+       parCexN=1.5)
+  ```
+</details>
+
 
 
 _Developed by Björn Andersson and Jari Martikainen 2024_
