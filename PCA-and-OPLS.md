@@ -20,6 +20,7 @@ BiocManager::install("ropls")
 
 We will use the built in dataset `iris` that contains the measurements in centimeters of the variables _sepal length_ and _width_ and _petal length_ and _width_, respectively, for 50 flowers from each of 3 _species_ of iris. The _species_ are _setosa_, _versicolor_ and _virginica_.
 
+## PCA
 
 ### Exercises
 **Exercise:** Get to know the data by using `head()`, `str()` and `help()` on the builtin dataset `iris`
@@ -175,57 +176,43 @@ We will use the built in dataset `iris` that contains the measurements in centim
   ```
 </details>
 
-**Exercise:**
+## PLS
+
+**Exercise:** The power horse is the `opls` function from the `ropls` package. The `opls` function expects the same data structure as input as for the PCA, i.e only numerical variables together with a second argument that contains the group information (response to be modelled). Save the opls result to an object called pls_iris HINT: Type `?opls` in the console for examples and documentation.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  plsda_iris <-
+  pls_iris <-
     iris %>%
     select(-Species) %>%
-    as.matrix %>%
-    opls(group_var)
+    opls(iris$Species)
   ```
 </details>
 
-**Exercise:**
+**Exercise:** The score plot on the bottom right is usually the most interesting plot so we plot the object `plsda_iris` with the argument `typeVc = "x-score"` to only plot the score plot.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  plot(plsda_iris)
+  plot(plsda_iris, typeVc = "x-score")
   ```
 </details>
 
-**Exercise:**
+**Exercise:** We can customize the score plot by specifying color and size. The argument for setting color is `parPaletteVc` and the argument for size is `parCexN`. Set the former equal to `c("royalblue", "red2", "green4")` and the latter equal to `1.5`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  plot(plsda_iris, "group_var", typeVc = "x-score")
-  ```
-</details>
-
-**Exercise:** CUSTOMIZE
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  group_var_symbol <- group_var %>%   gsub("setosa", "x", .) %>%  gsub("versicolor" ,"o", .) %>% gsub("virginica", "*", .)
-
   plot(plsda_iris, 
-       "group_var", 
        typeVc = "x-score",
        parPaletteVc = c("royalblue", "red2", "green4"),
-       parLabVc = group_var_symbol,
        parCexN=1.5)
   ```
 </details>
