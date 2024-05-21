@@ -18,11 +18,11 @@ if (!require("BiocManager", quietly = TRUE))
 BiocManager::install("ropls") 
 ```
 
-We will use the built in dataset `iris` that contains the measurements in centimeters of the variables _sepal length_ and _width_ and _petal length_ and _width_, respectively, for 50 flowers from each of 3 species of iris. The species are _setosa_, _versicolor_ and _virginica_.
+We will use the built in dataset `iris` that contains the measurements in centimeters of the variables _sepal length_ and _width_ and _petal length_ and _width_, respectively, for 50 flowers from each of 3 _species_ of iris. The _species_ are _setosa_, _versicolor_ and _virginica_.
 
 
 ### Exercises
-**E1.** Get to know the data by using `head()`, `str()` and `help()` on the builtin dataset `iris`
+**Exercise:** Get to know the data by using `head()`, `str()` and `help()` on the builtin dataset `iris`
 
 <details>
   <summary>Solution</summary>
@@ -34,6 +34,116 @@ We will use the built in dataset `iris` that contains the measurements in centim
   help(iris)
   ```
 </details>
+
+**Exercise:** Start by removing the factor variable `Species` from the `iris` dataset. This is due to that PCA only handles numerical variables. Thereafter use the `prcomp` function with the arguments `center = TRUE` and `scale = TRUE` and save it to an object called `pca_iris`.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  pca_iris <- 
+    iris %>%
+    select(-Species) %>%
+    prcomp(center = TRUE, scale = TRUE)
+  ```
+</details>
+
+**Exercise:** Have a look at the `pca_iris` object applying the `plot` function and the `summary` function on it. What do you see?
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plot(pca_iris)
+  summary(pca_iris)
+
+  # The plot is called a Scree plot and gives information about which components have the largest amount of variance explained.
+  # In this plot you can see that first two components explain the most of the variation in the data.
+  # Note that this can also be seen by looking at the Cumulative Proportion in the summary
+  ```
+</details>
+
+**Exercise:** `pca_iris$x` contains all the principal components. `pca_iris$x[,1:2]` extracts the first two principal components. Plot these using the base R `plot` function with the argument `col = iris$Species` to color the points according to the species variable.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plot(pca_iris$x[,1:2], col=iris$Species)
+  ```
+</details>
+
+**Exercise:** As usual there is a better way to do this using a package developed for this purpose. Now use the `autoplot` function from the `ggfortify` package. HINT: Type `?autoplot.prcomp` in the console for examples and documentation.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  library(ggfortify)
+
+  pca_iris %>%
+    autoplot(data=iris, colour="Species")
+  ```
+</details>
+
+**Exercise:** To make it publication ready plots we add the layers `theme_classic()` and `theme(aspect.ratio=1)` to the plot. We also specify the colors manually by adding the layer `scale_color_manual(values=c("royalblue", "red2", "green4"))`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  pca_iris %>%
+    autoplot(data=iris, colour="Species") +
+    theme_classic() +
+    theme(aspect.ratio=1) +
+    scale_color_manual(values=c("royalblue", "red2", "green4"))
+  ```
+</details>
+
+**Exercise:** If there are obvious outliers it can be good idea to label the points with a label e.g. sample id to identify the outlying samples. We do this by adding the arguments `label=TRUE`, `label.repel=TRUE` within the autoplot call
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  pca_iris %>%
+    autoplot(data=iris, colour="Species", label=TRUE, label.repel=TRUE) +
+    theme_classic() +
+    theme(aspect.ratio=1) +
+    scale_color_manual(values=c("royalblue", "red2", "green4"))
+  ```
+</details>
+
+**Exercise:** Now let's have a look the package `factoextra` that contains some handy functions for visualizing PCA results. We recreate the Scree plot by using the function `fviz_eig` on the `pca_iris` object together with the argument `addlabels=TRUE` which adds percentages on top of each bar.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  library(factoextra)
+
+  fviz_eig(pca_iris, addlabels = TRUE)
+  ```
+</details>
+
+**Exercise:** `fviz_pca_var`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  fviz_pca_var(pca_iris, repel = TRUE)
+  ```
+</details>
+
 
 
 _Developed by Björn Andersson and Jari Martikainen 2024_
