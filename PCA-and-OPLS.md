@@ -133,7 +133,7 @@ We will use the built in dataset `iris` that contains the measurements in centim
   ```
 </details>
 
-**Exercise:** `fviz_pca_var`
+**Exercise:** A PCA plot can also be used to visualize the loadings. This a handy way of visualizing which variables correlate. We can use the function `fviz_pca_var` on `pca_iris` for this purpose. Use the argument `repel = TRUE` so the variable labels do not overlap.
 
 <details>
   <summary>Solution</summary>
@@ -141,6 +141,37 @@ We will use the built in dataset `iris` that contains the measurements in centim
   
   ```R
   fviz_pca_var(pca_iris, repel = TRUE)
+  ```
+</details>
+
+**Exercise:** The `factoextra` package has also a function for generating PCA plots that is highly customizable. Use the function `fviz_pca_ind` on `pca_iris` together with the arguments `col.ind = iris$Species`, `repel = TRUE` and `geom = "point"`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  fviz_pca_ind(pca_iris,
+             col.ind = iris$Species,
+             repel = TRUE,    # Avoid text overlapping
+             geom = "point"
+  )
+  ```
+</details>
+
+**Exercise:** To visualize clusters defined by a grouping variable more clearly one can add ellipses around the groups by adding the argument `addEllipses = TRUE` to the previous code
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  fviz_pca_ind(pca_iris,
+             col.ind = iris$Species,
+             repel = TRUE,    # Avoid text overlapping
+             addEllipses = TRUE,
+             geom = "point"
+  )
   ```
 </details>
 
