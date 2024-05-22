@@ -2,7 +2,7 @@ Hands on Exercises PCA and OPLS
 ================
 ## Packages
 
-First we install all the required packages:
+First we install and load all the required packages:
 
 ```{R}
 # tidyverse
@@ -16,6 +16,11 @@ if (!require("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
 BiocManager::install("ropls") 
+
+
+library(tidyverse)
+library(ggofortify)
+library(ropls)
 ```
 
 We will use the built in dataset `iris` that contains the measurements in centimeters of the variables _sepal length_ and _width_ and _petal length_ and _width_, respectively, for 50 flowers from each of 3 _species_ of iris. The _species_ are _setosa_, _versicolor_ and _virginica_.
@@ -84,8 +89,6 @@ We will use the built in dataset `iris` that contains the measurements in centim
   
   
   ```R
-  library(ggfortify)
-
   pca_iris %>%
     autoplot(data=iris, colour="Species")
   ```
