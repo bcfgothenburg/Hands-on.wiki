@@ -203,7 +203,7 @@ We will use the built in dataset `iris` that contains the measurements in centim
   ```
 </details>
 
-**Exercise:** We can customize the score plot by specifying color and size. The argument for setting color is `parPaletteVc` and the argument for size is `parCexN`. Set the former equal to `c("royalblue", "red2", "green4")` and the latter equal to `1.5`
+**Exercise:** We can customize the score plot by specifying color, size and shape. The argument for setting color is `parPaletteVc` and the argument for size is `parCexN`. Set the former equal to `c("royalblue", "red2", "green4")` and the latter equal to `1.5`. The argument for shape is `parLabVc` and set it to `rep(c("*", "+", "x"), each=50)`
 
 <details>
   <summary>Solution</summary>
@@ -213,10 +213,55 @@ We will use the built in dataset `iris` that contains the measurements in centim
   plot(plsda_iris, 
        typeVc = "x-score",
        parPaletteVc = c("royalblue", "red2", "green4"),
-       parCexN=1.5)
+       parCexN=1.5,
+       parLabVc = rep(c("*", "+", "x"), each=50)
+  )
   ```
 </details>
 
+
+**Exercise:** OPLS is only available for binary classification so we remove one of the classes in the iris dataset. Remove the species versicolor and mutate the Species variable to remove the unused factor level by using e.g. `fct_drop` and save it to an object called `iris_2species`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  iris_2species <- iris %>%
+    filter(Species != "versicolor") %>%
+    mutate(Species = fct_drop(Species)) # this will drop the unused factor level "versicolor"
+  ```
+</details>
+
+**Exercise:** Now perform the OPLS by doing the similar procedure as for PLS above. Now use the dataset `iris_2species` and add the arguments `orthoI = NA` and `predI=1` within the `opls` function
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  opls_iris <- iris_2species %>%
+    select(-Species) %>%
+    opls(iris_2species$Species, orthoI = NA, predI=1)
+  ```
+</details>
+
+**Exercise:** We customize the OPLS plot in a similar way as for the score plot above by setting `parPaletteVc = c("royalblue", "red2")` for the colors and `parLabVc = rep(c("*", "+"), each=50)` for the symbols within the plot call
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  plot(opls_iris, 
+       "group_var", 
+       typeVc = "x-score",
+       parPaletteVc = c("royalblue", "red2"),
+       parLabVc = rep(c("*", "+"), each=50),
+       parCexN=1.5
+  )
+  ```
+</details>
 
 
 _Developed by Björn Andersson and Jari Martikainen 2024_
