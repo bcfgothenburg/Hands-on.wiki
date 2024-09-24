@@ -15,31 +15,34 @@ We will use a longitudinal dataset from the article ["A Primer in Longitudinal D
 
 ## Visualization of longitudinal data
 
+You can download the data from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/lead.txt) and read it from the disk if you want but we will skip that part and read it directly from the web using the function `read_csv`
+
+``` r
+lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/lead.txt")
+```
+
 ### Exercises
-**Exercise:** Get to know the data by using `head()`, `str()` and `help()` on the builtin dataset `iris`
+
+**Exercise:** The first step is to get to know the data by using `head()` on the dataset `lead`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  head(iris)
-  str(iris)
-  help(iris)
+  head(lead)
   ```
 </details>
 
-**Exercise:** Start by removing the factor variable `Species` from the `iris` dataset. This is due to that PCA only handles numerical variables. Thereafter use the `prcomp` function with the arguments `center = TRUE` and `scale = TRUE` and save it to an object called `pca_iris`.
+**Exercise:** The data is in wide format (_id, treatment, time_0, time_1, time_4, time_6_) and we will transform it to long format (_id, treatment, name, value_) by piping `lead` to the function `pivot_longer` with the argument `cols = time_0:time_6` which specifies that the columns _time_0_ to _time_6_ are to be pivoted into longer format. Store the transformed data in an object named `lead_long`. Click [here](https://tidyr.tidyverse.org/reference/pivot_longer.html#ref-examples) to see an example of `pivot_longer` in action. The Example sections in R help files are often very helpful.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  pca_iris <- 
-    iris %>%
-    select(-Species) %>%
-    prcomp(center = TRUE, scale = TRUE)
+  lead_long <- lead %>%
+    pivot_longer(cols = time_0:time_6)
   ```
 </details>
 
