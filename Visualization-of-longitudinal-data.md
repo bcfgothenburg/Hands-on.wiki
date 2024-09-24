@@ -34,7 +34,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** The data is in wide format (_id, treatment, time_0, time_1, time_4, time_6_) and we will transform it to long format (_id, treatment, name, value_) by piping `lead` to the function `pivot_longer` with the argument `cols = time_0:time_6` which specifies that the columns _time_0_ to _time_6_ are to be pivoted into longer format. Store the transformed data in an object named `lead_long`. Click [here](https://tidyr.tidyverse.org/reference/pivot_longer.html#ref-examples) to see an example of `pivot_longer` in action. The Example sections in R help files are often very helpful.
+**Exercise:** The data is in wide format (_id, treatment, time_0, time_1, time_4, time_6_) and we will transform it to long format (_id, treatment, name, value_) by piping `lead` to the function `pivot_longer` with the argument `cols = time_0:time_6` which specifies that the columns _time_0_ to _time_6_ are to be pivoted into longer format. Save the transformed data in the object `lead_long`. Click [here](https://tidyr.tidyverse.org/reference/pivot_longer.html#ref-examples) to see an example of `pivot_longer` in action. The Example sections in R help files are often very helpful.
 
 <details>
   <summary>Solution</summary>
