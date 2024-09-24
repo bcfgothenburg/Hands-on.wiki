@@ -46,214 +46,176 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Have a look at the `pca_iris` object applying the `plot` function and the `summary` function on it. What do you see?
+**Exercise:** Have a look at the `lead_long` object with the `head()` function. 
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  plot(pca_iris)
-  summary(pca_iris)
+  head(lead_long)
 
-  # The plot is called a Scree plot and gives information about which components have the largest amount of variance explained.
-  # In this plot you can see that first two components explain the most of the variation in the data.
-  # Note that this can also be seen by looking at the Cumulative Proportion in the summary
+  # Each blood lead level measurement (value) has now one row per id and timepoint.
   ```
 </details>
 
-**Exercise:** `pca_iris$x` contains all the principal components. `pca_iris$x[,1:2]` extracts the first two principal components. Plot these using the base R `plot` function with the argument `col = iris$Species` to color the points according to the species variable.
+**Exercise:** Create a new column named `time` in `lead_long` by applying `parse_number` on the `name` column to extract the numerical value from the `name` column. Double check with the `head()` function that it worked.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  plot(pca_iris$x[,1:2], col=iris$Species)
+  lead_long <- lead_long %>%
+    mutate(time = parse_number(name))
+
+  head(lead_long)
   ```
 </details>
 
-**Exercise:** As usual there is a better way to do this using a package developed for this purpose. Now use the `autoplot` function from the `ggfortify` package. HINT: Type `?autoplot.prcomp` in the console for examples and documentation.
+**Exercise:** Now that we have the data in long format we are ready to plot. Start by plotting individual trajectories of the data
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  pca_iris %>%
-    autoplot(data=iris, colour="Species")
-  ```
-</details>
-
-**Exercise:** To make it publication ready plots we add the layers `theme_classic()` and `theme(aspect.ratio=1)` to the plot. We also specify the colors manually by adding the layer `scale_color_manual(values=c("royalblue", "red2", "green4"))`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  pca_iris %>%
-    autoplot(data=iris, colour="Species") +
+  lead_long %>%
+    ggplot(aes(time, value, group = id, col = treatment)) +
+    geom_line() +
     theme_classic() +
-    theme(aspect.ratio=1) +
-    scale_color_manual(values=c("royalblue", "red2", "green4"))
+    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
+    scale_x_continuous(breaks = c(0, 1, 4, 6))
   ```
 </details>
 
-**Exercise:** If there are obvious outliers it can be good idea to label the points with a label e.g. sample id to identify the outlying samples. We do this by adding the arguments `label=TRUE`, `label.repel=TRUE` within the autoplot call
+**Exercise:** We can plot the individual trajectories split by treatment by adding the layer `facet_wrap(vars(treatment))`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  pca_iris %>%
-    autoplot(data=iris, colour="Species", label=TRUE, label.repel=TRUE) +
+  lead_long %>%
+    ggplot(aes(time, value, group = id, col = treatment)) +
+    geom_line() +
     theme_classic() +
-    theme(aspect.ratio=1) +
-    scale_color_manual(values=c("royalblue", "red2", "green4"))
+    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
+    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
+    facet_wrap(vars(treatment))
   ```
 </details>
 
-**Exercise:** Now let's have a look the package `factoextra` that contains some handy functions for visualizing PCA results. We recreate the Scree plot by using the function `fviz_eig` on the `pca_iris` object together with the argument `addlabels=TRUE` which adds percentages on top of each bar.
+**Exercise:** We can also plot individual trajectories split by id but since there are 100 samples we can narrow down the data to the first 20 samples by piping the data to `filter(id %in% 1:20)` before we pipe it further to ggplot followed by adding the layer `facet_wrap(vars(id))`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  library(factoextra)
-
-  fviz_eig(pca_iris, addlabels = TRUE)
+  lead_long %>%
+    filter(id %in% 1:20) |>
+    ggplot(aes(time, value, group = id, col = treatment)) +
+    geom_line() +
+    theme_classic() +
+    scale_x_continuous(breaks = c(0, 1, 4, 6), expand = c(0.01, 0.01)) +
+    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
+    facet_wrap(vars(id))
   ```
 </details>
 
-**Exercise:** A PCA plot can also be used to visualize the loadings. This a handy way of visualizing which variables correlate. We can use the function `fviz_pca_var` on `pca_iris` for this purpose. Use the argument `repel = TRUE` so the variable labels do not overlap.
+**Exercise:** Plotting means and error bars for each timepoint is a very informative plot. Let's re create the Figure 1 that is in the article.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  fviz_pca_var(pca_iris, repel = TRUE)
+  lead_long |>
+    ggplot(aes(time, value, col = treatment)) +
+    stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
+    stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
+    stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2)) +
+    theme_classic() +
+    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
+    scale_color_manual(values = c("firebrick3", "dodgerblue"))
   ```
 </details>
 
-**Exercise:** The `factoextra` package has also a function for generating PCA plots that is highly customizable. Use the function `fviz_pca_ind` on `pca_iris` together with the arguments `col.ind = iris$Species`, `repel = TRUE` and `geom = "point"`
+**Exercise:** Try setting the width to 0 in the errorbar layer and have a look if you prefer that the whiskers have no width. Having a width can sometimes make the plot too messy or overcrowded.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  fviz_pca_ind(pca_iris,
-               col.ind = iris$Species,
-               repel = TRUE,    # Avoid text overlapping
-               geom = "point"
-  )
+    lead_long %>%
+      ggplot(aes(time, value, col = treatment)) +
+      stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
+      stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0) +
+      stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2)) +
+      theme_classic() +
+      scale_x_continuous(breaks = c(0, 1, 4, 6)) +
+      scale_color_manual(values = c("firebrick3", "dodgerblue"))
   ```
 </details>
 
-**Exercise:** To visualize clusters defined by a grouping variable more clearly one can add ellipses around the groups by adding the argument `addEllipses = TRUE` to the previous code
+**Exercise:** Box plot
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  fviz_pca_ind(pca_iris,
-               col.ind = iris$Species,
-               repel = TRUE,    # Avoid text overlapping
-               addEllipses = TRUE,
-               geom = "point"
-  )
+  lead_long %>%
+    ggplot(aes(factor(time), value, fill = treatment)) +
+    geom_boxplot(width = 0.4) +
+    theme_classic() +
+    scale_fill_manual(values = c("firebrick3", "dodgerblue"))
   ```
 </details>
 
-## PLS
+**Exercise:** Boxplot with jitter
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  lead_long %>%
+    ggplot(aes(factor(time), value, fill = treatment)) +
+    geom_boxplot(width = 0.4, position=position_dodge(width=0.5), outliers = FALSE) +
+    geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5)) +
+    theme_classic() +
+    scale_fill_manual(values = c("firebrick3", "dodgerblue"))
+  ```
+</details>
 
-**Exercise:** The power horse is the `opls` function from the `ropls` package. The `opls` function expects the same data structure as input as for the PCA, i.e only numerical variables together with a second argument that contains the group information (response to be modelled). Save the opls result to an object called pls_iris HINT: Type `?opls` in the console for examples and documentation.
+**Exercise:** Violin plot overlayed by boxplot
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  pls_iris <-
-    iris %>%
-    select(-Species) %>%
-    opls(iris$Species)
+  lead_long %>%
+    ggplot(aes(factor(time), value, fill = treatment)) +
+    geom_violin(position=position_dodge(width=0.9)) +
+    geom_boxplot(width = 0.2, position=position_dodge(width=0.9)) +
+    theme_classic() +
+    scale_fill_manual(values = c("firebrick3", "dodgerblue"))
   ```
 </details>
 
-**Exercise:** The score plot on the bottom right is usually the most interesting plot so we plot the object `plsda_iris` with the argument `typeVc = "x-score"` to only plot the score plot.
+**Exercise:** As a last step we will compute mean and sd for each treatmeant group at each timepoint
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  plot(plsda_iris, typeVc = "x-score")
-  ```
-</details>
-
-**Exercise:** We can customize the score plot by specifying color, size and shape. The argument for setting color is `parPaletteVc` and the argument for size is `parCexN`. Set the former equal to `c("royalblue", "red2", "green4")` and the latter equal to `1.5`. The argument for shape is `parLabVc` and set it to `rep(c("*", "+", "x"), each=50)`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  plot(plsda_iris, 
-       typeVc = "x-score",
-       parPaletteVc = c("royalblue", "red2", "green4"),
-       parCexN=1.5,
-       parLabVc = rep(c("*", "+", "x"), each=50)
-  )
-  ```
-</details>
-
-
-**Exercise:** OPLS is only available for binary classification so we remove one of the classes in the iris dataset. Remove the species versicolor and mutate the Species variable to remove the unused factor level by using e.g. `fct_drop` and save it to an object called `iris_2species`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  iris_2species <- iris %>%
-    filter(Species != "versicolor") %>%
-    mutate(Species = fct_drop(Species)) # this will drop the unused factor level "versicolor"
-  ```
-</details>
-
-**Exercise:** Now perform the OPLS by doing the similar procedure as for PLS above. Now use the dataset `iris_2species` and add the arguments `orthoI = NA` and `predI=1` within the `opls` function
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  opls_iris <- iris_2species %>%
-    select(-Species) %>%
-    opls(iris_2species$Species, orthoI = NA, predI=1)
-  ```
-</details>
-
-**Exercise:** We customize the OPLS plot in a similar way as for the score plot above by setting `parPaletteVc = c("royalblue", "red2")` for the colors and `parLabVc = rep(c("*", "+"), each=50)` for the symbols within the plot call
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  plot(opls_iris, 
-       "group_var", 
-       typeVc = "x-score",
-       parPaletteVc = c("royalblue", "red2"),
-       parLabVc = rep(c("*", "+"), each=50),
-       parCexN=1.5
-  )
+  lead_long %>%
+    group_by(treatment, time) |>
+    summarise(mean = mean(value), sd = sd(value))
   ```
 </details>
 
