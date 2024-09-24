@@ -11,9 +11,9 @@ install.packages("tidyverse")
 library(tidyverse)
 ```
 
-We will use the built in dataset `iris` that contains the measurements in centimeters of the variables _sepal length_ and _width_ and _petal length_ and _width_, respectively, for 50 flowers from each of 3 _species_ of iris. The _species_ are _setosa_, _versicolor_ and _virginica_.
+We will use a longitudinal dataset from the article ["A Primer in Longitudinal Data Analysis", by G. Fitzmaurice and C. Ravichandran (2008), Circulation, 118(19), p. 2005-2010.](https://www.ahajournals.org/doi/pdf/10.1161/CIRCULATIONAHA.107.714618). It contains data of toddlers that were exposed to lead and treated with a chelation treatment with succimer (A) or placebo (P). Blood lead level samples were drawn at baseline (week 0), week 1, week 4 and week 6. The columns in the dataset are _id_, _treatment_, _time_0_, _time_1_, _time_4_ and _time_6_.
 
-## PCA
+## Visualization of longitudinal data
 
 ### Exercises
 **Exercise:** Get to know the data by using `head()`, `str()` and `help()` on the builtin dataset `iris`
