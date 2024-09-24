@@ -114,7 +114,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   
   ```R
   lead_long %>%
-    filter(id %in% 1:20) |>
+    filter(id %in% 1:20) %>%
     ggplot(aes(time, value, group = id, col = treatment)) +
     geom_line() +
     theme_classic() +
@@ -131,7 +131,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   
   
   ```R
-  lead_long |>
+  lead_long %>%
     ggplot(aes(time, value, col = treatment)) +
     stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
     stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
@@ -160,7 +160,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Box plot
+**Exercise:** Boxplot
 
 <details>
   <summary>Solution</summary>
@@ -214,7 +214,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   
   ```R
   lead_long %>%
-    group_by(treatment, time) |>
+    group_by(treatment, time) %>%
     summarise(mean = mean(value), sd = sd(value))
   ```
 </details>
