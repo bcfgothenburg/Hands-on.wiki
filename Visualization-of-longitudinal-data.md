@@ -59,7 +59,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Create a new column named `time` in `lead_long` by applying `parse_number` on the `name` column to extract the numerical value from the `name` column. Double check with the `head()` function that it worked.
+**Exercise:** Create a new column named `time` in `lead_long` by applying `parse_number` on the `name` column to extract the numerical value from the values in the `name` column and save it to the object `lead_long`. Double check with the `head()` function that it worked.
 
 <details>
   <summary>Solution</summary>
@@ -73,7 +73,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Now that we have the data in long format we are ready to plot. Start by plotting individual trajectories of the data
+**Exercise:** Now that we have the data in long format we are ready to create some plots. Start by plotting individual trajectories of the data. Pipe `lead_long` to ggplot with `aes(time, value, group = id, col = treatment`)` and add the layer geom_line()
 
 <details>
   <summary>Solution</summary>
@@ -83,13 +83,13 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   lead_long %>%
     ggplot(aes(time, value, group = id, col = treatment)) +
     geom_line() +
-    theme_classic() +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    scale_x_continuous(breaks = c(0, 1, 4, 6))
+    theme_classic() +  # cleaner plot with white background
+    scale_color_manual(values = c("firebrick3", "dodgerblue")) +  # set colors manually
+    scale_x_continuous(breaks = c(0, 1, 4, 6))  # set breaks on the x-axis to the actual time points
   ```
 </details>
 
-**Exercise:** We can plot the individual trajectories split by treatment by adding the layer `facet_wrap(vars(treatment))`
+**Exercise:** Plot the individual trajectories split by treatment group by adding the layer `facet_wrap(vars(treatment))` to the previous code
 
 <details>
   <summary>Solution</summary>
@@ -106,7 +106,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** We can also plot individual trajectories split by id but since there are 100 samples we can narrow down the data to the first 20 samples by piping the data to `filter(id %in% 1:20)` before we pipe it further to ggplot followed by adding the layer `facet_wrap(vars(id))`
+**Exercise:** Plot the individual trajectories split by id but since there are 100 samples we can narrow down the data to the first 20 samples by piping the `lead_long` to `filter(id %in% 1:20)` before we pipe it further to ggplot followed by adding the layer `facet_wrap(vars(id))`
 
 <details>
   <summary>Solution</summary>
@@ -118,13 +118,19 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
     ggplot(aes(time, value, group = id, col = treatment)) +
     geom_line() +
     theme_classic() +
-    scale_x_continuous(breaks = c(0, 1, 4, 6), expand = c(0.01, 0.01)) +
+    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
     scale_color_manual(values = c("firebrick3", "dodgerblue")) +
     facet_wrap(vars(id))
   ```
 </details>
 
-**Exercise:** Plotting means and error bars for each timepoint is a very informative plot. Let's re create the Figure 1 that is in the article.
+**Exercise:** Plotting means and error bars for each timepoint is a very informative plot. Recreate the Figure 1 that is in the article by piping `lead_long` to `ggplot` with `aes(time, value, col = treatment)` followed by adding the layers
+
+```R
+stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
+stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
+stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2))
+```
 
 <details>
   <summary>Solution</summary>
@@ -142,7 +148,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Try setting the width to 0 in the errorbar layer and have a look if you prefer that the whiskers have no width. Having a width can sometimes make the plot too messy or overcrowded.
+**Exercise:** Try setting the width to 0 in the errorbar layer and have a look if you prefer that the whiskers have no width. Removing the width can sometimes make the plot look cleaner.
 
 <details>
   <summary>Solution</summary>
@@ -160,7 +166,7 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Boxplot
+**Exercise:** Create a boxplot of the data at the timepoints by piping `lead_long` to `ggplot` with `aes(factor(time), value, fill = treatment)` and add the layer `geom_boxplot(width = 0.4)`
 
 <details>
   <summary>Solution</summary>
@@ -175,7 +181,18 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   ```
 </details>
 
-**Exercise:** Boxplot with jitter
+**Exercise:** Create a boxplot with jittered data points over the box plots by replacing the `geom_boxplot()`-layer from the previous code with 
+
+```R
+geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE)
+```
+
+and by adding the layer
+
+```R
+geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5))
+```
+
 <details>
   <summary>Solution</summary>
   
