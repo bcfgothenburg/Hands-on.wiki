@@ -231,7 +231,7 @@ geom_boxplot(width = 0.2, position = position_dodge(width = 0.9))
   ```
 </details>
 
-**Exercise:** As a last step compute the mean and sd for each treatmeant group at each timepoint by piping `lead_long` to `group_by(treatment, time)` followed by piping to `summarise(mean = mean(value), sd = sd(value))`
+**Exercise:** As a last step compute the mean and sd for each treatmeant group at each timepoint by piping `lead_long` to `group_by(treatment, time)` followed by piping it further to `summarise(mean = mean(value), sd = sd(value))`
 
 <details>
   <summary>Solution</summary>
