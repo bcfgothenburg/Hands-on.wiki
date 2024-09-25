@@ -223,7 +223,7 @@ geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.w
   ```
 </details>
 
-**Exercise:** As a last step we will compute mean and sd for each treatmeant group at each timepoint
+**Exercise:** As a last step compute the mean and sd for each treatmeant group at each timepoint by piping `lead_long` to `group_by(treatment, time)` followed by piping to `summarise(mean = mean(value), sd = sd(value))`
 
 <details>
   <summary>Solution</summary>
