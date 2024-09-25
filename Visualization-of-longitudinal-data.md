@@ -200,7 +200,7 @@ geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.w
   ```R
   lead_long %>%
     ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_boxplot(width = 0.4, position=position_dodge(width=0.5), outliers = FALSE) +
+    geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE) +
     geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5)) +
     theme_classic() +
     scale_fill_manual(values = c("firebrick3", "dodgerblue"))
@@ -216,8 +216,8 @@ geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.w
   ```R
   lead_long %>%
     ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_violin(position=position_dodge(width=0.9)) +
-    geom_boxplot(width = 0.2, position=position_dodge(width=0.9)) +
+    geom_violin(position = position_dodge(width = 0.9)) +
+    geom_boxplot(width = 0.2, position = position_dodge(width = 0.9)) +
     theme_classic() +
     scale_fill_manual(values = c("firebrick3", "dodgerblue"))
   ```
