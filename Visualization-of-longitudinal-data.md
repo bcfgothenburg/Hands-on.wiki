@@ -84,9 +84,11 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   lead_long %>%
     ggplot(aes(time, value, group = id, col = treatment)) +
     geom_line() +
-    theme_classic() +  # cleaner plot with white background
     scale_color_manual(values = c("firebrick3", "dodgerblue")) +  # set colors manually
-    scale_x_continuous(breaks = c(0, 1, 4, 6))  # set breaks on the x-axis to the actual time points
+    scale_x_continuous(breaks = c(0, 1, 4, 6)) +  # set breaks on the x-axis to the actual time points
+    theme_classic()  # cleaner plot with white background
+
+    # variations of the three last layers will be added to all coming plots without further explanations
   ```
 </details>
 
@@ -100,9 +102,9 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
   lead_long %>%
     ggplot(aes(time, value, group = id, col = treatment)) +
     geom_line() +
-    theme_classic() +
     scale_color_manual(values = c("firebrick3", "dodgerblue")) +
     scale_x_continuous(breaks = c(0, 1, 4, 6)) +
+    theme_classic() +
     facet_wrap(vars(treatment))
   ```
 </details>
@@ -118,9 +120,9 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
     filter(id %in% 1:20) %>%
     ggplot(aes(time, value, group = id, col = treatment)) +
     geom_line() +
-    theme_classic() +
     scale_x_continuous(breaks = c(0, 1, 4, 6)) +
     scale_color_manual(values = c("firebrick3", "dodgerblue")) +
+    theme_classic() +
     facet_wrap(vars(id))
   ```
 </details>
@@ -143,9 +145,9 @@ stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = pos
     stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
     stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
     stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2)) +
-    theme_classic() +
     scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-    scale_color_manual(values = c("firebrick3", "dodgerblue"))
+    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
+    theme_classic()
   ```
 </details>
 
@@ -161,9 +163,9 @@ stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = pos
       stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
       stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0) +
       stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2)) +
-      theme_classic() +
       scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-      scale_color_manual(values = c("firebrick3", "dodgerblue"))
+      scale_color_manual(values = c("firebrick3", "dodgerblue")) +
+      theme_classic()
   ```
 </details>
 
@@ -177,8 +179,8 @@ stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = pos
   lead_long %>%
     ggplot(aes(factor(time), value, fill = treatment)) +
     geom_boxplot(width = 0.4) +
-    theme_classic() +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue"))
+    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
+    theme_classic()
   ```
 </details>
 
@@ -203,12 +205,17 @@ geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.w
     ggplot(aes(factor(time), value, fill = treatment)) +
     geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE) +
     geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5)) +
-    theme_classic() +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue"))
+    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
+    theme_classic()
   ```
 </details>
 
-**Exercise:** Violin plot overlayed by boxplot
+**Exercise:** Create a violin plot overlayed with a boxplot by adding only the following layers after the ggplot-line from the previous code
+
+```R
+geom_violin(position = position_dodge(width = 0.9)) +
+geom_boxplot(width = 0.2, position = position_dodge(width = 0.9))
+```
 
 <details>
   <summary>Solution</summary>
@@ -219,8 +226,8 @@ geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.w
     ggplot(aes(factor(time), value, fill = treatment)) +
     geom_violin(position = position_dodge(width = 0.9)) +
     geom_boxplot(width = 0.2, position = position_dodge(width = 0.9)) +
-    theme_classic() +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue"))
+    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
+    theme_classic()
   ```
 </details>
 
