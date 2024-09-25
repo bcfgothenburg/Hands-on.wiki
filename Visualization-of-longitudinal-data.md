@@ -10,6 +10,7 @@ install.packages("tidyverse")
 
 library(tidyverse)
 ```
+Longitudinal data track the same samples or individuals at different points in time to monitor changes in a response variable. Plotting this type of data in various ways can give valuable insight into the changes over time and also help with identifying possible outliers.
 
 We will use a longitudinal dataset from the article ["A Primer in Longitudinal Data Analysis", by G. Fitzmaurice and C. Ravichandran (2008), Circulation, 118(19), p. 2005-2010.](https://www.ahajournals.org/doi/pdf/10.1161/CIRCULATIONAHA.107.714618). It contains data of toddlers that were exposed to lead and treated with a chelation treatment with succimer (A) or placebo (P). Blood lead level samples were drawn at baseline (week 0), week 1, week 4 and week 6. The columns in the dataset are _id_, _treatment_, _time_0_, _time_1_, _time_4_ and _time_6_.
 
