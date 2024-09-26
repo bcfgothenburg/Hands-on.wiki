@@ -130,9 +130,9 @@ lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/
 **Exercise:** Plotting means and error bars for each timepoint is a very informative plot. Recreate the Figure 1 that is in the article by piping `lead_long` to `ggplot` with `aes(time, value, col = treatment)` followed by adding the layers
 
 ```R
-stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
+stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
 stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
-stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2))
+stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2))
 ```
 
 <details>
@@ -142,9 +142,9 @@ stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = pos
   ```R
   lead_long %>%
     ggplot(aes(time, value, col = treatment)) +
-    stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
+    stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
     stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
-    stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2)) +
+    stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2)) +
     scale_x_continuous(breaks = c(0, 1, 4, 6)) +
     scale_color_manual(values = c("firebrick3", "dodgerblue")) +
     theme_classic()
@@ -160,9 +160,9 @@ stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = pos
   ```R
     lead_long %>%
       ggplot(aes(time, value, col = treatment)) +
-      stat_summary(aes(group = treatment), geom = "point", fun.y = mean, size = 1.8, position = position_dodge(width = 0.2)) +
+      stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
       stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0) +
-      stat_summary(aes(group = treatment), geom = "line", fun.y = mean, position = position_dodge(width = 0.2)) +
+      stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2)) +
       scale_x_continuous(breaks = c(0, 1, 4, 6)) +
       scale_color_manual(values = c("firebrick3", "dodgerblue")) +
       theme_classic()
