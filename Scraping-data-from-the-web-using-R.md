@@ -78,80 +78,87 @@ In exercise 1 we will scrape average monthly temperature measurements from Stock
   ```
 </details>
 
-**Exercise:** Now that we have the data in long format we are ready to create some plots. Start by plotting individual trajectories of the data. Pipe `lead_long` to `ggplot` with `aes(time, value, group = id, col = treatment`)` and add the layer geom_line()
+**Exercise:** Save the data from the previous exercise to the object `temptable`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long %>%
-    ggplot(aes(time, value, group = id, col = treatment)) +
-    geom_line() +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +  # set colors manually
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +  # set breaks on the x-axis to the actual time points
-    theme_classic()  # cleaner plot with white background
-
-    # variations of the three last layers will be added to all coming plots without further explanations
+  temptable <- tempdata %>%
+  html_element(css = "#mbDataTable") %>%
+  html_table() 
   ```
 </details>
 
-**Exercise:** Plot the individual trajectories split by treatment group by adding the layer `facet_wrap(vars(treatment))` to the previous code
+**Exercise:** The column names in temptable are poorly named. Rename the by piping temptable to
+
+  ```R
+  rename(
+    month = `Mätområde`,
+    year = Datum,
+    temp = `Värde (°C)`
+  )
+  ```
+
+and save it to the temptable object.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long %>%
-    ggplot(aes(time, value, group = id, col = treatment)) +
-    geom_line() +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
+  tempdata <- tempdata %>%
+    html_element(css = "#mbDataTable") |>
+    html_table() |>
+    rename(
+      month = `Mätområde`,
+      year = Datum,
+      temp = `Värde (°C)`
+    )
+  ```
+</details>
+
+**Exercise:** To clean and prepare the data for plotting. We need to perform some data wrangling and cleaning. First you must make the column temp into a numeric column by replacing commas with dots. A proper date format is YYYY-MM-DD and so far you only have YYYY-MM. The midpoint of each month is 15 so you can set DD = 15.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  tempdata <- tempdata %>%
+    mutate(
+      temp = as.numeric(str_replace(temp, ",", ".")), # as.numeric to convert characters to numeric
+      date = str_c(year, month, "15", sep = "-"),     # concatenate to year-month-15
+      date = ymd(date, locale = "sv_SE"),             # transform into a swedish standard date format
+      month = fct_inorder(month)                      # order factor levels 
+    ) 
+  ```
+</details>
+
+**Exercise:** Visualize the results by piping `tempdata` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Apply the theme `theme_classic()` to make the plot visually appealing. In the last step split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see?
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  tempdata %>%
+    ggplot(aes(date, temp, col = month)) +
+    geom_point(size = 1) +
+    geom_smooth(method = "lm", col = "red") +
     theme_classic() +
-    facet_wrap(vars(treatment))
+    facet_wrap(vars(month), ncol = 6)
   ```
 </details>
-
-**Exercise:** Plot the individual trajectories split by id but since there are 100 samples we can narrow down the data to the first 20 samples by piping the `lead_long` to `filter(id %in% 1:20)` before we pipe it further to `ggplot` followed by adding the layer `facet_wrap(vars(id))`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long %>%
-    filter(id %in% 1:20) %>%
-    ggplot(aes(time, value, group = id, col = treatment)) +
-    geom_line() +
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic() +
-    facet_wrap(vars(id))
-  ```
-</details>
-
-**Exercise:** Plotting means and error bars for each timepoint is a very informative plot. Recreate the Figure 1 that is in the article by piping `lead_long` to `ggplot` with `aes(time, value, col = treatment)` followed by adding the layers
-
-```R
-stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
-stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
-stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2))
-```
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(time, value, col = treatment)) +
-    stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
-    stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
-    stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2)) +
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
+  # You see the trends over time per month from year 1900 to 2023. 
+  # There seems to be an increase in average temperature.
   ```
 </details>
 
