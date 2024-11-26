@@ -22,53 +22,59 @@ In exercise 1 we will scrape average monthly temperature measurements from Stock
 
 ### Exercises
 
-**Exercise:** Go to the webpage above. Click on Tabell next to Diagram to familiarize yourself with the data and the data format. Thereafter, hover the mouse over the table header `Temperatur vid Observatorielunden, månadsmedelvärden`, right click and select Inspect. Withing the Inspector tab, try to identify the value of the table id-attribute. 
+**Exercise:** Go to the webpage above. Click on Tabell next to Diagram to familiarize yourself with the data and the data format. Thereafter, hover the mouse over the table header `Temperatur vid Observatorielunden, månadsmedelvärden`, right click and select Inspect. Withing the Inspector tab, try to identify the table tag that contains the data. 
 
 <details>
-  <summary>Solution</summary>
+  <summary>Hint</summary>
   
   
   ```R
-  head(lead)
+  # Look for a line of code starting with
+  <table id=
   ```
 </details>
 
-**Exercise:** The data is in wide format (_id, treatment, time_0, time_1, time_4, time_6_) and we will transform it to long format (_id, treatment, name, value_) by piping `lead` to the function `pivot_longer` with the argument `cols = time_0:time_6` which specifies that the columns _time_0_ to _time_6_ are to be pivoted into longer format. Save the transformed data in the object `lead_long`. Click [here](https://tidyr.tidyverse.org/reference/pivot_longer.html#ref-examples) to see an example of `pivot_longer` in action. The Example sections in R help files are often very helpful.
-
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long <- lead %>%
-    pivot_longer(cols = time_0:time_6)
+  <table id="mbDataTable" class="Grid HideCol1 Loading" data-mb-init="{&quot;defaultSortColumns&quot;: [&quot;rowid&quot;], &quot;sortColumns&quot;: [&quot;measurearea&quot;], &quot;descColumns&quot;: [], &quot;group&quot;: false, &quot;hiddenColumns&quot;: [&quot;rowid&quot;]}">
   ```
 </details>
 
-**Exercise:** Have a look at the `lead_long` object with the `head()` function. 
+**Exercise:** What is the id-attribute for the table that we are going to scrape?
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  head(lead_long)
-
-  # Each blood lead level measurement (value) has now one row per id and timepoint.
+  mbDataTable
   ```
 </details>
 
-**Exercise:** Create a new column named `time` in `lead_long` by applying `parse_number` on the `name` column to extract the numerical value from the values in the `name` column and save it to the object `lead_long`. Double check with the `head()` function that it worked.
+**Exercise:** Copy the link from the browsers address bar, use the `rvest` function `read_html()` to parse in the HTML page into R and save the parsed HTML page into an object called `tempdata`. HINT: Type `?read_html` into the console to get more information about the function and an example of how to use it.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long <- lead_long %>%
-    mutate(time = parse_number(name))
+  tempdata <- read_html("https://miljobarometern.stockholm.se/klimat/klimat-och-vaderstatistik/manadsmedeltemperatur/table#mbContentMenu")
+  ```
+</details>
 
-  head(lead_long)
+**Exercise:** Have a look at `tempdata` by typing tempdata in the console. Next use pipe tempdata to the `rvest` function `html_element()` with the argument `css = "#mbDataTable"` to extract the table with id-attribute mbDataTable. To get the scraped data into data frame format pipe it further to `html_table()`
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  tempdata %>%
+  html_element(css = "#mbDataTable") %>%
+  html_table() 
   ```
 </details>
 
