@@ -9,22 +9,20 @@ First we install and load all the required packages:
 install.packages("tidyverse")
 
 library(tidyverse)
+library(rvest)
 ```
-Longitudinal data track the same samples or individuals at different points in time to monitor changes in a response variable. Plotting this type of data in various ways can give valuable insight into the changes over time and also help with identifying possible outliers.
+Web scraping is the automated process of extracting data from websites. By parsing HTML code, we can extract data into a structured data format that is suitable for analysis and visualization.
 
-We will use a longitudinal dataset from the article ["A Primer in Longitudinal Data Analysis", by G. Fitzmaurice and C. Ravichandran (2008), Circulation, 118(19), p. 2005-2010.](https://www.ahajournals.org/doi/pdf/10.1161/CIRCULATIONAHA.107.714618). It contains data of toddlers that were exposed to lead and treated with a chelation treatment with succimer (A) or placebo (P). Blood lead level samples were drawn at baseline (week 0), week 1, week 4 and week 6. The columns in the dataset are _id_, _treatment_, _time_0_, _time_1_, _time_4_ and _time_6_.
+Web scraping can raise ethical concerns. Accessing and using website data without explicit permission is often considered unethical. To avoid legal and ethical issues, always respect a website's terms of use and seek permission for large-scale scraping.
 
-## Visualization of longitudinal data
+Have a look at [Introduction to how the Web is Written and rvest](https://bookdown.org/f_lennert/workshop-ukraine/introduction-to-how-the-web-is-written-and-rvest.html) which includes a crash course in HTML structures and CSS selectors. We will use the R package `rvest` to scrape data. The [rvest homepage](https://rvest.tidyverse.org/) contains information and examples of the different functions included in the package.
 
-You can download the data from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/lead.txt) and read it from the disk if you want but we will skip that part and read it directly from the web using the function `read_csv`
-
-``` r
-lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/lead.txt")
-```
+## Scraping data
+In exercise 1 we will scrape average monthly temperature measurements from Stockholm, Sweden. The data consists of monthly averages from 1900 to 2023 and will be scraped from the webpage [https://miljobarometern.stockholm.se/klimat/klimat-och-vaderstatistik/manadsmedeltemperatur](https://miljobarometern.stockholm.se/klimat/klimat-och-vaderstatistik/manadsmedeltemperatur)
 
 ### Exercises
 
-**Exercise:** The first step is to get to know the data by using `head()` on the dataset `lead`
+**Exercise:** Go to the webpage above. Click on Tabell next to Diagram to familiarize yourself with the data and the data format. Thereafter, hover the mouse over the table header `Temperatur vid Observatorielunden, månadsmedelvärden`, right click and select Inspect. Withing the Inspector tab, try to identify the value of the table id-attribute. 
 
 <details>
   <summary>Solution</summary>
