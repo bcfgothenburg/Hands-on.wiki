@@ -153,7 +153,7 @@ and save it to the temptable object.
 </details>
 
 <details>
-  <summary>Solution</summary>
+  <summary>Solution: What do you see?</summary>
   
   
   ```R
@@ -162,98 +162,6 @@ and save it to the temptable object.
   ```
 </details>
 
-**Exercise:** Try setting the width to 0 in the errorbar layer and have a look if you prefer that the whiskers have no width. Removing the width can sometimes make the plot look cleaner.
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-    lead_long %>%
-      ggplot(aes(time, value, col = treatment)) +
-      stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
-      stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0) +
-      stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2)) +
-      scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-      scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-      theme_classic()
-  ```
-</details>
-
-**Exercise:** Create a boxplot of the data at the timepoints by piping `lead_long` to `ggplot` with `aes(factor(time), value, fill = treatment)` and add the layer `geom_boxplot(width = 0.4)`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_boxplot(width = 0.4) +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
-  ```
-</details>
-
-**Exercise:** Create a boxplot with jittered data points over the box plots by replacing the `geom_boxplot()`-layer from the previous code with 
-
-```R
-geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE)
-```
-
-and by adding the layer
-
-```R
-geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5))
-```
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE) +
-    geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5)) +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
-  ```
-</details>
-
-**Exercise:** Create a violin plot overlayed with a boxplot by adding only the following layers after the ggplot-line from the previous code
-
-```R
-geom_violin(position = position_dodge(width = 0.9)) +
-geom_boxplot(width = 0.2, position = position_dodge(width = 0.9))
-```
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_violin(position = position_dodge(width = 0.9)) +
-    geom_boxplot(width = 0.2, position = position_dodge(width = 0.9)) +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
-  ```
-</details>
-
-**Exercise:** As a last step compute the mean and sd for each treatmeant group at each timepoint by piping `lead_long` to `group_by(treatment, time)` followed by piping it further to `summarise(mean = mean(value), sd = sd(value))`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    group_by(treatment, time) %>%
-    summarise(mean = mean(value), sd = sd(value))
-  ```
-</details>
 
 
 _Developed by Björn Andersson and Jari Martikainen 2024_
