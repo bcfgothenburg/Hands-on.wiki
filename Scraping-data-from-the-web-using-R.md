@@ -86,8 +86,8 @@ In exercise 1 we will scrape average monthly temperature measurements from Stock
   
   ```R
   temptable <- tempdata %>%
-  html_element(css = "#mbDataTable") %>%
-  html_table() 
+    html_element(css = "#mbDataTable") %>%
+    html_table() 
   ```
 </details>
 
@@ -117,7 +117,7 @@ and save it to the temptable object.
   ```
 </details>
 
-**Exercise:** To clean and prepare the data for plotting. We need to perform some data wrangling and cleaning. First you must make the column temp into a numeric column by replacing commas with dots. A proper date format is YYYY-MM-DD and so far you only have YYYY-MM. The midpoint of each month is 15 so you can set DD = 15.
+**Exercise:** Take a look at temptable using the `head()` function. We need to perform some data wrangling and cleaning to prepare the data for plotting. First you must make the column temp into a numeric column by replacing commas with dots. A proper date format is YYYY-MM-DD and so far you only have YYYY-MM. The midpoint of each month is 15 so you can set DD = 15.
 
 <details>
   <summary>Solution</summary>
@@ -134,13 +134,15 @@ and save it to the temptable object.
   ```
 </details>
 
-**Exercise:** Visualize the results by piping `temptable` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Apply the theme `theme_classic()` to make the plot visually appealing. In the last step split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see?
+**Exercise:** Take a look at temptable using the function `head()` to esnure that everything looks good. Visualize the results by piping `temptable` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Apply the theme `theme_classic()` to make the plot visually appealing. In the last step split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see?
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
+  head(temptable)
+
   temptable %>%
     ggplot(aes(date, temp, col = month)) +
     geom_point(size = 1) +
