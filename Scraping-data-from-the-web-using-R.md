@@ -108,9 +108,7 @@ and save it to the temptable object.
   
   
   ```R
-  tempdata <- tempdata %>%
-    html_element(css = "#mbDataTable") |>
-    html_table() |>
+  temptable <- temptable %>%
     rename(
       month = `Mätområde`,
       year = Datum,
@@ -126,7 +124,7 @@ and save it to the temptable object.
   
   
   ```R
-  tempdata <- tempdata %>%
+  temptable <- temptable %>%
     mutate(
       temp = as.numeric(str_replace(temp, ",", ".")), # as.numeric to convert characters to numeric
       date = str_c(year, month, "15", sep = "-"),     # concatenate to year-month-15
@@ -136,14 +134,14 @@ and save it to the temptable object.
   ```
 </details>
 
-**Exercise:** Visualize the results by piping `tempdata` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Apply the theme `theme_classic()` to make the plot visually appealing. In the last step split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see?
+**Exercise:** Visualize the results by piping `temptable` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Apply the theme `theme_classic()` to make the plot visually appealing. In the last step split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see?
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  tempdata %>%
+  temptable %>%
     ggplot(aes(date, temp, col = month)) +
     geom_point(size = 1) +
     geom_smooth(method = "lm", col = "red") +
