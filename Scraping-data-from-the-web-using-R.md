@@ -134,7 +134,7 @@ and save it to the temptable object.
   ```
 </details>
 
-**Exercise:** Take a look at temptable using the function `head()` to esnure that everything looks good. Visualize the results by piping `temptable` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Apply the theme `theme_classic()` to make the plot visually appealing. In the last step split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see?
+**Exercise:** Take a look at temptable using the function `head()` to esnure that everything looks good. Visualize the results by piping `temptable` to `ggplot` with arguments `aes(date, temp, col = month)` and add the layers `geom_point()`, `geom_smooth()` with arguments `method = "lm", col = "red"` to add regression lines. Split the data by month by adding `facet_wrap()` with arguments `vars(month), ncol = 6` to the plot. What do you see? In the last step, apply the theme `theme_classic()` to make the plot visually appealing.
 
 <details>
   <summary>Solution</summary>
@@ -147,8 +147,8 @@ and save it to the temptable object.
     ggplot(aes(date, temp, col = month)) +
     geom_point(size = 1) +
     geom_smooth(method = "lm", col = "red") +
-    theme_classic() +
-    facet_wrap(vars(month), ncol = 6)
+    facet_wrap(vars(month), ncol = 6) +
+    theme_classic()
   ```
 </details>
 
