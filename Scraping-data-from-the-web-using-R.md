@@ -17,7 +17,7 @@ Web scraping can raise ethical concerns. Accessing and using website data withou
 
 Have a look at [Introduction to how the Web is Written and rvest](https://bookdown.org/f_lennert/workshop-ukraine/introduction-to-how-the-web-is-written-and-rvest.html) which includes a crash course in HTML structures and CSS selectors. We will use the R package `rvest` to scrape data. The [rvest homepage](https://rvest.tidyverse.org/) contains information and examples of the different functions included in the package.
 
-## Code from demo
+## Code from lecture demo
 
 As a first exercise, let's explore the code used in the demo to scrape pole vault data from Wikipedia. We'll focus on extracting data from the second table of the tables with class "wikitable", which contains the information we need. You can experiment with different parts of the code to try to understand what it does.
 
