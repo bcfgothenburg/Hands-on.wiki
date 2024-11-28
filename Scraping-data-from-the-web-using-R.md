@@ -162,6 +162,34 @@ and save it to the temptable object.
   ```
 </details>
 
+As a final exercise, here is the code from the demo in which we showed how to scrape pole vault data from Wikipedia. There exists two tables with attributes table.wikitable and the second one contains our data so we extract it with pluck(2). Experiment running parts of the code to see what is happening.
+
+<details>
+  <summary>Solution: What do you see?</summary>
+  
+  
+  ```R
+# Pole vault
+vaultdata <- read_html("https://en.wikipedia.org/wiki/Men%27s_pole_vault_world_record_progression")
+
+vaultdata %>%
+  html_elements("table.wikitable") %>%
+  pluck(2) %>%
+  html_table() %>%
+  slice(-n()) %>% # remove last row which does not contain data
+  mutate(
+    Mark = parse_number(Mark),
+    Date_corr = str_remove(Date, "\\[.\\]"),
+    Date_new = mdy(Date_corr),
+    Duplantis = as.integer(str_detect(Athlete, "Duplantis")) # indicator variable for Duplantis records
+  ) |>
+  ggplot(aes(Date_new, Mark, col = factor(Duplantis))) +
+  geom_point() +
+  scale_color_manual(values = c("lightgrey", "firebrick3")) + # change colors
+  theme_bw()
+  ```
+</details>
+
 
 
 _Developed by Björn Andersson and Jari Martikainen 2024_
