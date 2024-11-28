@@ -182,7 +182,7 @@ vaultdata %>%
     Date_corr = str_remove(Date, "\\[.\\]"),
     Date_new = mdy(Date_corr),
     Duplantis = as.integer(str_detect(Athlete, "Duplantis")) # indicator variable for Duplantis records
-  ) |>
+  ) %>%
   ggplot(aes(Date_new, Mark, col = factor(Duplantis))) +
   geom_point() +
   scale_color_manual(values = c("lightgrey", "firebrick3")) + # change colors
