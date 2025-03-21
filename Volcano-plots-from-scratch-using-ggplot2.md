@@ -1,4 +1,4 @@
-Hands on Exercises Visualization of longitudinal data
+Hands on Exercises Volcano plots from scratch using ggplot2
 ================
 ## Packages
 
