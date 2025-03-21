@@ -7,8 +7,10 @@ First we install and load all the required packages:
 ```{R}
 # tidyverse
 install.packages("tidyverse")
+install.packages("ggerepel")
 
 library(tidyverse)
+library(ggrepel)
 ```
 A volcano plot is a type of scatter plot that is particularly useful for visualizing the results of statistical tests, especially in fields like genomics and proteomics. It displays the relationship between statistical significance (p-value) and the magnitude of change (log2 fold change) between two groups. Essentially,  it enables quick identification of biomarkers that are both highly significant and show a large effect. The x-axis typically represents the magnitude of change (log2 fold change) and the y-axis represents the statistical significance (-log10 p-value). Log2 transformation of fold change assigns negative values to down-regulated biomarkers and positive values to up-regulated biomarkers. Conversely, -log10 transformation of p-values inverts their scale, making low p-values high and high p-values low.
 
@@ -160,7 +162,7 @@ df_in %>%
 ```
 </details>
 
-**Exercise:** As a last step we will add labels to the proteins of interest. There exists a lot of extension packages for `ggplot` to enhance the functionality by adding new geoms. Here we will use the package `ggrepel` to avoid overlapping text labels. Install the package `ggrepel` by running the command `install.packages("ggrepel")` and load the package. The `ggrepel` package makes text labels repel away from each other, away from data points, and away from edges of the plotting area. Let's annotate the top 10 most significant proteins above the fold change cutoff (this corresponds to R code `df_in %>% filter(abs(Log2FC) > log2(1.5)) %>% arrange(Pvalue) %>% slice(1:10)`). This can be done by adding the layer `geom_label_repel` or `geom_text_repel` depending on your preferred preferences of visualization of the labels. The R code for the layer `geom_label_repel` is
+**Exercise:** As a last step we will add labels to the proteins of interest. There exists a lot of extension packages for `ggplot` to enhance the functionality by adding new geoms. Here we will use the package `ggrepel` to avoid overlapping text labels. The `ggrepel` package makes text labels repel away from each other, away from data points, and away from edges of the plotting area. Let's annotate the top 10 most significant proteins above the fold change cutoff (this corresponds to R code `df_in %>% filter(abs(Log2FC) > log2(1.5)) %>% arrange(Pvalue) %>% slice(1:10)`). This can be done by adding the layer `geom_label_repel` or `geom_text_repel` depending on your preferred preferences of visualization of the labels. The R code for the layer `geom_label_repel` is
 
 ```R
   geom_label_repel(
