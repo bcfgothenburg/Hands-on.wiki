@@ -63,7 +63,7 @@ df_in <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs
   ```
 </details>
 
-**Exercise:** Next step is to add a reference line for your chosen p-value cutoff. Usually p < 0.05 or padj < 0.05. This is done by adding the layer `geom_hline` with the argument `linetype = "dashed"` which adds a dashed horisontal line at the specified y-intercept. Type `?geom_hline` in the console for more information and an example. Note that the y-intercept has to specified in the same scale as the y-axis.
+**Exercise:** Next step is to add a reference line for your chosen p-value cutoff. Usually p < 0.05 or padj < 0.05. This is done by adding the layer `geom_hline` with the argument `linetype = "dashed"` which adds a dashed horizontal line at the specified y-intercept. Type `?geom_hline` in the console for more information and an example. Note that the y-intercept has to be specified in the same scale as the y-axis.
 
 <details>
   <summary>Solution</summary>
