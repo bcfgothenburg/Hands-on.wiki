@@ -45,7 +45,7 @@ df_in <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs
   
   ```R
   df_in %>%
-    ggplot(aes(Log2fc_Hypoxia_vs_Control, Pvalue)) +
+    ggplot(aes(Log2FC, Pvalue)) +
     geom_point()
   ```
 </details>
@@ -58,7 +58,7 @@ df_in <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs
   
   ```R
   df_in %>%
-    ggplot(aes(Log2fc_Hypoxia_vs_Control, -log10(Pvalue))) +
+    ggplot(aes(Log2FC, -log10(Pvalue))) +
     geom_point()
   ```
 </details>
