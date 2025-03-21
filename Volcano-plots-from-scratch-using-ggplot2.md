@@ -12,127 +12,162 @@ library(tidyverse)
 ```
 A volcano plot is a type of scatter plot that is particularly useful for visualizing the results of statistical tests, especially in fields like genomics and proteomics. It displays the relationship between statistical significance (p-value) and the magnitude of change (log2 fold change) between two groups. Essentially,  it enables quick identification of biomarkers that are both highly significant and show a large effect. The x-axis typically represents the magnitude of change (log2 fold change) and the y-axis represents the statistical significance (-log10 p-value). Log2 transformation of fold change assigns negative values to down-regulated biomarkers and positive values to up-regulated biomarkers. Conversely, -log10 transformation of p-values inverts their scale, making low p-values high and high p-values low.
 
-We will use a longitudinal dataset from the article ["A Primer in Longitudinal Data Analysis", by G. Fitzmaurice and C. Ravichandran (2008), Circulation, 118(19), p. 2005-2010.](https://www.ahajournals.org/doi/pdf/10.1161/CIRCULATIONAHA.107.714618). It contains data of toddlers that were exposed to lead and treated with a chelation treatment with succimer (A) or placebo (P). Blood lead level samples were drawn at baseline (week 0), week 1, week 4 and week 6. The columns in the dataset are _id_, _treatment_, _time_0_, _time_1_, _time_4_ and _time_6_.
+We will use an example proteomics dataset consisting of 3 controls and 3 samples exposed for hypoxia. It contains 2865 rows which corresponds to 2865 proteins. P-values and log2FC are already present in the data. Log2FC is calculated as Hypoxia vs Control.
 
-## Visualization of longitudinal data
+## Visualization of volcano plot
 
-You can download the data from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/lead.txt) and read it from the disk if you want but we will skip that part and read it directly from the web using the function `read_csv`
+You can download the data from [here](https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/Proteomics_volcano_ex.txt) and read it from the disk if you want but we will skip that part and read it directly from the web using the function `read_tsv`
 
 ``` r
-lead <- read_csv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/lead.txt")
+df_in <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs/heads/master/Proteomics_volcano_ex.txt")
 ```
 
 ### Exercises
 
-**Exercise:** The first step is to get to know the data by using `head()` on the dataset `lead`
+**Exercise:** The first step is to get to know the data by using `head()` on the dataset `df_in`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  head(lead)
+  head(df_in)
   ```
 </details>
 
-**Exercise:** The data is in wide format (_id, treatment, time_0, time_1, time_4, time_6_) and we will transform it to long format (_id, treatment, name, value_) by piping `lead` to the function `pivot_longer` with the argument `cols = time_0:time_6` which specifies that the columns _time_0_ to _time_6_ are to be pivoted into longer format. Save the transformed data in the object `lead_long`. Click [here](https://tidyr.tidyverse.org/reference/pivot_longer.html#ref-examples) to see an example of `pivot_longer` in action. The Example sections in R help files are often very helpful.
+**Exercise:** The foundation of a volcano plot is a scatter plot. Start by plotting `log2FC` on the x-axis and `Pvalue` on the y-axis using ggplot.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long <- lead %>%
-    pivot_longer(cols = time_0:time_6)
+  df_in %>%
+    ggplot(aes(Log2fc_Hypoxia_vs_Control, Pvalue)) +
+    geom_point()
   ```
 </details>
 
-**Exercise:** Have a look at the `lead_long` object with the `head()` function. 
+**Exercise:** Have a look at the figure produced in the previous exercise. Note that now the range of the y-axis is from 0 to 1, which causes the most significant proteins to stack on top of each other near 0. This is easily fixed by applying a -log10 transformation to the p-values. The -log10 transformation converts small p-values into large, positive values. This visually emphasizes the most statistically significant findings, making them stand out in the plot.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  head(lead_long)
-
-  # Each blood lead level measurement (value) has now one row per id and timepoint.
+  df_in %>%
+    ggplot(aes(Log2fc_Hypoxia_vs_Control, -log10(Pvalue))) +
+    geom_point()
   ```
 </details>
 
-**Exercise:** Create a new column named `time` in `lead_long` by applying `parse_number` on the `name` column to extract the numerical value from the values in the `name` column and save it to the object `lead_long`. Double check with the `head()` function that it worked.
+**Exercise:** Next step is to add a reference line for your chosen p-value cutoff. Usually p < 0.05 or padj < 0.05. This is done by adding the layer `geom_hline` with the argument `linetype = "dashed"` which adds a dashed horisontal line at the specified y-intercept. Type `?geom_hline` in the console for more information and an example. Note that the y-intercept has to specified in the same scale as the y-axis.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long <- lead_long %>%
-    mutate(time = parse_number(name))
-
-  head(lead_long)
+  df_in %>%
+  ggplot(aes(Log2FC, -log10(Pvalue))) +
+  geom_point() +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed")
   ```
 </details>
 
-**Exercise:** Now that we have the data in long format we are ready to create some plots. Start by plotting individual trajectories of the data. Pipe `lead_long` to `ggplot` with `aes(time, value, group = id, col = treatment`)` and add the layer geom_line()
+**Exercise:** Similarly to the exercise above we now add vertical reference lines for the chosen fold change cutoff. This time we use `geom_vline` to add vertical reference lines. Note that the x-intercepts has to specified in the same scale as the x-axis and you have add both a postive and negative x-intercept, e.g `c(-log2(1.5), log2(1.5))` which corresponds to a 50% increase/decrease in fold change on the log2 scale.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long %>%
-    ggplot(aes(time, value, group = id, col = treatment)) +
-    geom_line() +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +  # set colors manually
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +  # set breaks on the x-axis to the actual time points
-    theme_classic()  # cleaner plot with white background
-
-    # variations of the three last layers will be added to all coming plots without further explanations
+  df_in |> 
+    ggplot(aes(Log2FC, -log10(Pvalue))) +
+    geom_point() +
+    geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+    geom_vline(xintercept = c(-log2(1.5), log2(1.5)), linetype = "dashed")
   ```
 </details>
 
-**Exercise:** Plot the individual trajectories split by treatment group by adding the layer `facet_wrap(vars(treatment))` to the previous code
+**Exercise:** Usually a symmetric volcano plot is preferred. There are multiple options how to do this. The `xlim` layer lets you easily set the x-axis limits, but to have full control of both the x-axis limits and the x-axis breaks/tick marks the layer `scale_x_continuous` is preferred. Type `?scale_x_continuous` in the console for more information and examples. Set the limits to `c(-3, 3)` and breaks to `seq(-3, 3)`
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long %>%
-    ggplot(aes(time, value, group = id, col = treatment)) +
-    geom_line() +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-    theme_classic() +
-    facet_wrap(vars(treatment))
+  df_in %>%
+    ggplot(aes(Log2FC, -log10(Pvalue))) +
+    geom_point() +
+    geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+    geom_vline(xintercept = c(-log2(1.5), log2(1.5)), linetype = "dashed") +
+    scale_x_continuous(limits = c(-3, 3), breaks = seq(-3, 3))
   ```
 </details>
 
-**Exercise:** Plot the individual trajectories split by id but since there are 100 samples we can narrow down the data to the first 20 samples by piping the `lead_long` to `filter(id %in% 1:20)` before we pipe it further to `ggplot` followed by adding the layer `facet_wrap(vars(id))`
+**Exercise:** ggplot has a number of built-in themes that improves the display of the figure in an easy way. Some of the most used themes are `theme_classic()` and `theme_bw()`. Try them out by adding the layer `theme_classic()` or `theme_bw()` to your existing plot.
 
 <details>
   <summary>Solution</summary>
   
   
   ```R
-  lead_long %>%
-    filter(id %in% 1:20) %>%
-    ggplot(aes(time, value, group = id, col = treatment)) +
-    geom_line() +
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic() +
-    facet_wrap(vars(id))
+  df_in %>%
+    ggplot(aes(Log2FC, -log10(Pvalue))) +
+    geom_point() +
+    geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+    geom_vline(xintercept = c(-log2(1.5), log2(1.5)), linetype = "dashed") +
+    scale_x_continuous(limits = c(-3, 3), breaks = seq(-3, 3)) +
+    theme_classic() 
   ```
 </details>
 
-**Exercise:** Plotting means and error bars for each timepoint is a very informative plot. Recreate the Figure 1 that is in the article by piping `lead_long` to `ggplot` with `aes(time, value, col = treatment)` followed by adding the layers
+**Exercise:** Customize the colors to improve visualization of up- and down-regulated proteins. The preferred way is to create a new variable in the dataset to define which proteins up-regulated, down-regulated and unchanged according to y-axis p-value cutoff and x-axis fold change cutoff. This can be achieved by creating a variable in your dataset called `Expression`, using the `mutate` function and the case_when function as below
 
 ```R
-stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
-stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
-stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2))
+df_in %>%
+  mutate(
+    Expression = case_when(
+      Log2FC >= log2(1.5) & Pvalue <= 0.05 ~ "Up-regulated",
+      Log2FC <= -log2(1.5) & Pvalue <= 0.05 ~ "Down-regulated",
+      TRUE ~ "Unchanged"
+    )
+```
+
+The next step is to define the colors for the three groups up, down and unchanged by adding the layer `scale_color_manual()`. Specify the three different colors in the values argument, e.g `c("blue3", "darkgrey", "firebrick2")`. Type `?scale_color_manual` in the consolse for more information and examples.
+
+<details>
+  <summary>Solution</summary>
+  
+  
+```R
+df_in %>%
+  mutate(
+    Expression = case_when(
+      Log2FC >= log2(1.5) & Pvalue <= 0.05 ~ "Up-regulated",
+      Log2FC <= -log2(1.5) & Pvalue <= 0.05 ~ "Down-regulated",
+      TRUE ~ "Unchanged"
+    )
+  ) %>%
+  ggplot(aes(Log2FC, -log10(Pvalue), col = Expression)) +
+  geom_point() +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+  geom_vline(xintercept = c(-log2(1.5), log2(1.5)), linetype = "dashed") +
+  scale_x_continuous(limits = c(-3, 3), breaks = seq(-3, 3)) +
+  theme_classic() +
+  scale_color_manual(values = c("blue3", "darkgrey", "firebrick2"))
+```
+</details>
+
+**Exercise:** As a last step we will add labels to the proteins of interest. There exists a lot of extension packages for `ggplot` to enhance the functionality by adding new geoms. Here we will use the package `ggrepel` to avoid overlapping text labels. Install the package `ggrepel` by running the command `install.packages("ggrepel")` and load the package. The `ggrepel` package makes text labels repel away from each other, away from data points, and away from edges of the plotting area. Let's annotate the top 10 most significant proteins above the fold change cutoff (this corresponds to R code `df_in %>% filter(abs(Log2FC) > log2(1.5)) %>% arrange(Pvalue) %>% slice(1:10)`). This can be done by adding the layer `geom_label_repel` or `geom_text_repel` depending on your preferred preferences of visualization of the labels. The R code for the layer `geom_label_repel` is
+
+```R
+  geom_label_repel(
+    data = df_in %>% filter(abs(Log2FC) > log2(1.5)) %>% arrange(Pvalue) %>% slice(1:10),
+    aes(label = Gene),
+    color = "black"
+  )
 ```
 
 <details>
@@ -140,109 +175,30 @@ stat_summary(aes(group = treatment), geom = "line", fun = mean, position = posit
   
   
   ```R
-  lead_long %>%
-    ggplot(aes(time, value, col = treatment)) +
-    stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
-    stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0.2) +
-    stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2)) +
-    scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-    scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
+ install.packages("ggrepel")
+ library(ggrepel)
+
+ df_in %>%
+  mutate(
+    Expression = case_when(
+      Log2FC >= log2(1.5) & Pvalue <= 0.05 ~ "Up-regulated",
+      Log2FC <= -log2(1.5) & Pvalue <= 0.05 ~ "Down-regulated",
+      TRUE ~ "Unchanged"
+    )
+  ) %>%
+  ggplot(aes(Log2FC, -log10(Pvalue), col = Expression)) +
+  geom_point() +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+  geom_vline(xintercept = c(-log2(1.5), log2(1.5)), linetype = "dashed") +
+  scale_x_continuous(limits = c(-3, 3), breaks = seq(-3, 3)) +
+  theme_classic() +
+  scale_color_manual(values = c("blue3", "darkgrey", "firebrick2")) +
+  geom_label_repel(
+    data = df_in %>% filter(abs(Log2FC) > log2(1.5)) %>% arrange(Pvalue) %>% slice(1:10),
+    aes(label = Gene),
+    color = "black"
+  )
   ```
 </details>
 
-**Exercise:** Try setting the width to 0 in the errorbar layer and have a look if you prefer that the whiskers have no width. Removing the width can sometimes make the plot look cleaner.
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-    lead_long %>%
-      ggplot(aes(time, value, col = treatment)) +
-      stat_summary(aes(group = treatment), geom = "point", fun = mean, size = 1.8, position = position_dodge(width = 0.2)) +
-      stat_summary(aes(group = treatment), geom = "errorbar", fun.data = mean_se, position = position_dodge(width = 0.2), width = 0) +
-      stat_summary(aes(group = treatment), geom = "line", fun = mean, position = position_dodge(width = 0.2)) +
-      scale_x_continuous(breaks = c(0, 1, 4, 6)) +
-      scale_color_manual(values = c("firebrick3", "dodgerblue")) +
-      theme_classic()
-  ```
-</details>
-
-**Exercise:** Create a boxplot of the data at the timepoints by piping `lead_long` to `ggplot` with `aes(factor(time), value, fill = treatment)` and add the layer `geom_boxplot(width = 0.4)`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_boxplot(width = 0.4) +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
-  ```
-</details>
-
-**Exercise:** Create a boxplot with jittered data points over the box plots by replacing the `geom_boxplot()`-layer from the previous code with 
-
-```R
-geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE)
-```
-
-and by adding the layer
-
-```R
-geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5))
-```
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_boxplot(width = 0.4, position = position_dodge(width = 0.5), outliers = FALSE) +
-    geom_point(pch = 21, position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.5)) +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
-  ```
-</details>
-
-**Exercise:** Create a violin plot overlayed with a boxplot by adding only the following layers after the ggplot-line from the previous code
-
-```R
-geom_violin(position = position_dodge(width = 0.9)) +
-geom_boxplot(width = 0.2, position = position_dodge(width = 0.9))
-```
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    ggplot(aes(factor(time), value, fill = treatment)) +
-    geom_violin(position = position_dodge(width = 0.9)) +
-    geom_boxplot(width = 0.2, position = position_dodge(width = 0.9)) +
-    scale_fill_manual(values = c("firebrick3", "dodgerblue")) +
-    theme_classic()
-  ```
-</details>
-
-**Exercise:** As a last step compute the mean and sd for each treatmeant group at each timepoint by piping `lead_long` to `group_by(treatment, time)` followed by piping it further to `summarise(mean = mean(value), sd = sd(value))`
-
-<details>
-  <summary>Solution</summary>
-  
-  
-  ```R
-  lead_long %>%
-    group_by(treatment, time) %>%
-    summarise(mean = mean(value), sd = sd(value))
-  ```
-</details>
-
-
-_Developed by Björn Andersson and Jari Martikainen 2024_
+_Developed by Björn Andersson and Jari Martikainen 2025_
