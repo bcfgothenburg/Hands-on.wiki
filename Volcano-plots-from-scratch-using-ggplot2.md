@@ -14,7 +14,7 @@ library(ggrepel)
 ```
 A volcano plot is a type of scatter plot that is particularly useful for visualizing the results of statistical tests, especially in fields like genomics and proteomics. It displays the relationship between statistical significance (p-value) and the magnitude of change (log2 fold change) between two groups. Essentially,  it enables quick identification of biomarkers that are both highly significant and show a large effect. The x-axis typically represents the magnitude of change (log2 fold change) and the y-axis represents the statistical significance (-log10 p-value). Log2 transformation of fold change assigns negative values to down-regulated biomarkers and positive values to up-regulated biomarkers. Conversely, -log10 transformation of p-values inverts their scale, making low p-values high and high p-values low.
 
-We will use an example proteomics dataset consisting of 3 controls and 3 samples exposed for hypoxia. It contains 2865 rows which corresponds to 2865 proteins. P-values and log2FC are already present in the data. Log2FC is calculated as Hypoxia vs Control.
+We will use an example proteomics dataset consisting of 3 controls and 3 samples exposed for hypoxia. It contains 2865 rows which corresponds to 2865 proteins. P-values and log2FC are already present in the data. Log2FC is calculated for Hypoxia vs Control.
 
 ## Visualization of volcano plot
 
