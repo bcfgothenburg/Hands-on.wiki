@@ -131,8 +131,8 @@ df_in <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs
 df_in %>%
   mutate(
     Expression = case_when(
-      Log2FC >= log2(1.5) & Pvalue <= 0.05 ~ "Up-regulated",
-      Log2FC <= -log2(1.5) & Pvalue <= 0.05 ~ "Down-regulated",
+      Log2FC > log2(1.5) & Pvalue < 0.05 ~ "Up-regulated",
+      Log2FC < -log2(1.5) & Pvalue < 0.05 ~ "Down-regulated",
       TRUE ~ "Unchanged"
     )
 ```
@@ -147,8 +147,8 @@ The next step is to define the colors for the three groups up, down and unchange
 df_in %>%
   mutate(
     Expression = case_when(
-      Log2FC >= log2(1.5) & Pvalue <= 0.05 ~ "Up-regulated",
-      Log2FC <= -log2(1.5) & Pvalue <= 0.05 ~ "Down-regulated",
+      Log2FC > log2(1.5) & Pvalue < 0.05 ~ "Up-regulated",
+      Log2FC < -log2(1.5) & Pvalue < 0.05 ~ "Down-regulated",
       TRUE ~ "Unchanged"
     )
   ) %>%
@@ -183,8 +183,8 @@ df_in %>%
  df_in %>%
   mutate(
     Expression = case_when(
-      Log2FC >= log2(1.5) & Pvalue <= 0.05 ~ "Up-regulated",
-      Log2FC <= -log2(1.5) & Pvalue <= 0.05 ~ "Down-regulated",
+      Log2FC > log2(1.5) & Pvalue < 0.05 ~ "Up-regulated",
+      Log2FC < -log2(1.5) & Pvalue < 0.05 ~ "Down-regulated",
       TRUE ~ "Unchanged"
     )
   ) %>%
