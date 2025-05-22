@@ -7,7 +7,7 @@ First we install and load all the required packages:
 ```{R}
 # tidyverse
 install.packages("tidyverse")
-install.packages("ggerepel")
+install.packages("ggrepel")
 
 library(tidyverse)
 library(ggrepel)
@@ -84,7 +84,7 @@ df_in <- read_tsv("https://raw.githubusercontent.com/bcfgothenburg/Hands-on/refs
   
   
   ```R
-  df_in |> 
+  df_in %>%
     ggplot(aes(Log2FC, -log10(Pvalue))) +
     geom_point() +
     geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
