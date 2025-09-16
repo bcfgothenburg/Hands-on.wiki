@@ -177,7 +177,7 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
   ```
 </details>
 
-**Exercise:** To save the table in excel-format pipe the table to `as_tibble` followed by `write_xlsx` and specify a filename. If you don't specify a path the file is saved in your current working directory. Check the working directory with `getwd()` and use `setwd()` if you want to change working directory.
+**Exercise:** To save the table in excel-format pipe the table to `as_tibble` followed by piping to `write_xlsx` and specify a filename withing the `write_xlsx` function call. If you don't specify a path the file is saved in your current working directory. Check the working directory with `getwd()` and use `setwd()` if you want to change working directory.
 
 <details>
   <summary>Solution</summary>
