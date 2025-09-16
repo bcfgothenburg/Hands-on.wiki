@@ -105,7 +105,7 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
 </details>
 
 
-**Exercise:** By default the statistical test for continuous variables is the `wilcox.test`. Now change the statistical test for the variable `age` to a t-test. This can be done by using the `test` argument within the `add_p` function. You have to specify a list of all variables you want to change the statistical test for and which test that should be performed. **Hint:** `test = list(variable_to_change ~ "t.test")`
+**Exercise:** By default the statistical test for continuous variables is the `wilcox.test`. Now change the statistical test for the variable `age` to a t-test. This can be done by using the `test` argument within the `add_p` function. You have to specify a list of all variables you want to change the statistical test for and which test that should be performed. **Hint:** `test = list(variable_name ~ "t.test")`
 
 <details>
   <summary>Solution</summary>
