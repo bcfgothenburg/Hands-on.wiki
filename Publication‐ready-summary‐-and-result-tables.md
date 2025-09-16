@@ -156,7 +156,7 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
   ```
 </details>
 
-8. When using `gtsummary` to build a table with p-values, you'll often need to format them for presentation. Your task is to format the p-values so they are rounded to four decimal places. Use the `pvalue_fun` argument within the `add_p()` function. The input for this argument is a function that formats the p-values. Use the following function: `\(x) round(x, 4)`
+8. When using `gtsummary` to build a table with p-values, you'll often need to format them for presentation. Your task is to format the p-values so they are rounded to four decimal places. Use the `pvalue_fun` argument within the `add_p()` function. The input for this argument is a function that formats the p-values. Use the following function: `\(x) style_sigfig(x, 4)`. Note that you can also use `\(x) round(x, 4)` to achieve the same.
 
 <details>
   <summary>Solution</summary>
@@ -168,7 +168,7 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
         by = trt, 
         statistic = list(age ~ "{mean} ({sd})")
     ) %>%
-    add_p(test = list(age ~ "t.test", all_categorical() ~ "fisher.test"), pvalue_fun = \(x) round(x, 4)) %>%
+    add_p(test = list(age ~ "t.test", all_categorical() ~ "fisher.test"), pvalue_fun = \(x) style_sigfig(x, 4)) %>%
     modify_caption("Table 1. Patient Demographics")
 
   # note that if you want the exact p-value you can use pvalue_fun = as.character
