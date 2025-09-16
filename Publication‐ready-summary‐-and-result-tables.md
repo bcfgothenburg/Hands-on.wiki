@@ -170,6 +170,8 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
     ) %>%
     add_p(test = list(age ~ "t.test", all_categorical() ~ "fisher.test"), pvalue_fun = \(x) round(x, 4)) %>%
     modify_caption("Table 1. Patient Demographics")
+
+  # note that if you want the exact p-value you can use pvalue_fun = as.character
   ```
 </details>
 
