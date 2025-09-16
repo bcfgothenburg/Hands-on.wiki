@@ -7,9 +7,11 @@ First we install and load all the required packages:
 ```{R}
 install.packages("tidyverse")
 install.packages("gtsummary")
+install.packages("writexl")
 
 library(tidyverse)
 library(gtsummary)
+library(writexl)
 ```
 
 `gtsummary` is an R package that simplifies the creation of elegant and publication-ready summary and regression tables. It automates the calculation of descriptive statistics and allows for easy customization of table appearance, footnotes, and headers. The package works seamlessly with the tidyverse, making it a powerful tool for data analysis and reporting.
@@ -156,7 +158,7 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
   ```
 </details>
 
-8. When using `gtsummary` to build a table with p-values, you'll often need to format them for presentation. Your task is to format the p-values so they are rounded to four decimal places. Use the `pvalue_fun` argument within the `add_p()` function. The input for this argument is a function that formats the p-values. Use the following function: `\(x) style_sigfig(x, 4)`. Note that you can also use `\(x) round(x, 4)` to achieve the same.
+**Exercise:** When using `gtsummary` to build a table with p-values, you'll often need to format them for presentation. Your task is to format the p-values so they are rounded to four decimal places. Use the `pvalue_fun` argument within the `add_p()` function. The input for this argument is a function that formats the p-values. Use the following function: `\(x) style_sigfig(x, 4)`. Note that you can also use `\(x) round(x, 4)` to achieve the same.
 
 <details>
   <summary>Solution</summary>
@@ -175,10 +177,36 @@ For these exercises, we will use the built-in trial dataset from the `gtsummary`
   ```
 </details>
 
+**Exercise:** To save the table in excel-format pipe the table to `as_tibble` followed by `write_xlsx` and specify a filename. If you don't specify a path the file is saved in your current working directory. Check the working directory with `getwd()` and use `setwd()` if you want to change working directory.
 
-9. Including a "Total" Column Add a column showing the total number of patients across both treatment groups.
-Hint: Use add_overall().
-Solution: tbl_summary(trial, by = trt) %>% add_overall()
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  trial %>% 
+    tbl_summary(
+        by = trt, 
+        statistic = list(age ~ "{mean} ({sd})")
+    ) %>%
+    add_p(test = list(age ~ "t.test", all_categorical() ~ "fisher.test"), pvalue_fun = \(x) style_sigfig(x, 4)) %>%
+    modify_caption("Table 1. Patient Demographics") %>%
+    as_tibble %>%
+    write_xlsx("Table1.xlsx")
+  ```
+</details>
+
+**Exercise:** Create a table that summarises a linear regression model using the function `tbl_regression`. Start by specifying the linear regression model by using the `lm` function with marker as dependent variable and age as independent variables, thereafter pipe it to `tbl_regression`.
+
+
+<details>
+  <summary>Solution</summary>
+  
+  
+  ```R
+  lm(marker ~ age, data=trial) %>% tbl_regression()
+  ```
+</details>
 
 
 
