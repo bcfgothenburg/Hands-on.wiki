@@ -1,2 +1,112 @@
-Hands on Exercises Survival analysis
+# Hands on Exercises Survival analysis
 
+Survival analysis is used to analyze time-to-event data, such as time until death or disease recurrence among others. The key characteristic of survival data is censoring, which occurs when we do not observe the event of interest for some individuals during the study period.
+
+## Packages
+
+First we install and load all the required packages:
+
+```R
+# Install packages if not already installed
+install.packages("tidyverse")
+install.packages("survival")
+install.packages("survminer")
+```
+
+We will use the `lung` dataset from the `survival` package, which contains data from 228 patients with advanced lung cancer:
+
+* time: Survival time in days.
+* status: Patient status (1 = censored, 2 = dead).
+* sex: Sex (1 = Male, 2 = Female).
+* age: Age in years.
+
+
+## Exercises
+E1: First, explore the dataset using `head()`. Then recode status into a standard binary indicator where 1 represents the event (death) and 0 represents censored observations. Also convert sex into a factor with labels "Male" and "Female". Save the cleaned dataset as `lung_clean`. Note that in this sample dataset we know that the status variable only consists of ones and twos.
+
+```R
+head(lung)
+
+lung_clean <- lung %>%
+  mutate(
+    status = if_else(status == 2, 1, 0),
+    sex = factor(sex, levels = c(1, 2), labels = c("Male", "Female"))
+  )
+```
+
+E2: Create a survival object using the `Surv()` function. Specify time and the recoded binary event variable `status`. Print the first few entries to observe how censored observations are marked with a `+`.
+
+
+```R
+surv_obj <- Surv(time = lung_clean$time, event = lung_clean$status)
+head(surv_obj)
+```
+
+E3: Fit an overall Kaplan-Meier curve for the entire cohort using the `survfit()` function with the formula `Surv(time, status) ~ 1`. Inspect the output using `summary()` to find the overall median survival time.
+
+```R
+km_fit_all <- survfit(Surv(time, status) ~ 1, data = lung_clean)
+summary(km_fit_all)
+```
+
+E4: Now fit Kaplan-Meier curves stratified by sex using survfit(Surv(time, status) ~ sex, data = lung_clean). Visualize the survival curves using ggsurvplot() from the survminer package.
+
+```R
+km_fit_sex <- survfit(Surv(time, status) ~ sex, data = lung_clean)
+
+ggsurvplot(
+  km_fit_sex,
+  data = lung_clean
+)
+```
+
+
+E5: Improve the Kaplan-Meier plot by adding 95% confidence intervals (`conf.int = TRUE`), a number-at-risk table (`risk.table = TRUE`), the log-rank test p-value (`pval = TRUE`), and horizontal/vertical reference lines for median survival (`surv.median.line = "hv"`).
+
+```R
+ggsurvplot(
+  km_fit_sex,
+  data = lung_clean,
+  conf.int = TRUE,
+  pval = TRUE,
+  risk.table = TRUE,
+  surv.median.line = "hv",
+  legend.title = "Sex",
+  palette = c("steelblue3", "firebrick3"),
+  ggtheme = theme_classic()
+)
+```
+
+E6: Run a formal log-rank test using `survdiff()` to test whether there is a statistically significant difference in survival between males and females. Is there a significant difference?
+
+```R
+log_rank_res <- survdiff(Surv(time, status) ~ sex, data = lung_clean)
+print(log_rank_res)
+
+
+# Yes, p = 0.001
+```
+
+E7: The log-rank test is non-parametric and does not adjust for potential confounders. Fit a Cox proportional hazards regression model using `coxph()` to estimate the hazard ratio (HR) for sex adjusted for patient age. Inspect the coefficients and hazard ratios using `summary()`. What is the p-value for the variable sex?
+
+```R
+cox_model <- coxph(Surv(time, status) ~ sex + age, data = lung_clean)
+summary(cox_model)
+
+# The p-value is 0.00218
+```
+
+E8: Visualize the hazard ratios and their 95% confidence intervals from your multivariable Cox model as a forest plot using the `ggforest()` function.
+
+```R
+ggforest(cox_model, data = lung_clean)
+```
+
+E9: Test the proportional hazards assumption using the `cox.zph()` function, and plot the scaled Schoenfeld residuals over time using `ggcoxzph()` to assess whether hazard ratios remain constant over time.
+
+```R
+ph_test <- cox.zph(cox_model)
+print(ph_test)
+
+ggcoxzph(ph_test)
+```
