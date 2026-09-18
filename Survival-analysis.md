@@ -71,7 +71,6 @@ ggsurvplot(
   pval = TRUE,
   risk.table = TRUE,
   surv.median.line = "hv",
-  legend.title = "Sex",
   palette = c("steelblue3", "firebrick3"),
   ggtheme = theme_classic()
 )
