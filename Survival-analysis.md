@@ -95,10 +95,11 @@ summary(cox_model)
 # The p-value is 0.00218
 ```
 
-E8: Visualize the hazard ratios and their 95% confidence intervals from your multivariable Cox model as a forest plot using the `ggforest()` function.
+E8: Use the function `tbl_regression` from the `gtsummary` package to receive a more cleaner output than from the summary function. Start by installing the `gtsummary` package by using the command `install.packages("gtsummary")` and thereafter apply the `tbl_regression` function to the `cox_model` object with the argument `exponentiate=TRUE` to get the output as a hazard ratio (HR) instead of log(HR).
 
 ```R
-ggforest(cox_model, data = lung_clean)
+install.packages("gtsummary")
+cox_model %>% tbl_regression(exponentiate=TRUE)
 ```
 
 E9: Test the proportional hazards assumption using the `cox.zph()` function, and plot the scaled Schoenfeld residuals over time using `ggcoxzph()` to assess whether hazard ratios remain constant over time.
