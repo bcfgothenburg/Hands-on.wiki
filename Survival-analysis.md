@@ -55,7 +55,7 @@ head(surv_obj)
 </details>
 
 
-E3: Fit an overall Kaplan-Meier curve for the entire cohort using the `survfit()` function with the formula `Surv(time, status) ~ 1`. Inspect the output using `summary()` to find the overall median survival time.
+E3: Fit an overall Kaplan-Meier curve for the entire cohort using the `survfit()` function with the formula `Surv(time, status) ~ 1`. Inspect the output using `summary()` to find the overall median survival time. **HINT**: Usually you can type `?name_of_the_function` to get a function description and examples. The `survfit` function can be used to generate survival curves for both Kaplan-Meier and Cox model. For further details and an example on how to use the `survit` function for Kaplan-Meier see the documentation for the appropriate method, i.e., `?survfit.formula`.
 
 <details>
   <summary>Solution</summary>
@@ -65,11 +65,24 @@ E3: Fit an overall Kaplan-Meier curve for the entire cohort using the `survfit()
 ```R
 km_fit_all <- survfit(Surv(time, status) ~ 1, data = lung_clean)
 summary(km_fit_all)
+
+# The overall median survival time is between 306 and 310 days.
 ```
 </details>
 
+E4: The standard way is to present a Kaplan-Meier plot. This can be done using the function `ggsurvplot`, from the package `survminer`, on the `km_fit_all` object from the above exercise. To also show the median survival time include the argument `surv.median.line = "hv"` in the function call.
 
-E4: Now fit Kaplan-Meier curves stratified by sex using survfit(Surv(time, status) ~ sex, data = lung_clean). Visualize the survival curves using ggsurvplot() from the survminer package.
+<details>
+  <summary>Solution</summary>
+  
+  
+
+```R
+ggsurvplot(km_fit_all, surv.median.line = "hv")
+```
+</details>
+
+E5: Now fit Kaplan-Meier curves stratified by sex using survfit(Surv(time, status) ~ sex, data = lung_clean). Using the same argument as above (`surv.median.line = "hv"`) you will now see median survival time for each group.
 
 <details>
   <summary>Solution</summary>
@@ -79,16 +92,13 @@ E4: Now fit Kaplan-Meier curves stratified by sex using survfit(Surv(time, statu
 ```R
 km_fit_sex <- survfit(Surv(time, status) ~ sex, data = lung_clean)
 
-ggsurvplot(
-  km_fit_sex,
-  data = lung_clean
-)
+ggsurvplot(km_fit_sex, surv.median.line = "hv")
 ```
 </details>
 
 
 
-E5: Improve the Kaplan-Meier plot by adding 95% confidence intervals (`conf.int = TRUE`), a number-at-risk table (`risk.table = TRUE`), the log-rank test p-value (`pval = TRUE`), and horizontal/vertical reference lines for median survival (`surv.median.line = "hv"`).
+E6: Improve the Kaplan-Meier plot by adding 95% confidence intervals (`conf.int = TRUE`), a number-at-risk table (`risk.table = TRUE`), the log-rank test p-value (`pval = TRUE`) and set group colors (`palette = c("steelblue3", "firebrick3")`).
 
 <details>
   <summary>Solution</summary>
@@ -98,19 +108,17 @@ E5: Improve the Kaplan-Meier plot by adding 95% confidence intervals (`conf.int 
 ```R
 ggsurvplot(
   km_fit_sex,
-  data = lung_clean,
-  conf.int = TRUE,
-  pval = TRUE,
-  risk.table = TRUE,
   surv.median.line = "hv",
-  palette = c("steelblue3", "firebrick3"),
-  ggtheme = theme_classic()
+  conf.int = TRUE,
+  risk.table = TRUE,
+  pval = TRUE,
+  palette = c("steelblue3", "firebrick3")
 )
 ```
 </details>
 
 
-E6: Run a formal log-rank test using `survdiff()` to test whether there is a statistically significant difference in survival between males and females. Is there a significant difference?
+E7: Run a formal log-rank test using `survdiff()` to test whether there is a statistically significant difference in survival between males and females. Is there a significant difference? **HINT:** The formula for `survdiff` is identical to `survfit` formula in E5, in other words replace `survfit` with `survdiff`.
 
 <details>
   <summary>Solution</summary>
@@ -118,16 +126,14 @@ E6: Run a formal log-rank test using `survdiff()` to test whether there is a sta
   
 
 ```R
-log_rank_res <- survdiff(Surv(time, status) ~ sex, data = lung_clean)
-print(log_rank_res)
-
+survdiff(Surv(time, status) ~ sex, data = lung_clean)
 
 # Yes, p = 0.001
 ```
 </details>
 
 
-E7: The log-rank test is non-parametric and does not adjust for potential confounders. Fit a Cox proportional hazards regression model using `coxph()` to estimate the hazard ratio (HR) for sex adjusted for patient age. Inspect the coefficients and hazard ratios using `summary()`. What is the p-value for the variable sex?
+E8: The log-rank test is non-parametric and does not adjust for potential confounders. Fit a Cox proportional hazards regression model using `coxph()` to estimate the hazard ratio (HR) for sex adjusted for patient age and save it to an object called `cox_model`. Inspect the coefficients and hazard ratios using `summary()`. What is the hazard ratio and p-value for the variable sex? **HINT:** Note that also `coxph` is very similar to the `survfit` function. When adjusting for age include `+ age` in the formula.
 
 <details>
   <summary>Solution</summary>
@@ -138,12 +144,14 @@ E7: The log-rank test is non-parametric and does not adjust for potential confou
 cox_model <- coxph(Surv(time, status) ~ sex + age, data = lung_clean)
 summary(cox_model)
 
-# The p-value is 0.00218
+# The hazard ratio for sex is in the column exp(coef) and equals 0.598566 and the p-value is 0.00218
+# A hazard ratio below 1 corresponds to a decrease in risk. 
+# HR = 0.6 <=> 40% decrease in risk for Females when compared to Males.
 ```
 </details>
 
 
-E8: Use the function `tbl_regression` from the `gtsummary` package to receive a more cleaner output than from the summary function. Start by installing the `gtsummary` package by using the command `install.packages("gtsummary")` and thereafter apply the `tbl_regression` function to the `cox_model` object with the argument `exponentiate=TRUE` to get the output as a hazard ratio (HR) instead of log(HR).
+E9: Use the function `tbl_regression` from the `gtsummary` package to receive a cleaner and a more publication-ready output than from the `summary` function. Start by installing the `gtsummary` package by using the command `install.packages("gtsummary")` and thereafter apply the `tbl_regression` function to the `cox_model` object with the argument `exponentiate=TRUE` to get the output as a hazard ratio (HR) instead of log(HR).
 
 <details>
   <summary>Solution</summary>
@@ -166,8 +174,8 @@ E9: Test the proportional hazards assumption using the `cox.zph()` function, and
 
 ```R
 ph_test <- cox.zph(cox_model)
-print(ph_test)
-
 ggcoxzph(ph_test)
+
+# p > 0.05 so the proportional hazards assumption hold (are not violated)
 ```
 </details>
