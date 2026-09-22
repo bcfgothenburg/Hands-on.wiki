@@ -165,7 +165,7 @@ cox_model %>% tbl_regression(exponentiate=TRUE)
 </details>
 
 
-E9: Test the proportional hazards assumption using the `cox.zph()` function, and plot the scaled Schoenfeld residuals over time using `ggcoxzph()` to assess whether hazard ratios remain constant over time.
+E10: Test the proportional hazards assumption using the `cox.zph()` function, and plot the scaled Schoenfeld residuals over time using `ggcoxzph()` to assess whether hazard ratios remain constant over time.
 
 <details>
   <summary>Solution</summary>
