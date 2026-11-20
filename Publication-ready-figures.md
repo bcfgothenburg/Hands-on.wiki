@@ -11,3 +11,8 @@ Publication-ready figures make your data effortless to read by fulfilling six co
 
 
 First we install and load all the required packages:
+
+
+```R
+install.packages("tidyverse")
+```
