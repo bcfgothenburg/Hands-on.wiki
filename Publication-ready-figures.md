@@ -1,3 +1,5 @@
+# Hands on Exercises Publication ready figures
+
 Publication-ready figures make your data effortless to read by fulfilling six core criteria:
 
 * **Self-explanatory**: A reader can grasp the main finding immediately without hunting through the main text.
