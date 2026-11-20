@@ -22,6 +22,8 @@ The examples use the base R pipe `|>`, available in R 4.1.0 and later.
 
 <details>
 <summary>Solution</summary>
+
+
 ```R
 head(iris)
 summary(iris)
@@ -31,20 +33,22 @@ scatter <- iris |>
 scatter
 ```
 </details>
----
+
 **E2:** Colour the points according to `Species`. Add `theme_classic()` to change the appearance of the plot. Save the result as `scatter_species`.
 **HINT:** Map `col = Species` inside `aes()`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-scatter_species <- iris |>
+iris |>
   ggplot(aes(Petal.Length, Sepal.Length, col = Species)) +
   geom_point() +
   theme_classic()
 scatter_species
 ```
 </details>
----
+
 **E3:** Improve the labels and text in `scatter_species`:
 - Set the base font size to 13.
 - Change the axis labels to “Petal length (cm)” and “Sepal length (cm)”.
@@ -53,8 +57,10 @@ scatter_species
 **HINT:** Use `theme()`, `xlab()`, `ylab()` and `ggtitle()`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-scatter_labels <- scatter_species +
+scatter_species +
   theme_classic(base_size = 13) +
   theme(
     legend.position = c(0.12, 0.9),
@@ -63,17 +69,18 @@ scatter_labels <- scatter_species +
   xlab("Petal length (cm)") +
   ylab("Sepal length (cm)") +
   ggtitle("Petal length vs Sepal length")
-scatter_labels
 ```
 </details>
----
+
 **E4:** Change the colours to `"#c00000"`, `"black"` and `"#4f81be"`. Also give each species a different point shape using `scale_shape_manual(values = 15:17)` and set the point size to 2.
 Why might using both colour and shape help readers distinguish the groups?
 **HINT:** Add `shape = Species` inside `aes()` and use `scale_color_manual()`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-scatter_styled <- iris |>
+iris |>
   ggplot(aes(
     Petal.Length, Sepal.Length,
     col = Species, shape = Species
@@ -89,18 +96,35 @@ scatter_styled <- iris |>
   ggtitle("Petal length vs Sepal length") +
   scale_color_manual(values = c("#c00000", "black", "#4f81be")) +
   scale_shape_manual(values = 15:17)
-scatter_styled
 ```
 Different shapes help distinguish the groups when colours are difficult to tell apart or when the figure is printed in grayscale.
 </details>
----
+
 **E5:** Add a linear regression line and its confidence band for each species. Then add Pearson’s correlation coefficient and p-value using `stat_cor()`.
 Move the legend to the top and remove its title. Check that the correlation labels are readable and do not overlap the points.
 **HINT:** Use `geom_smooth(method = "lm", se = TRUE)` and `stat_cor(method = "pearson")`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-scatter_final <- scatter_styled +
+
+iris |>
+  ggplot(aes(
+    Petal.Length, Sepal.Length,
+    col = Species, shape = Species
+  )) +
+  geom_point(size = 2) +
+  theme_classic(base_size = 13) +
+  theme(
+    legend.position = c(0.12, 0.9),
+    plot.title = element_text(hjust = 0.5)
+  ) +
+  xlab("Petal length (cm)") +
+  ylab("Sepal length (cm)") +
+  ggtitle("Petal length vs Sepal length") +
+  scale_color_manual(values = c("#c00000", "black", "#4f81be")) +
+  scale_shape_manual(values = 15:17) +
   theme(
     legend.position = "top",
     legend.title = element_blank()
@@ -117,61 +141,71 @@ scatter_final <- scatter_styled +
     p.accuracy = 0.01,
     show.legend = FALSE
   )
-scatter_final
 ```
 The plot shows a separate fitted line and correlation for each species because `Species` is mapped to colour and shape. If labels overlap, experiment with their positions. The band shows uncertainty around the fitted mean, and the correlation describes association rather than causation.
 </details>
----
+
 ### Boxplot
 **E6:** Create an exploratory boxplot showing `Sepal.Length` for each `Species`. Save it as `boxplot`.
 **HINT:** Use `geom_boxplot()`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-boxplot <- iris |>
+iris |>
   ggplot(aes(Species, Sepal.Length)) +
   geom_boxplot()
-boxplot
 ```
 </details>
----
+
 **E7:** Fill the boxes according to species and add `theme_classic()`.
 **HINT:** Add `fill = Species` inside `aes()`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-boxplot_species <- iris |>
+iris |>
   ggplot(aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot() +
   theme_classic()
-boxplot_species
 ```
 </details>
----
+
 **E8:** Add the individual observations using `geom_jitter()`. Set the box width to 0.4, remove the legend, set the base font size to 13 and label the y-axis “Sepal length (cm)”.
 Hide the boxplot’s separate outlier symbols so that observations shown by `geom_jitter()` are not drawn twice.
 **HINT:** Use `outlier.shape = NA` in `geom_boxplot()` and `width = 0.1` in `geom_jitter()`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-boxplot_points <- iris |>
+iris |>
   ggplot(aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot(width = 0.4, outlier.shape = NA) +
   geom_jitter(width = 0.1, height = 0) +
   theme_classic(base_size = 13) +
   theme(legend.position = "none") +
   ylab("Sepal length (cm)")
-boxplot_points
 ```
 Here, `outlier.shape = NA` hides the boxplot’s separate outlier symbols while retaining the observations for the axis scale. The jitter layer still displays them.
 </details>
----
+
 **E9:** Add pairwise Wilcoxon tests between the three species using `stat_compare_means()`. Specify the three comparisons and inspect the p-values on the plot.
 **HINT:** The `comparisons` argument takes a list of pairs, for example `list(c("setosa", "versicolor"), ...)`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-boxplot_final <- boxplot_points +
+iris |>
+  ggplot(aes(Species, Sepal.Length, fill = Species)) +
+  geom_boxplot(width = 0.4, outlier.shape = NA) +
+  geom_jitter(width = 0.1, height = 0) +
+  theme_classic(base_size = 13) +
+  theme(legend.position = "none") +
+  ylab("Sepal length (cm)") +
   stat_compare_means(
     comparisons = list(
       c("setosa", "versicolor"),
@@ -184,32 +218,36 @@ boxplot_final
 ```
 The displayed p-values are **unadjusted** for the three comparisons. When reporting results, state the test and consider an appropriate multiple-testing adjustment. For adjusted pairwise p-values, `geom_pwc()` is one alternative. [ggpubr documentation](https://rpkgs.datanovia.com/ggpubr/reference/stat_compare_means.html)
 </details>
----
+
 **E10: Optional challenge.** Instead of typing all three pairs, generate them automatically with `combn()`. Use the resulting list in `stat_compare_means()`.
 **HINT:** `combn()` takes the group names and the number of items in each combination. Set `simplify = FALSE`.
 <details>
 <summary>Solution</summary>
+
+
 ```r
-my_comparisons <- combn(
-  levels(iris$Species),
-  2,
-  simplify = FALSE
-)
-my_comparisons
-boxplot_points +
+iris |> 
+  ggplot(aes(Species, Sepal.Length, fill = Species)) + 
+  geom_boxplot(width = 0.4, outliers = FALSE) + # without outliers = FALSE outlying points will be duplicated when using geom_jitter()
+  geom_jitter(width = 0.1) +
+  theme_classic(base_size = 13) +
+  theme(legend.position = "none") +
+  ylab("Sepal length (cm)") +
   stat_compare_means(
-    comparisons = my_comparisons,
-    method = "wilcox.test"
-  )
+    comparisons = list(c("setosa", "versicolor"), c("setosa", "virginica"), c("versicolor", "virginica")), 
+    method="wilcox"
+    )
 ```
 This generates the same three pairs. The displayed p-values remain unadjusted.
 </details>
----
+
 ### Export
 **E11: Optional challenge.** Save the final scatterplot and boxplot as PDF files. Choose a width and height, then open the files and check whether the labels, points and annotations are readable at the intended size.
 **HINT:** Use `ggsave()` and specify the plot explicitly.
 <details>
 <summary>Solution</summary>
+
+
 ```r
 ggsave(
   "iris_scatterplot.pdf",
