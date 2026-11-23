@@ -219,30 +219,8 @@ boxplot_final
 The displayed p-values are **unadjusted** for the three comparisons. When reporting results, state the test and consider an appropriate multiple-testing adjustment. For adjusted pairwise p-values, `geom_pwc()` is one alternative. [ggpubr documentation](https://rpkgs.datanovia.com/ggpubr/reference/stat_compare_means.html)
 </details>
 
-**E10: Optional challenge.** Instead of typing all three pairs, generate them automatically with `combn()`. Use the resulting list in `stat_compare_means()`.
-**HINT:** `combn()` takes the group names and the number of items in each combination. Set `simplify = FALSE`.
-<details>
-<summary>Solution</summary>
-
-
-```r
-iris |> 
-  ggplot(aes(Species, Sepal.Length, fill = Species)) + 
-  geom_boxplot(width = 0.4, outliers = FALSE) + # without outliers = FALSE outlying points will be duplicated when using geom_jitter()
-  geom_jitter(width = 0.1) +
-  theme_classic(base_size = 13) +
-  theme(legend.position = "none") +
-  ylab("Sepal length (cm)") +
-  stat_compare_means(
-    comparisons = list(c("setosa", "versicolor"), c("setosa", "virginica"), c("versicolor", "virginica")), 
-    method="wilcox"
-    )
-```
-This generates the same three pairs. The displayed p-values remain unadjusted.
-</details>
-
 ### Export
-**E11: Optional challenge.** Save the final scatterplot and boxplot as PDF files. Choose a width and height, then open the files and check whether the labels, points and annotations are readable at the intended size.
+**E10: Optional challenge.** Save the final scatterplot and boxplot as PDF files. Choose a width and height, then open the files and check whether the labels, points and annotations are readable at the intended size.
 **HINT:** Use `ggsave()` and specify the plot explicitly.
 <details>
 <summary>Solution</summary>
