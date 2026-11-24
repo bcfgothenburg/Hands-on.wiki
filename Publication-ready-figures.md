@@ -31,7 +31,6 @@ summary(iris)
 iris %>%
   ggplot(aes(Petal.Length, Sepal.Length)) +
   geom_point()
-scatter
 ```
 </details>
 
