@@ -17,7 +17,7 @@ We will use the built-in `iris` dataset. It contains measurements from 150 flowe
 The examples use the base R pipe `|>`, available in R 4.1.0 and later.
 ## Exercises
 ### Scatterplot
-**E1:** Explore the `iris` dataset using `head()` and `summary()`. Then create a scatterplot with petal length on the x-axis and sepal length on the y-axis. Save the plot as `scatter`.
+**E1:** Explore the `iris` dataset using `head()` and `summary()`. Then create a scatterplot with petal length on the x-axis and sepal length on the y-axis.
 **HINT:** Use `ggplot(aes(...))` and `geom_point()`.
 
 <details>
@@ -27,29 +27,29 @@ The examples use the base R pipe `|>`, available in R 4.1.0 and later.
 ```R
 head(iris)
 summary(iris)
-scatter <- iris |>
+
+iris %>%
   ggplot(aes(Petal.Length, Sepal.Length)) +
   geom_point()
 scatter
 ```
 </details>
 
-**E2:** Colour the points according to `Species`. Add `theme_classic()` to change the appearance of the plot. Save the result as `scatter_species`.
+**E2:** Colour the points according to `Species`. Add `theme_classic()` to change the appearance of the plot.
 **HINT:** Map `col = Species` inside `aes()`.
 <details>
 <summary>Solution</summary>
 
 
 ```r
-iris |>
+iris %>%
   ggplot(aes(Petal.Length, Sepal.Length, col = Species)) +
   geom_point() +
   theme_classic()
-scatter_species
 ```
 </details>
 
-**E3:** Improve the labels and text in `scatter_species`:
+**E3:** Improve the labels and text in E2:
 - Set the base font size to 13.
 - Change the axis labels to “Petal length (cm)” and “Sepal length (cm)”.
 - Add the title “Petal length vs Sepal length” and centre it.
@@ -60,7 +60,10 @@ scatter_species
 
 
 ```r
-scatter_species +
+iris %>%
+  ggplot(aes(Petal.Length, Sepal.Length, col = Species)) +
+  geom_point() +
+  theme_classic() +
   theme_classic(base_size = 13) +
   theme(
     legend.position = c(0.12, 0.9),
@@ -80,7 +83,7 @@ Why might using both colour and shape help readers distinguish the groups?
 
 
 ```r
-iris |>
+iris %>%
   ggplot(aes(
     Petal.Length, Sepal.Length,
     col = Species, shape = Species
@@ -109,7 +112,7 @@ Move the legend to the top and remove its title. Check that the correlation labe
 
 ```r
 
-iris |>
+iris %>%
   ggplot(aes(
     Petal.Length, Sepal.Length,
     col = Species, shape = Species
@@ -146,14 +149,14 @@ The plot shows a separate fitted line and correlation for each species because `
 </details>
 
 ### Boxplot
-**E6:** Create an exploratory boxplot showing `Sepal.Length` for each `Species`. Save it as `boxplot`.
+**E6:** Create an exploratory boxplot showing `Sepal.Length` for each `Species`.
 **HINT:** Use `geom_boxplot()`.
 <details>
 <summary>Solution</summary>
 
 
 ```r
-iris |>
+iris %>%
   ggplot(aes(Species, Sepal.Length)) +
   geom_boxplot()
 ```
@@ -166,7 +169,7 @@ iris |>
 
 
 ```r
-iris |>
+iris %>%
   ggplot(aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot() +
   theme_classic()
@@ -181,7 +184,7 @@ Hide the boxplot’s separate outlier symbols so that observations shown by `geo
 
 
 ```r
-iris |>
+iris %>%
   ggplot(aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot(width = 0.4, outlier.shape = NA) +
   geom_jitter(width = 0.1, height = 0) +
@@ -199,7 +202,7 @@ Here, `outlier.shape = NA` hides the boxplot’s separate outlier symbols while 
 
 
 ```r
-iris |>
+iris %>%
   ggplot(aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot(width = 0.4, outlier.shape = NA) +
   geom_jitter(width = 0.1, height = 0) +
@@ -214,7 +217,6 @@ iris |>
     ),
     method = "wilcox.test"
   )
-boxplot_final
 ```
 The displayed p-values are **unadjusted** for the three comparisons. When reporting results, state the test and consider an appropriate multiple-testing adjustment. For adjusted pairwise p-values, `geom_pwc()` is one alternative. [ggpubr documentation](https://rpkgs.datanovia.com/ggpubr/reference/stat_compare_means.html)
 </details>
@@ -227,6 +229,39 @@ The displayed p-values are **unadjusted** for the three comparisons. When report
 
 
 ```r
+scatter_final <- iris %>%
+  ggplot(aes(
+    Petal.Length, Sepal.Length,
+    col = Species, shape = Species
+  )) +
+  geom_point(size = 2) +
+  theme_classic(base_size = 13) +
+  theme(
+    legend.position = c(0.12, 0.9),
+    plot.title = element_text(hjust = 0.5)
+  ) +
+  xlab("Petal length (cm)") +
+  ylab("Sepal length (cm)") +
+  ggtitle("Petal length vs Sepal length") +
+  scale_color_manual(values = c("#c00000", "black", "#4f81be")) +
+  scale_shape_manual(values = 15:17) +
+  theme(
+    legend.position = "top",
+    legend.title = element_blank()
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = TRUE,
+    show.legend = FALSE
+  ) +
+  stat_cor(
+    method = "pearson",
+    label.x.npc = 0.03,
+    label.y.npc = 1,
+    p.accuracy = 0.01,
+    show.legend = FALSE
+  )
+
 ggsave(
   "iris_scatterplot.pdf",
   plot = scatter_final,
@@ -234,6 +269,23 @@ ggsave(
   height = 100,
   units = "mm"
 )
+
+boxplot_final <- iris %>%
+  ggplot(aes(Species, Sepal.Length, fill = Species)) +
+  geom_boxplot(width = 0.4, outlier.shape = NA) +
+  geom_jitter(width = 0.1, height = 0) +
+  theme_classic(base_size = 13) +
+  theme(legend.position = "none") +
+  ylab("Sepal length (cm)") +
+  stat_compare_means(
+    comparisons = list(
+      c("setosa", "versicolor"),
+      c("setosa", "virginica"),
+      c("versicolor", "virginica")
+    ),
+    method = "wilcox.test"
+  )
+
 ggsave(
   "iris_boxplot.pdf",
   plot = boxplot_final,
