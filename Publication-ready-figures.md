@@ -7,7 +7,7 @@ First, install the packages if they are not already installed, then load them:
 # Install packages if needed
 install.packages(c("tidyverse", "ggpubr"))
 # Load packages
-library(tidyverse)
+library(tidyverse) # loads ggplot2
 library(ggpubr)
 ```
 We will use the built-in `iris` dataset. It contains measurements from 150 flowers belonging to three species:
