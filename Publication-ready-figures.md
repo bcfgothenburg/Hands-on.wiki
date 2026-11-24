@@ -5,9 +5,9 @@ In this session, we will use `ggplot2` and `ggpubr` to develop exploratory scatt
 First, install the packages if they are not already installed, then load them:
 ```r
 # Install packages if needed
-install.packages(c("ggplot2", "ggpubr"))
+install.packages(c("tidyverse", "ggpubr"))
 # Load packages
-library(ggplot2)
+library(tidyverse)
 library(ggpubr)
 ```
 We will use the built-in `iris` dataset. It contains measurements from 150 flowers belonging to three species:
