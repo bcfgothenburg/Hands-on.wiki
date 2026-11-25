@@ -186,7 +186,7 @@ Hide the boxplot’s separate outlier symbols so that observations shown by `geo
 iris %>%
   ggplot(aes(Species, Sepal.Length, fill = Species)) +
   geom_boxplot(width = 0.4, outlier.shape = NA) +
-  geom_jitter(width = 0.1, height = 0) +
+  geom_jitter(width = 0.1) +
   theme_classic(base_size = 13) +
   theme(legend.position = "none") +
   ylab("Sepal length (cm)")
