@@ -14,7 +14,7 @@ We will use the built-in `iris` dataset. It contains measurements from 150 flowe
 - `Petal.Length`: petal length in cm
 - `Sepal.Length`: sepal length in cm
 - `Species`: species of iris
-The examples use the base R pipe `|>`, available in R 4.1.0 and later.
+
 ## Exercises
 ### Scatterplot
 **E1:** Explore the `iris` dataset using `head()` and `summary()`. Then create a scatterplot with petal length on the x-axis and sepal length on the y-axis.
